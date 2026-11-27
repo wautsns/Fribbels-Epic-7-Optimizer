@@ -432,12 +432,18 @@ module.exports = {
                 entries.push({
                     id: member.heroId,
                     name,
+                    index,
                     label: `${i18next.t(name)}${index != null ? ` #${index}` : ''}`,
                 });
             })
         );
 
-        return entries.sort((a, b) => a.label.localeCompare(b.label));
+        // 按角色条目优先级（index）升序显示；没有 index 的老条目排最后
+        return entries.sort((a, b) => {
+            const indexA = a.index != null ? a.index : Number.MAX_SAFE_INTEGER;
+            const indexB = b.index != null ? b.index : Number.MAX_SAFE_INTEGER;
+            return indexA - indexB || a.label.localeCompare(b.label);
+        });
     },
 
     /* ---------------- 写入（都会 commit） ---------------- */

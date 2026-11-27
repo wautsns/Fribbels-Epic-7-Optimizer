@@ -409,6 +409,37 @@ module.exports = {
             .sort((a, b) => a.label.localeCompare(b.label));
     },
 
+    /** 列表筛选框的选项：只列进攻阵容引用过的角色条目，显示为「英雄名 #序号」 */
+    getAttackEntryFilterOptions: () => {
+        const entries = [];
+        const seen = new Set();
+
+        plans.forEach((plan) =>
+            plan.offense.members.forEach((member) => {
+                if (!member.heroId || seen.has(member.heroId)) return;
+                seen.add(member.heroId);
+
+                const entry = module.exports.resolveHeroEntry(member.heroId);
+                const name = entry
+                    ? entry.name
+                    : module.exports.heroNameForCode(member.heroCode || '');
+                if (!name) return;
+
+                const index = entry && Number.isFinite(Number(entry.index))
+                    ? Number(entry.index)
+                    : null;
+
+                entries.push({
+                    id: member.heroId,
+                    name,
+                    label: `${i18next.t(name)}${index != null ? ` #${index}` : ''}`,
+                });
+            })
+        );
+
+        return entries.sort((a, b) => a.label.localeCompare(b.label));
+    },
+
     /* ---------------- 写入（都会 commit） ---------------- */
 
     setAll: (rawList) => {

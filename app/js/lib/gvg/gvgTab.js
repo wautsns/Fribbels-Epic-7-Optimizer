@@ -14,6 +14,7 @@ const Swal = require('sweetalert2');
 
 const FILTER_COUNT = 3;        // 防守筛选数量（gvg-filter-0 / 1 / 2）
 const FILTER_ATTACK_INDEX = 3; // 进攻筛选在 filterCodes 里的下标（gvg-filter-attack → index 3）
+const FILTER_ENTRY_INDEX = 4;  // 角色条目筛选（gvg-filter-entry → index 4）
 
 module.exports = {
     initialize: () => {
@@ -47,6 +48,14 @@ module.exports = {
         if (attackSelect) {
             bindFilterChange(attackSelect, () => {
                 GvgGrid.setFilter(FILTER_ATTACK_INDEX, attackSelect.value);
+            });
+        }
+
+        // 角色条目筛选（单独的 select id，在 filterCodes 里下标 4）
+        const entrySelect = document.getElementById('gvg-filter-entry');
+        if (entrySelect) {
+            bindFilterChange(entrySelect, () => {
+                GvgGrid.setFilter(FILTER_ENTRY_INDEX, entrySelect.value);
             });
         }
 
@@ -100,16 +109,24 @@ module.exports = {
             const attackOptions = GvgPlans.getAttackFilterOptions();
             fillFilterSelect(attackSelect, attackOptions, FILTER_ATTACK_INDEX);
         }
+
+        // 角色条目筛选：选项来自进攻阵容引用的具体条目（英雄名 #序号）
+        const entrySelect = document.getElementById('gvg-filter-entry');
+        if (entrySelect) {
+            const entryOptions = GvgPlans.getAttackEntryFilterOptions();
+            fillFilterSelect(entrySelect, entryOptions, FILTER_ENTRY_INDEX);
+        }
     },
 
     /* ---------------- 筛选 ---------------- */
 
-    /** 清空 3 个防守 + 1 个进攻筛选：下拉是单选、列表里没有「任意」项，所以需要这个复位动作 */
+    /** 清空 3 个防守 + 1 个进攻 + 1 个角色条目筛选：下拉是单选、列表里没有「任意」项，所以需要这个复位动作 */
     clearFilters: () => {
         for (let index = 0; index < FILTER_COUNT; index++) {
             clearOneFilter(index, document.getElementById(`gvg-filter-${index}`));
         }
         clearOneFilter(FILTER_ATTACK_INDEX, document.getElementById('gvg-filter-attack'));
+        clearOneFilter(FILTER_ENTRY_INDEX, document.getElementById('gvg-filter-entry'));
     },
 
     /* ---------------- 行内操作 ---------------- */
@@ -616,9 +633,15 @@ function upgradeFilterSelects() {
     }
     // 进攻筛选
     upgradeOneFilterSelect(document.getElementById('gvg-filter-attack'), FILTER_ATTACK_INDEX);
+    // 角色条目筛选
+    upgradeOneFilterSelect(
+        document.getElementById('gvg-filter-entry'),
+        FILTER_ENTRY_INDEX,
+        i18next.t('Hero entry')
+    );
 }
 
-function upgradeOneFilterSelect(element, index) {
+function upgradeOneFilterSelect(element, index, placeholder) {
     if (!element) return;
 
     // 已经升级过的不要再套一次（插件会把原生 select 标成 ms-offscreen）
@@ -633,7 +656,7 @@ function upgradeOneFilterSelect(element, index) {
         maxHeight: 360,
         // 跟英雄列表上方的英雄下拉（#addHeroesSelector = .gearPreviewButton 的 140px）一样宽
         width: 140,
-        placeholder: i18next.t('Hero'),
+        placeholder: placeholder || i18next.t('Hero'),
         // 插件改的是原生 select 的 value，这里补一次筛选
         onSelect: () => GvgGrid.setFilter(index, element.value),
         onUnselect: () => GvgGrid.setFilter(index, element.value),
@@ -674,7 +697,7 @@ function fillFilterSelect(select, options, index) {
         const element = document.createElement('option');
         const value = option.code != null ? option.code : option.id;
         element.value = value;
-        element.innerText = i18next.t(option.name);
+        element.innerText = option.label || i18next.t(option.name);
         select.add(element);
     });
 

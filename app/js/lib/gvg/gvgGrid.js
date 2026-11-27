@@ -19,8 +19,9 @@ function formatDate(ts) {
     return `${y}-${m}-${day}`;
 }
 
-/* 4 个筛选框的当前值：index 0~2 = 防守英雄（plan.defense.heroCodes），index 3 = 进攻英雄（plan.offense.members[i].heroId）；空串 = 不筛 */
-const filterCodes = ['', '', '', ''];
+/* 5 个筛选框的当前值：index 0~2 = 防守英雄（plan.defense.heroCodes），index 3 = 进攻英雄（成员 heroCode），
+   index 4 = 角色条目（成员 heroId）；空串 = 不筛 */
+const filterCodes = ['', '', '', '', ''];
 
 let gvgGrid = null;
 let selectedRowId = null;
@@ -213,6 +214,15 @@ function matchesDefenseFilters(plan) {
             (member) => GvgPlans.heroCodeOfMember(member) === attackCode
         );
         if (!hasAttack) return false;
+    }
+
+    // 角色条目 1 个筛选（index 4）—— plan.offense.members 里必须有人引用该条目 heroId
+    const entryId = filterCodes[4];
+    if (entryId) {
+        const hasEntry = plan.offense.members.some(
+            (member) => member.heroId && String(member.heroId) === String(entryId)
+        );
+        if (!hasEntry) return false;
     }
 
     return true;

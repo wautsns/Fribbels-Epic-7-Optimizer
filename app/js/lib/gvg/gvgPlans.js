@@ -409,8 +409,18 @@ module.exports = {
             .sort((a, b) => a.label.localeCompare(b.label));
     },
 
-    /** 列表筛选框的选项：只列进攻阵容引用过的角色条目，显示为「英雄名 #序号」 */
+    /** 列表筛选框的选项：只列进攻阵容引用过的角色条目，显示为「英雄名 #序号 (引用作业数)」 */
     getAttackEntryFilterOptions: () => {
+        // 每个角色条目被多少个作业引用（同一作业里重复出现只算一次）
+        const refCounts = new Map();
+        plans.forEach((plan) => {
+            const ids = new Set();
+            plan.offense.members.forEach((member) => {
+                if (member.heroId) ids.add(member.heroId);
+            });
+            ids.forEach((id) => refCounts.set(id, (refCounts.get(id) || 0) + 1));
+        });
+
         const entries = [];
         const seen = new Set();
 
@@ -428,12 +438,13 @@ module.exports = {
                 const index = entry && Number.isFinite(Number(entry.index))
                     ? Number(entry.index)
                     : null;
+                const count = refCounts.get(member.heroId) || 0;
 
                 entries.push({
                     id: member.heroId,
                     name,
                     index,
-                    label: `${i18next.t(name)}${index != null ? ` #${index}` : ''}`,
+                    label: `${i18next.t(name)}${index != null ? ` #${index}` : ''} (${count})`,
                 });
             })
         );

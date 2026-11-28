@@ -306,7 +306,8 @@ function strategyTooltip(params) {
     if (intel) lines.push(`${i18next.t('Intel requirement')}: ${intel}`);
     if (defenseNote) lines.push(`${i18next.t('Defense positioning')}: ${defenseNote}`);
     if (buildRequirement) lines.push(`${i18next.t('Build requirement')}: ${buildRequirement}`);
-    if (strategy) lines.push(strategy);
+    // 进攻策略：前缀单独一行，内容从冒号后换行开始
+    if (strategy) lines.push(`${i18next.t('Offense strategy')}:`, strategy);
     return lines.join('\n');
 }
 

@@ -66,6 +66,7 @@ module.exports = {
         bindClick('gvg-export', () => module.exports.exportPlans());
         bindClick('gvg-import', () => module.exports.importPlans());
         bindClick('gvg-equip-team', () => module.exports.equipTeam());
+        bindClick('gvg-unequip-team', () => module.exports.unequipTeam());
         bindClick('gvg-mark-used', () => module.exports.markUsed());
         bindClick('gvg-cleanup-heroes', () => module.exports.cleanupUnusedHeroes());
         bindClick('gvg-clear', () => module.exports.clearPlans());
@@ -335,12 +336,22 @@ module.exports = {
      * 手动标记进攻阵容 1 / 2 已使用：更新它们的 lastUsedAt 为当前时间。
      * 置队本身不再自动刷新使用时间，用户点这个按钮来表示"这俩阵容我刚用过"。
      */
-    markUsed: () => {
+    markUsed: async () => {
         const teams = GvgPlans.getTeams();
         if (!teams.first && !teams.second) {
             Notifier.warnRaw(i18next.t('No team markers to mark'));
             return;
         }
+
+        // 二次确认：标记使用会刷新最近使用时间，影响作业列表排序
+        const count = (teams.first ? 1 : 0) + (teams.second ? 1 : 0);
+        const confirmed = await Dialog.htmlConfirmation(
+            `<p>${escapeHtml(
+                i18next.t('Mark {{count}} GVG plan(s) as used now?', { count })
+            )}</p>`,
+            i18next.t('Mark used')
+        );
+        if (!confirmed) return;
 
         const result = GvgPlans.markUsed();
         if (result.marked > 0) {
@@ -533,6 +544,59 @@ module.exports = {
             Notifier.successRaw(message);
         } else {
             Notifier.warnRaw(message);
+        }
+    },
+
+    /**
+     * 一键脱下：把当前进攻阵容 1 / 2 里角色条目已穿的装备全部脱下。
+     * 同一个角色条目可能同时出现在两个阵容，按 id 去重，只处理一次。
+     */
+    unequipTeam: async () => {
+        const teams = GvgPlans.getTeams();
+        if (!teams.first && !teams.second) {
+            Notifier.warnRaw(i18next.t('No team markers to unequip'));
+            return;
+        }
+
+        const heroes = await GvgTeamGrid.fetchHeroes();
+        const rows = await GvgTeamGrid.getTeamHeroes(heroes);
+
+        const targets = [];
+        const seenHeroIds = new Set();
+        for (const hero of rows) {
+            if (!hero || seenHeroIds.has(hero.id)) continue;
+            seenHeroIds.add(hero.id);
+
+            const equipment = Array.isArray(hero.equipment)
+                ? hero.equipment.filter(Boolean)
+                : [];
+            if (equipment.length) targets.push(hero);
+        }
+
+        if (!targets.length) {
+            Notifier.infoRaw(i18next.t('Attack team has no equipped gear'));
+            return;
+        }
+
+        let unequipped = 0;
+        for (const hero of targets) {
+            try {
+                await Api.unequipHeroById(hero.id);
+                unequipped++;
+            } catch (error) {
+                console.warn('[GVG] unequip failed', hero.name, error);
+            }
+        }
+
+        if (unequipped > 0) Saves.autoSave();
+        await GvgTeamTable.refresh();
+
+        if (unequipped > 0) {
+            Notifier.successRaw(
+                i18next.t('Unequipped {{count}} heroes', { count: unequipped })
+            );
+        } else {
+            Notifier.warnRaw(i18next.t('Attack team has no equipped gear'));
         }
     },
 

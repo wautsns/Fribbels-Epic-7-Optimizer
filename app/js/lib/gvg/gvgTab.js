@@ -567,10 +567,9 @@ module.exports = {
             if (!hero || seenHeroIds.has(hero.id)) continue;
             seenHeroIds.add(hero.id);
 
-            const equipment = Array.isArray(hero.equipment)
-                ? hero.equipment.filter(Boolean)
-                : [];
-            if (equipment.length) targets.push(hero);
+            // equipment 是按部位的对象（Weapon / Helmet …），空槽为 null/undefined
+            const hasGear = Object.values(hero.equipment || {}).some(Boolean);
+            if (hasGear) targets.push(hero);
         }
 
         if (!targets.length) {

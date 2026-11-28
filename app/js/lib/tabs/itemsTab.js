@@ -142,6 +142,11 @@ async function reforgeGear() {
         return;
     }
 
+    if (item.disableReforges) {
+        Notifier.warnRaw(i18next.t('Reforge is disabled for this item'));
+        return;
+    }
+
     ItemAugmenter.augment([item]);
     const editedItem = await Dialog.editGearDialog(item, true, true);
     console.warn("EDITITEMS", editedItem);

@@ -1015,6 +1015,11 @@ module.exports = {
                         </div>
 
                         <div class="editGearFormRow">
+                            <div class="editGearStatLabel" data-t>${i18next.t("Disable reforge")}</div>
+                            <input type="checkbox" id="editGearDisableReforges" ${item.disableReforges ? "checked" : ""}>
+                        </div>
+
+                        <div class="editGearFormRow">
                             <div class="editGearStatLabel" data-t>${i18next.t("Disable mods")}</div>
                             <input type="checkbox" id="editGearDisableMods" ${item.disableMods ? "checked" : ""}>
                         </div>
@@ -1108,6 +1113,7 @@ module.exports = {
                         enhance: parseInt(document.getElementById('editGearEnhance').value) || 0,
                         level: parseInt(document.getElementById('editGearLevel').value) || 0,
                         locked: document.getElementById('editGearLocked').checked,
+                        disableReforges: document.getElementById('editGearDisableReforges').checked,
                         disableMods: document.getElementById('editGearDisableMods').checked,
                     }
 

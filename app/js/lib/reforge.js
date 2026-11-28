@@ -14,13 +14,13 @@ module.exports = {
         return Utils.stringDistance("Gaveleet's", gear.name) > 0.45 && gear.level == 85;
     },
 
-    // Allow only reforging of +15 gear
+    // Allow only reforging of +15 gear; 标记了「禁用重铸」的装备一律按未重铸处理
     isReforgeable: (gear) => {
-        return gear.level == 85 && !module.exports.isGaveleets(gear);
+        return gear.level == 85 && !gear.disableReforges && !module.exports.isGaveleets(gear);
     },
 
     isReforgeableNow: (gear) => {
-        return gear.level == 85 && gear.enhance == 15 && !module.exports.isGaveleets(gear);
+        return gear.level == 85 && gear.enhance == 15 && !gear.disableReforges && !module.exports.isGaveleets(gear);
     },
 
     augmentMaterial: (gear) => {

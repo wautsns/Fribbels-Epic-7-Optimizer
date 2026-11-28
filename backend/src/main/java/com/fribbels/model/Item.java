@@ -52,6 +52,7 @@ public class Item {
     private String heroName;
 
     private boolean locked;
+    private boolean disableReforges;
     private boolean disableMods;
 //    private boolean alreadyPredictedReforge;
     public int reforgeable;

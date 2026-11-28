@@ -1275,7 +1275,7 @@
   "GVG plan details": "GVG plan details",
   "Last modified": "Last modified",
   "Skipped invalid GVG plans": "Skipped invalid GVG plans",
-  "If this lineup requires specific defense positions, type them here": "If this lineup requires specific defense positions, type them here",
+  "Leave empty if there is no positioning requirement": "Leave empty if there is no positioning requirement",
   "Leave empty if there is no intel requirement": "Leave empty if there is no intel requirement",
   "Leave empty if there is no build requirement": "Leave empty if there is no build requirement",
   "Import from hero list": "Import from hero list",

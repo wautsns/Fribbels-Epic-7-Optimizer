@@ -1554,7 +1554,7 @@
   "GVG plan details": "GVG作业详情",
   "Last modified": "最后修改",
   "Skipped invalid GVG plans": "已跳过无效的GVG作业",
-  "If this lineup requires specific defense positions, type them here": "若该阵容要求防守阵容站位, 请输入",
+  "Leave empty if there is no positioning requirement": "若无站位要求, 留空即可",
   "Leave empty if there is no intel requirement": "若无情报要求, 留空即可",
   "Leave empty if there is no build requirement": "若无配装要求, 留空即可",
   "Import from hero list": "从英雄列表带入",

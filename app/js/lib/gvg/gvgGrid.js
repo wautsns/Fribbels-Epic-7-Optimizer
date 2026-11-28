@@ -284,7 +284,7 @@ function renderStrategy(params) {
     if (defenseNote) {
         tags.push(`<span class="gvgTag gvgTagDefense" title="${escapeHtml(defenseNote)}">${escapeHtml(i18next.t('Defense positioning'))}</span>`);
     }
-    // 配装要求（浅蓝，仅当有内容时显示）
+    // 配装要求（浅红，仅当有内容时显示）
     if (buildRequirement) {
         tags.push(`<span class="gvgTag gvgTagBuild" title="${escapeHtml(buildRequirement)}">${escapeHtml(i18next.t('Build requirement'))}</span>`);
     }

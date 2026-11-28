@@ -348,7 +348,7 @@ function buildEditHtml(draft, entries) {
                        value="${escapeHtml(draft.defenseNote)}"
                        placeholder="${escapeHtml(
                            i18next.t(
-                               'If this lineup requires specific defense positions, type them here'
+                               'Leave empty if there is no positioning requirement'
                            )
                        )}">
             </div>

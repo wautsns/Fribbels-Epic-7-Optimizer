@@ -306,7 +306,7 @@ function strategyTooltip(params) {
     if (intel) lines.push(`${i18next.t('Intel requirement')}: ${intel}`);
     if (defenseNote) lines.push(`${i18next.t('Defense positioning')}: ${defenseNote}`);
     if (buildRequirement) lines.push(`${i18next.t('Build requirement')}: ${buildRequirement}`);
-    if (strategy) lines.push(`${i18next.t('Offense strategy')}: ${strategy}`);
+    if (strategy) lines.push(strategy);
     return lines.join('\n');
 }
 

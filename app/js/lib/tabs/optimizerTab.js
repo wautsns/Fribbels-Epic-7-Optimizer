@@ -445,6 +445,20 @@ module.exports = {
             if (sliderEl['rangeslider-js']) sliderEl['rangeslider-js'].update({value: value});
         })
         nrInput.addEventListener('change', () => {
+            // 清空后失焦：空值会让优先级参数变成 undefined（算分变 NaN、还会打一条装备数据报错），
+            // 这里按滑块当前值补回来（滑块是最后一次的有效值），保证传给筛选的一定是整数
+            const min = Number(sliderEl.min) || 0;
+            const max = Number(sliderEl.max) || 100;
+            const raw = Number(nrInput.value);
+            const valid = nrInput.value.trim() !== '' && Number.isFinite(raw);
+            const sliderValue = Number(sliderEl.value);
+            const value = valid
+                ? Math.max(min, Math.min(max, Math.round(raw)))
+                : Number.isFinite(sliderValue) ? Math.round(sliderValue) : min;
+
+            nrInput.value = String(value);
+            if (sliderEl['rangeslider-js']) sliderEl['rangeslider-js'].update({value: value});
+
             if (recalc) recalculateFilters();
         })
     },

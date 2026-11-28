@@ -131,7 +131,7 @@ module.exports = {
             .join('');
 
         const texts = [
-            [i18next.t('Defense positioning'), plan.defenseNote],
+            [i18next.t('Positioning requirement'), plan.defenseNote],
             [i18next.t('Intel requirement'), plan.intel],
             [i18next.t('Build requirement'), plan.buildRequirement],
             [i18next.t('Offense strategy'), plan.strategy],
@@ -342,7 +342,7 @@ function buildEditHtml(draft, entries) {
         <div class="gvgFormSection">
             <div class="gvgFormRow">
                 <span class="gvgFormLabel" data-t>${i18next.t(
-                    'Defense positioning'
+                    'Positioning requirement'
                 )}</span>
                 <input type="text" id="gvgDefenseNote" class="gvgTextInput"
                        value="${escapeHtml(draft.defenseNote)}"

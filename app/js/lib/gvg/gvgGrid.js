@@ -282,7 +282,7 @@ function renderStrategy(params) {
     }
     // 防守站位（浅红，仅当有内容时显示）
     if (defenseNote) {
-        tags.push(`<span class="gvgTag gvgTagDefense" title="${escapeHtml(defenseNote)}">${escapeHtml(i18next.t('Defense positioning'))}</span>`);
+        tags.push(`<span class="gvgTag gvgTagDefense" title="${escapeHtml(defenseNote)}">${escapeHtml(i18next.t('Positioning requirement'))}</span>`);
     }
     // 配装要求（浅红，仅当有内容时显示）
     if (buildRequirement) {
@@ -304,7 +304,7 @@ function strategyTooltip(params) {
     const strategy = (data.strategy || '').trim();
     const lines = [];
     if (intel) lines.push(`${i18next.t('Intel requirement')}: ${intel}`);
-    if (defenseNote) lines.push(`${i18next.t('Defense positioning')}: ${defenseNote}`);
+    if (defenseNote) lines.push(`${i18next.t('Positioning requirement')}: ${defenseNote}`);
     if (buildRequirement) lines.push(`${i18next.t('Build requirement')}: ${buildRequirement}`);
     // 进攻策略：前缀单独一行，内容从冒号后换行开始
     if (strategy) lines.push(`${i18next.t('Offense strategy')}:`, strategy);

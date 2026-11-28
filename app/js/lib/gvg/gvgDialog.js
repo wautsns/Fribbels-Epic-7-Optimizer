@@ -133,6 +133,7 @@ module.exports = {
         const texts = [
             [i18next.t('Defense positioning'), plan.defenseNote],
             [i18next.t('Intel requirement'), plan.intel],
+            [i18next.t('Build requirement'), plan.buildRequirement],
             [i18next.t('Offense strategy'), plan.strategy],
         ]
             .map(
@@ -211,6 +212,7 @@ function buildEmptyDraft() {
         },
         defenseNote: '',
         intel: '',
+        buildRequirement: '',
         strategy: '',
     };
 }
@@ -359,6 +361,18 @@ function buildEditHtml(draft, entries) {
                        placeholder="${escapeHtml(
                            i18next.t(
                                'Leave empty if there is no intel requirement'
+                           )
+                       )}">
+            </div>
+            <div class="gvgFormRow">
+                <span class="gvgFormLabel" data-t>${i18next.t(
+                    'Build requirement'
+                )}</span>
+                <input type="text" id="gvgBuildRequirement" class="gvgTextInput"
+                       value="${escapeHtml(draft.buildRequirement || '')}"
+                       placeholder="${escapeHtml(
+                           i18next.t(
+                               'Leave empty if there is no build requirement'
                            )
                        )}">
             </div>
@@ -710,7 +724,7 @@ function wireEditDialogAfterShow(entries, requirements) {
         if (defense) bindChange(defense, validate);
     });
 
-    ['gvgDefenseNote', 'gvgIntel', 'gvgStrategy'].forEach((id) => {
+    ['gvgDefenseNote', 'gvgIntel', 'gvgBuildRequirement', 'gvgStrategy'].forEach((id) => {
         const element = document.getElementById(id);
         if (element) element.addEventListener('input', validate);
     });
@@ -1006,6 +1020,7 @@ function readPlanFromDialog(draft, requirements) {
         equipOrder: draft && draft.equipOrder ? draft.equipOrder : [0, 1, 2],
         defenseNote: valueOf('gvgDefenseNote'),
         intel: valueOf('gvgIntel'),
+        buildRequirement: valueOf('gvgBuildRequirement'),
         strategy: valueOf('gvgStrategy'),
     };
 }

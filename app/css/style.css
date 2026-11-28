@@ -2575,7 +2575,7 @@ input[type=submit].gvgFilterClear {
   color: #06c;
 }
 
-/* ===== GVG 标签（情报刀 / 探路刀 / 防守站位） ===== */
+/* ===== GVG 标签（情报刀 / 探路刀 / 配装要求 / 防守站位） ===== */
 .gvgStrategyCell {
   display: flex;
   align-items: center;
@@ -2607,6 +2607,11 @@ input[type=submit].gvgFilterClear {
   background-color: #e2f7e2;
   color: #2a7a2a;
   border: 1px solid #c2e9c2;
+}
+.gvgTagBuild {
+  background-color: #e2f0fd;
+  color: #1f5c99;
+  border: 1px solid #c2ddf5;
 }
 .gvgTagDefense {
   background-color: #fde2e2;

@@ -640,6 +640,7 @@ module.exports = {
             members,
             defenseNote: plan.defenseNote,
             intel: plan.intel,
+            buildRequirement: plan.buildRequirement,
             strategy: plan.strategy,
         });
     },
@@ -924,6 +925,7 @@ module.exports = {
                 equipOrder: normalizeEquipOrder(raw.equipOrder),
                 defenseNote: asString(raw.defenseNote),
                 intel: asString(raw.intel),
+                buildRequirement: asString(raw.buildRequirement),
                 strategy: asString(raw.strategy),
             };
         } catch (error) {

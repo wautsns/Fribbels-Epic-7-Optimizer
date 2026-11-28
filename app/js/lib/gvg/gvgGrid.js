@@ -265,10 +265,11 @@ function renderOffenseTeam(params) {
         .join('');
 }
 
-/** "详细说明" 列：情报/探路刀标签 + 防守站位标签 + 进攻策略描述文本。最多显示两行，超出省略号 + tooltip */
+/** "详细说明" 列：情报/探路刀标签 + 配装要求标签 + 防守站位标签 + 进攻策略描述文本。最多显示两行，超出省略号 + tooltip */
 function renderStrategy(params) {
     const data = params.data || {};
     const intel = (data.intel || '').trim();
+    const buildRequirement = (data.buildRequirement || '').trim();
     const defenseNote = (data.defenseNote || '').trim();
     const strategy = (data.strategy || '').trim();
 
@@ -278,6 +279,10 @@ function renderStrategy(params) {
         tags.push(`<span class="gvgTag gvgTagIntel" title="${escapeHtml(intel)}">${escapeHtml(i18next.t('Intel blade'))}</span>`);
     } else {
         tags.push(`<span class="gvgTag gvgTagScout" title="${escapeHtml(i18next.t('No intel requirement'))}">${escapeHtml(i18next.t('Scout blade'))}</span>`);
+    }
+    // 配装要求（浅蓝，仅当有内容时显示）
+    if (buildRequirement) {
+        tags.push(`<span class="gvgTag gvgTagBuild" title="${escapeHtml(buildRequirement)}">${escapeHtml(i18next.t('Build requirement'))}</span>`);
     }
     // 防守站位（浅红，仅当有内容时显示）
     if (defenseNote) {
@@ -290,14 +295,16 @@ function renderStrategy(params) {
     return `<span class="gvgStrategyCell">${tags.join('')}${text}</span>`;
 }
 
-/** strategy 列的 tooltip：情报 + 防守站位 + 策略 合并全文 */
+/** strategy 列的 tooltip：情报 + 配装要求 + 防守站位 + 策略 合并全文 */
 function strategyTooltip(params) {
     const data = params.data || {};
     const intel = (data.intel || '').trim();
+    const buildRequirement = (data.buildRequirement || '').trim();
     const defenseNote = (data.defenseNote || '').trim();
     const strategy = (data.strategy || '').trim();
     const lines = [];
     if (intel) lines.push(intel);
+    if (buildRequirement) lines.push(buildRequirement);
     if (defenseNote) lines.push(defenseNote);
     if (strategy) lines.push(strategy);
     return lines.join('\n');

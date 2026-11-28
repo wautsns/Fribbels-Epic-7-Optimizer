@@ -295,7 +295,7 @@ function renderStrategy(params) {
     return `<span class="gvgStrategyCell">${tags.join('')}${text}</span>`;
 }
 
-/** strategy 列的 tooltip：情报 + 防守站位 + 配装要求 + 策略 合并全文 */
+/** strategy 列的 tooltip：情报 + 防守站位 + 配装要求 + 策略 合并全文，每行带字段前缀 */
 function strategyTooltip(params) {
     const data = params.data || {};
     const intel = (data.intel || '').trim();
@@ -303,10 +303,10 @@ function strategyTooltip(params) {
     const defenseNote = (data.defenseNote || '').trim();
     const strategy = (data.strategy || '').trim();
     const lines = [];
-    if (intel) lines.push(intel);
-    if (defenseNote) lines.push(defenseNote);
-    if (buildRequirement) lines.push(buildRequirement);
-    if (strategy) lines.push(strategy);
+    if (intel) lines.push(`${i18next.t('Intel requirement')}: ${intel}`);
+    if (defenseNote) lines.push(`${i18next.t('Defense positioning')}: ${defenseNote}`);
+    if (buildRequirement) lines.push(`${i18next.t('Build requirement')}: ${buildRequirement}`);
+    if (strategy) lines.push(`${i18next.t('Offense strategy')}: ${strategy}`);
     return lines.join('\n');
 }
 

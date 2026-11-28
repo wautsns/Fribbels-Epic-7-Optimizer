@@ -403,10 +403,11 @@ module.exports = {
         ];
 
         for (const [key, selector] of sliders) {
-            const value = Math.max(0, Math.min(8, Math.round((priorities && priorities[key]) || 0)));
+            // 属性优先级范围 0~100（整数）
+            const value = Math.max(0, Math.min(100, Math.round((priorities && priorities[key]) || 0)));
             const input = document.querySelector(selector + 'Input');
             if (input) {
-                input.setAttribute('value', value);
+                input.value = value;
             }
 
             const slider = document.querySelector(selector);
@@ -421,16 +422,31 @@ module.exports = {
         var nrInput = document.querySelector(slider + 'Input');
         rangesliderJs.create(sliderEl, {
             onSlideEnd: val => {
-                nrInput.setAttribute('value', val)
+                nrInput.value = val
                 if (recalc) {
                     recalculateFilters();
                 }
             },
             onSlide: val => {
-                nrInput.setAttribute('value', val)
+                nrInput.value = val
             },
         })
-        nrInput.addEventListener('input',  ev => sliderEl['rangeslider-js'].update({value: ev.target.value}))
+        // 数字框可以直接输入（属性优先级 0~100），输入时按滑块的 min/max 夹住并同步滑块
+        nrInput.addEventListener('input', ev => {
+            if (ev.target.value === '') return;
+            const raw = Number(ev.target.value);
+            if (!Number.isFinite(raw)) return;
+
+            const min = Number(sliderEl.min) || 0;
+            const max = Number(sliderEl.max) || 100;
+            const value = Math.max(min, Math.min(max, Math.round(raw)));
+            const text = String(value);
+            if (ev.target.value !== text) ev.target.value = text;
+            if (sliderEl['rangeslider-js']) sliderEl['rangeslider-js'].update({value: value});
+        })
+        nrInput.addEventListener('change', () => {
+            if (recalc) recalculateFilters();
+        })
     },
 
     buildTopSlider: (slider, recalc) => {
@@ -763,31 +779,31 @@ module.exports = {
         $("#inputImprintCircuitCd" + index).prop('checked',    !!request.inputImprintCircuitCd);
 
         document.querySelector('#atkSlider' + index)['rangeslider-js'].update({value: inputDisplayNumberNumber(request.inputAtkPriority)})
-        document.querySelector('#atkSlider' + index + 'Input').setAttribute('value', inputDisplayNumberNumber(request.inputAtkPriority))
+        document.querySelector('#atkSlider' + index + 'Input').value = inputDisplayNumberNumber(request.inputAtkPriority)
 
         document.querySelector('#hpSlider' + index)['rangeslider-js'].update({value: inputDisplayNumberNumber(request.inputHpPriority)})
-        document.querySelector('#hpSlider' + index + 'Input').setAttribute('value', inputDisplayNumberNumber(request.inputHpPriority))
+        document.querySelector('#hpSlider' + index + 'Input').value = inputDisplayNumberNumber(request.inputHpPriority)
 
         document.querySelector('#defSlider' + index)['rangeslider-js'].update({value: inputDisplayNumberNumber(request.inputDefPriority)})
-        document.querySelector('#defSlider' + index + 'Input').setAttribute('value', inputDisplayNumberNumber(request.inputDefPriority))
+        document.querySelector('#defSlider' + index + 'Input').value = inputDisplayNumberNumber(request.inputDefPriority)
 
         document.querySelector('#spdSlider' + index)['rangeslider-js'].update({value: inputDisplayNumberNumber(request.inputSpdPriority)})
-        document.querySelector('#spdSlider' + index + 'Input').setAttribute('value', inputDisplayNumberNumber(request.inputSpdPriority))
+        document.querySelector('#spdSlider' + index + 'Input').value = inputDisplayNumberNumber(request.inputSpdPriority)
 
         document.querySelector('#crSlider' + index)['rangeslider-js'].update({value: inputDisplayNumberNumber(request.inputCrPriority)})
-        document.querySelector('#crSlider' + index + 'Input').setAttribute('value', inputDisplayNumberNumber(request.inputCrPriority))
+        document.querySelector('#crSlider' + index + 'Input').value = inputDisplayNumberNumber(request.inputCrPriority)
 
         document.querySelector('#cdSlider' + index)['rangeslider-js'].update({value: inputDisplayNumberNumber(request.inputCdPriority)})
-        document.querySelector('#cdSlider' + index + 'Input').setAttribute('value', inputDisplayNumberNumber(request.inputCdPriority))
+        document.querySelector('#cdSlider' + index + 'Input').value = inputDisplayNumberNumber(request.inputCdPriority)
 
         document.querySelector('#effSlider' + index)['rangeslider-js'].update({value: inputDisplayNumberNumber(request.inputEffPriority)})
-        document.querySelector('#effSlider' + index + 'Input').setAttribute('value', inputDisplayNumberNumber(request.inputEffPriority))
+        document.querySelector('#effSlider' + index + 'Input').value = inputDisplayNumberNumber(request.inputEffPriority)
 
         document.querySelector('#resSlider' + index)['rangeslider-js'].update({value: inputDisplayNumberNumber(request.inputResPriority)})
-        document.querySelector('#resSlider' + index + 'Input').setAttribute('value', inputDisplayNumberNumber(request.inputResPriority))
+        document.querySelector('#resSlider' + index + 'Input').value = inputDisplayNumberNumber(request.inputResPriority)
 
         document.querySelector('#filterSlider' + index)['rangeslider-js'].update({value: inputDisplayNumberNumber(request.inputFilterPriority, 25)})
-        document.querySelector('#filterSlider' + index + 'Input').setAttribute('value', inputDisplayNumberNumber(request.inputFilterPriority, 25))
+        document.querySelector('#filterSlider' + index + 'Input').value = inputDisplayNumberNumber(request.inputFilterPriority, 25)
 
         Selectors.setGearMainAndSetsFromRequest(request, index);
 
@@ -1001,31 +1017,31 @@ module.exports = {
 
 function clearSubstatPriority() {
     document.querySelector('#atkSlider')['rangeslider-js'].update({value: 0})
-    document.querySelector('#atkSliderInput').setAttribute('value', 0)
+    document.querySelector('#atkSliderInput').value = 0
 
     document.querySelector('#hpSlider')['rangeslider-js'].update({value: 0})
-    document.querySelector('#hpSliderInput').setAttribute('value', 0)
+    document.querySelector('#hpSliderInput').value = 0
 
     document.querySelector('#defSlider')['rangeslider-js'].update({value: 0})
-    document.querySelector('#defSliderInput').setAttribute('value', 0)
+    document.querySelector('#defSliderInput').value = 0
 
     document.querySelector('#spdSlider')['rangeslider-js'].update({value: 0})
-    document.querySelector('#spdSliderInput').setAttribute('value', 0)
+    document.querySelector('#spdSliderInput').value = 0
 
     document.querySelector('#crSlider')['rangeslider-js'].update({value: 0})
-    document.querySelector('#crSliderInput').setAttribute('value', 0)
+    document.querySelector('#crSliderInput').value = 0
 
     document.querySelector('#cdSlider')['rangeslider-js'].update({value: 0})
-    document.querySelector('#cdSliderInput').setAttribute('value', 0)
+    document.querySelector('#cdSliderInput').value = 0
 
     document.querySelector('#effSlider')['rangeslider-js'].update({value: 0})
-    document.querySelector('#effSliderInput').setAttribute('value', 0)
+    document.querySelector('#effSliderInput').value = 0
 
     document.querySelector('#resSlider')['rangeslider-js'].update({value: 0})
-    document.querySelector('#resSliderInput').setAttribute('value', 0)
+    document.querySelector('#resSliderInput').value = 0
 
     document.querySelector('#filterSlider')['rangeslider-js'].update({value: 25})
-    document.querySelector('#filterSliderInput').setAttribute('value', 25)
+    document.querySelector('#filterSliderInput').value = 25
 }
 
 function clearStats() {

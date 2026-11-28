@@ -6,9 +6,12 @@
 // the filters (percent points for the percent based stats, flat points for speed), with
 // set bonuses subtracted because those are already granted by the pieces themselves.
 //
-// The final value is a proportion: the stat with the biggest requirement gets 8 and the
-// rest are scaled against it, which keeps the ratios intact no matter how large the
+// The final value is a proportion: the stat with the biggest requirement gets PRIORITY_MAX and
+// the rest are scaled against it, which keeps the ratios intact no matter how large the
 // requirements are.
+
+/* 属性优先级滑块的满值（0~100，数值越大权重越高） */
+const PRIORITY_MAX = 100;
 
 const BASE_PER_ROLL = {
     atk: 8,
@@ -115,44 +118,44 @@ function requirementScores(params, hero, baseStats) {
     if (target.atk != null) {
         const percent = (target.atk - baseStats.atk - artifactAtk) / baseStats.atk * 100;
         const setBonus = (sets[SET_KEYS.atk] || 0) > 0 ? 45 : 0;
-        scores.atk = (percent - setBonus) * (8 / BASE_PER_ROLL.atk);
+        scores.atk = (percent - setBonus) * (PRIORITY_MAX / BASE_PER_ROLL.atk);
     }
 
     if (target.hp != null) {
         const percent = (target.hp - baseStats.hp - artifactHp) / baseStats.hp * 100;
         const setBonus = (sets[SET_KEYS.hp] || 0) * 20 + ((sets.WarfareSet || 0) > 0 ? 20 : 0);
-        scores.hp = (percent - setBonus) * (8 / BASE_PER_ROLL.hp);
+        scores.hp = (percent - setBonus) * (PRIORITY_MAX / BASE_PER_ROLL.hp);
     }
 
     if (target.def != null) {
         const percent = (target.def - baseStats.def - artifactDef) / baseStats.def * 100;
         const setBonus = (sets[SET_KEYS.def] || 0) * 20;
-        scores.def = (percent - setBonus) * (8 / BASE_PER_ROLL.def);
+        scores.def = (percent - setBonus) * (PRIORITY_MAX / BASE_PER_ROLL.def);
     }
 
     if (target.spd != null) {
         const setBonus = (sets.SpeedSet || 0) > 0 ? 25 : ((sets.WeakeningSet || 0) > 0 ? 15 : 0);
-        scores.spd = (target.spd - baseStats.spd - setBonus) * (8 / BASE_PER_ROLL.spd);
+        scores.spd = (target.spd - baseStats.spd - setBonus) * (PRIORITY_MAX / BASE_PER_ROLL.spd);
     }
 
     if (target.cr != null) {
         const setBonus = (sets[SET_KEYS.cr] || 0) * 12;
-        scores.cr = (target.cr - baseStats.cr - setBonus) * (8 / BASE_PER_ROLL.cr);
+        scores.cr = (target.cr - baseStats.cr - setBonus) * (PRIORITY_MAX / BASE_PER_ROLL.cr);
     }
 
     if (target.cd != null) {
         const setBonus = (sets[SET_KEYS.cd] || 0) > 0 ? 60 : 0;
-        scores.cd = (target.cd - baseStats.cd - setBonus) * (8 / BASE_PER_ROLL.cd);
+        scores.cd = (target.cd - baseStats.cd - setBonus) * (PRIORITY_MAX / BASE_PER_ROLL.cd);
     }
 
     if (target.eff != null) {
         const setBonus = (sets[SET_KEYS.eff] || 0) * 20;
-        scores.eff = (target.eff - baseStats.eff - setBonus) * (8 / BASE_PER_ROLL.eff);
+        scores.eff = (target.eff - baseStats.eff - setBonus) * (PRIORITY_MAX / BASE_PER_ROLL.eff);
     }
 
     if (target.res != null) {
         const setBonus = (sets[SET_KEYS.res] || 0) * 20;
-        scores.res = (target.res - baseStats.res - setBonus) * (8 / BASE_PER_ROLL.res);
+        scores.res = (target.res - baseStats.res - setBonus) * (PRIORITY_MAX / BASE_PER_ROLL.res);
     }
 
     for (const key of STAT_KEYS) {
@@ -162,7 +165,7 @@ function requirementScores(params, hero, baseStats) {
     return scores;
 }
 
-// proportion against the biggest requirement: 8 for the strongest one, scaled for the rest
+// proportion against the biggest requirement: PRIORITY_MAX for the strongest one, scaled for the rest
 function toPriorities(scores) {
     const priorities = {};
     let max = 0;
@@ -176,7 +179,7 @@ function toPriorities(scores) {
         if (max <= 0 || score <= 0) {
             priorities[key] = 0;
         } else {
-            priorities[key] = Math.min(8, Math.max(1, Math.round(8 * score / max)));
+            priorities[key] = Math.min(PRIORITY_MAX, Math.max(1, Math.round(PRIORITY_MAX * score / max)));
         }
     }
 

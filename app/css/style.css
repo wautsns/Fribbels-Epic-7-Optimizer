@@ -457,10 +457,18 @@ input, button {
 }
 
 .sliderInput {
-  width: 30px;
+  /* 属性优先级是 0~100，三位数需要比原来的 30px 宽一点 */
+  width: 36px;
   text-align: center;
   /*margin-right: 5px;*/
   margin-bottom: 1px;
+}
+
+/* 数字框可手动输入后，隐藏 Chromium 的上下箭头，避免三位数被挤 */
+.sliderInput::-webkit-outer-spin-button,
+.sliderInput::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
 }
 
 .sliderContainer {

@@ -107,7 +107,7 @@ node_modules/             Electron 及前端依赖（含 electron/dist/electron.
 
 ## 六、GVG 作业要点
 
-- 数据模型（`gvgPlans.js`）：`{ id, def{defense.heroCodes[3]}, offense.members[3], tags, defenseNote, intel, strategy, equipOrder[3], createdAt/updatedAt/lastUsedAt }`
+- 数据模型（`gvgPlans.js`）：`{ id, defense.heroCodes[3], offense.members[3], intel, attackRequirement, strategy, equipOrder[3], createdAt/lastUsedAt }`
   - 每个 member：`{ heroCode, position(front/bottom/top), artifact:{code,name,minLevel}, imprintMode(self|team), ee('none'|'exclusive'), requirement(整份配装器请求) }`
   - 英雄用 **heroCode**（跨设备稳定），不用本机 hero.id；神器存 **code**，名字只做消歧
 - 进攻阵容 1/2 是**本机状态**（localStorage，`GvgPlans.getTeams/pinFirst/pinSecond/clearTeams`），不进作业数据、不随导出走，排序位置不再决定归属

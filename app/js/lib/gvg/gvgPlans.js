@@ -638,9 +638,8 @@ module.exports = {
         return stableStringify({
             defense: plan.defense.heroCodes.slice().sort(),
             members,
-            defenseNote: plan.defenseNote,
             intel: plan.intel,
-            buildRequirement: plan.buildRequirement,
+            attackRequirement: plan.attackRequirement,
             strategy: plan.strategy,
         });
     },
@@ -923,9 +922,8 @@ module.exports = {
                 defense,
                 offense: { members },
                 equipOrder: normalizeEquipOrder(raw.equipOrder),
-                defenseNote: asString(raw.defenseNote),
                 intel: asString(raw.intel),
-                buildRequirement: asString(raw.buildRequirement),
+                attackRequirement: asString(raw.attackRequirement),
                 strategy: asString(raw.strategy),
             };
         } catch (error) {

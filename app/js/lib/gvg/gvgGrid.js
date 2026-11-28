@@ -265,12 +265,11 @@ function renderOffenseTeam(params) {
         .join('');
 }
 
-/** "详细说明" 列：情报/探路刀标签 + 防守站位标签 + 配装要求标签 + 进攻策略描述文本。最多显示两行，超出省略号 + tooltip */
+/** "详细说明" 列：情报/探路刀标签 + 进攻要求标签 + 进攻策略描述文本。最多显示两行，超出省略号 + tooltip */
 function renderStrategy(params) {
     const data = params.data || {};
     const intel = (data.intel || '').trim();
-    const buildRequirement = (data.buildRequirement || '').trim();
-    const defenseNote = (data.defenseNote || '').trim();
+    const attackRequirement = (data.attackRequirement || '').trim();
     const strategy = (data.strategy || '').trim();
 
     const tags = [];
@@ -280,13 +279,9 @@ function renderStrategy(params) {
     } else {
         tags.push(`<span class="gvgTag gvgTagScout" title="${escapeHtml(i18next.t('No intel requirement'))}">${escapeHtml(i18next.t('Scout blade'))}</span>`);
     }
-    // 防守站位（浅红，仅当有内容时显示）
-    if (defenseNote) {
-        tags.push(`<span class="gvgTag gvgTagDefense" title="${escapeHtml(defenseNote)}">${escapeHtml(i18next.t('Positioning requirement'))}</span>`);
-    }
-    // 配装要求（浅红，仅当有内容时显示）
-    if (buildRequirement) {
-        tags.push(`<span class="gvgTag gvgTagBuild" title="${escapeHtml(buildRequirement)}">${escapeHtml(i18next.t('Build requirement'))}</span>`);
+    // 进攻要求（浅红，仅当有内容时显示）
+    if (attackRequirement) {
+        tags.push(`<span class="gvgTag gvgTagAttack" title="${escapeHtml(attackRequirement)}">${escapeHtml(i18next.t('Attack requirement'))}</span>`);
     }
 
     const textStyle = 'display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:100%';
@@ -295,17 +290,15 @@ function renderStrategy(params) {
     return `<span class="gvgStrategyCell">${tags.join('')}${text}</span>`;
 }
 
-/** strategy 列的 tooltip：情报 + 防守站位 + 配装要求 + 策略 合并全文，每行带字段前缀 */
+/** strategy 列的 tooltip：情报 + 进攻要求 + 策略 合并全文，每行带字段前缀 */
 function strategyTooltip(params) {
     const data = params.data || {};
     const intel = (data.intel || '').trim();
-    const buildRequirement = (data.buildRequirement || '').trim();
-    const defenseNote = (data.defenseNote || '').trim();
+    const attackRequirement = (data.attackRequirement || '').trim();
     const strategy = (data.strategy || '').trim();
     const lines = [];
     if (intel) lines.push(`${i18next.t('Intel requirement')}: ${intel}`);
-    if (defenseNote) lines.push(`${i18next.t('Positioning requirement')}: ${defenseNote}`);
-    if (buildRequirement) lines.push(`${i18next.t('Build requirement')}: ${buildRequirement}`);
+    if (attackRequirement) lines.push(`${i18next.t('Attack requirement')}: ${attackRequirement}`);
     // 进攻策略：前缀单独一行，内容从冒号后换行开始
     if (strategy) lines.push(`${i18next.t('Offense strategy')}:`, strategy);
     return lines.join('\n');

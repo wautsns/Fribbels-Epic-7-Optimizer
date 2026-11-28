@@ -131,9 +131,8 @@ module.exports = {
             .join('');
 
         const texts = [
-            [i18next.t('Positioning requirement'), plan.defenseNote],
             [i18next.t('Intel requirement'), plan.intel],
-            [i18next.t('Build requirement'), plan.buildRequirement],
+            [i18next.t('Attack requirement'), plan.attackRequirement],
             [i18next.t('Offense strategy'), plan.strategy],
         ]
             .map(
@@ -210,9 +209,8 @@ function buildEmptyDraft() {
                 requirement: null,
             })),
         },
-        defenseNote: '',
         intel: '',
-        buildRequirement: '',
+        attackRequirement: '',
         strategy: '',
     };
 }
@@ -342,18 +340,6 @@ function buildEditHtml(draft, entries) {
         <div class="gvgFormSection">
             <div class="gvgFormRow">
                 <span class="gvgFormLabel" data-t>${i18next.t(
-                    'Positioning requirement'
-                )}</span>
-                <input type="text" id="gvgDefenseNote" class="gvgTextInput"
-                       value="${escapeHtml(draft.defenseNote)}"
-                       placeholder="${escapeHtml(
-                           i18next.t(
-                               'Leave empty if there is no positioning requirement'
-                           )
-                       )}">
-            </div>
-            <div class="gvgFormRow">
-                <span class="gvgFormLabel" data-t>${i18next.t(
                     'Intel requirement'
                 )}</span>
                 <input type="text" id="gvgIntel" class="gvgTextInput"
@@ -366,13 +352,13 @@ function buildEditHtml(draft, entries) {
             </div>
             <div class="gvgFormRow">
                 <span class="gvgFormLabel" data-t>${i18next.t(
-                    'Build requirement'
+                    'Attack requirement'
                 )}</span>
-                <input type="text" id="gvgBuildRequirement" class="gvgTextInput"
-                       value="${escapeHtml(draft.buildRequirement || '')}"
+                <input type="text" id="gvgAttackRequirement" class="gvgTextInput"
+                       value="${escapeHtml(draft.attackRequirement || '')}"
                        placeholder="${escapeHtml(
                            i18next.t(
-                               'Leave empty if there is no build requirement'
+                               'Leave empty if there is no attack requirement'
                            )
                        )}">
             </div>
@@ -724,7 +710,7 @@ function wireEditDialogAfterShow(entries, requirements) {
         if (defense) bindChange(defense, validate);
     });
 
-    ['gvgDefenseNote', 'gvgIntel', 'gvgBuildRequirement', 'gvgStrategy'].forEach((id) => {
+    ['gvgIntel', 'gvgAttackRequirement', 'gvgStrategy'].forEach((id) => {
         const element = document.getElementById(id);
         if (element) element.addEventListener('input', validate);
     });
@@ -1018,9 +1004,8 @@ function readPlanFromDialog(draft, requirements) {
         defense: { heroCodes },
         offense: { members },
         equipOrder: draft && draft.equipOrder ? draft.equipOrder : [0, 1, 2],
-        defenseNote: valueOf('gvgDefenseNote'),
         intel: valueOf('gvgIntel'),
-        buildRequirement: valueOf('gvgBuildRequirement'),
+        attackRequirement: valueOf('gvgAttackRequirement'),
         strategy: valueOf('gvgStrategy'),
     };
 }

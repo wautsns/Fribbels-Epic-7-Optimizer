@@ -715,8 +715,6 @@ input, button {
    用 pre 而非 pre-line：行内（含空格处）不折行，只在 \n 处换行。 */
 .ag-theme-balham .ag-tooltip {
   white-space: pre !important;
-  font-size: 15px !important;
-  line-height: 1.5;
 }
 
 .ag-theme-balham .ag-overlay-loading-wrapper {
@@ -2577,13 +2575,30 @@ input[type=submit].gvgFilterClear {
   color: #06c;
 }
 
-/* ===== GVG 标签（情报刀 / 探路刀 / 进攻要求） ===== */
+/* ===== GVG 标签（情报刀 / 探路刀） ===== */
 .gvgStrategyCell {
   display: flex;
   align-items: center;
   gap: 4px;
   flex: 1;
   min-width: 0;
+}
+/* 详细信息列的自定义 tooltip：即时定位、悬浮不自动消失 */
+.gvgStrategyTooltip {
+  position: fixed;
+  z-index: 9999;
+  display: none;
+  max-width: 420px;
+  padding: 6px 10px;
+  border: 1px solid #bdc3c7;
+  border-radius: 2px;
+  background-color: #f5f7f7;
+  color: #000;
+  font-size: 15px;
+  line-height: 1.5;
+  white-space: pre-line;
+  pointer-events: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 .gvgStrategyText {
   flex: 1;

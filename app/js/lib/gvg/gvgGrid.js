@@ -26,6 +26,87 @@ const filterCodes = ['', '', '', '', ''];
 let gvgGrid = null;
 let selectedRowId = null;
 
+/* ------------------------------------------------------------------ *
+ * 详细信息列的自定义 tooltip
+ * ag-grid 26 的 tooltip 无法关闭「显示 10 秒后自动隐藏」这个写死的行为，
+ * 而详细信息经常要反复对照，所以自己实现：悬浮 300ms 显示，鼠标不离开就一直保留。
+ * ------------------------------------------------------------------ */
+const STRATEGY_TOOLTIP_DELAY = 300;
+
+let strategyTooltipEl = null;
+let strategyTooltipTimer = null;
+let strategyTooltipCell = null;
+let strategyTooltipMouseEvent = null;
+
+function ensureStrategyTooltipEl() {
+    if (!strategyTooltipEl || !strategyTooltipEl.isConnected) {
+        strategyTooltipEl = document.createElement('div');
+        strategyTooltipEl.className = 'gvgStrategyTooltip';
+        document.body.appendChild(strategyTooltipEl);
+    }
+    return strategyTooltipEl;
+}
+
+function hideStrategyTooltip() {
+    if (strategyTooltipTimer) {
+        clearTimeout(strategyTooltipTimer);
+        strategyTooltipTimer = null;
+    }
+    strategyTooltipCell = null;
+    if (strategyTooltipEl) strategyTooltipEl.style.display = 'none';
+}
+
+function showStrategyTooltip(text, ev) {
+    if (!text) return;
+    const el = ensureStrategyTooltipEl();
+    el.textContent = text;
+    el.style.display = 'block';
+
+    // 先渲染拿到尺寸，再按鼠标位置摆放，避免贴边溢出
+    const rect = el.getBoundingClientRect();
+    let left = ev.clientX + 14;
+    let top = ev.clientY + 18;
+    if (left + rect.width > window.innerWidth - 8) left = window.innerWidth - rect.width - 8;
+    if (top + rect.height > window.innerHeight - 8) top = ev.clientY - rect.height - 12;
+    el.style.left = `${Math.max(8, left)}px`;
+    el.style.top = `${Math.max(8, top)}px`;
+}
+
+/** 事件委托：进入详细信息单元格延迟显示，离开则收起（只绑定一次） */
+function wireStrategyTooltip(gridDiv) {
+    gridDiv.addEventListener('mouseover', (e) => {
+        const cell = e.target && e.target.closest ? e.target.closest('.gvgStrategyCell') : null;
+        if (!cell) return;
+        strategyTooltipMouseEvent = e;
+        // 在同一个单元格的子元素之间移动时，不重置计时器
+        if (cell === strategyTooltipCell) return;
+
+        hideStrategyTooltip();
+        strategyTooltipCell = cell;
+        const text = cell.dataset.gvgTooltip
+            ? decodeURIComponent(cell.dataset.gvgTooltip)
+            : '';
+        if (!text) return;
+
+        strategyTooltipTimer = setTimeout(() => {
+            strategyTooltipTimer = null;
+            showStrategyTooltip(text, strategyTooltipMouseEvent);
+        }, STRATEGY_TOOLTIP_DELAY);
+    });
+
+    gridDiv.addEventListener('mouseout', (e) => {
+        const cell = e.target && e.target.closest ? e.target.closest('.gvgStrategyCell') : null;
+        if (!cell) return;
+        // 在同一个单元格内部的子元素之间移动不算离开
+        if (e.relatedTarget && cell.contains(e.relatedTarget)) return;
+        hideStrategyTooltip();
+    });
+
+    // 滚动后 tooltip 位置会失效，直接收起
+    gridDiv.addEventListener('scroll', hideStrategyTooltip, true);
+    window.addEventListener('resize', hideStrategyTooltip);
+}
+
 module.exports = {
     initialize: () => {
         const localeText =
@@ -79,7 +160,6 @@ module.exports = {
                     flex: 1,
                     minWidth: 120,
                     cellRenderer: renderStrategy,
-                    tooltipValueGetter: strategyTooltip,
                     // 表头居中（ag-grid 默认），单元格内容左对齐
                     cellStyle: {
                         height: '100%',
@@ -110,8 +190,6 @@ module.exports = {
             // 4 列宽度总是正好铺满视口（只有 strategy 列 flex），关掉横向滚动条，
             // 避免 flex 算出小数宽度后被四舍五入出 1px 溢出、出现"永远有个右滚条"
             suppressHorizontalScroll: true,
-            // ag-grid 26 会把该值下限钳到 200ms
-            tooltipShowDelay: 300,
             getRowNodeId: (data) => data.id,
             isExternalFilterPresent: () => filterCodes.some((code) => !!code),
             doesExternalFilterPass: (node) => matchesDefenseFilters(node.data),
@@ -139,6 +217,7 @@ module.exports = {
 
         const gridDiv = document.getElementById('gvg-plans-table');
         gvgGrid = new Grid(gridDiv, gridOptions);
+        wireStrategyTooltip(gridDiv);
 
         module.exports.refresh();
     },
@@ -146,6 +225,7 @@ module.exports = {
     /** 数据或筛选变化后重画；数据来自 GvgPlans（已排序），选中行尽量保留 */
     refresh: () => {
         if (!gvgGrid || !gvgGrid.gridOptions.api) return;
+        hideStrategyTooltip();
 
         const api = gvgGrid.gridOptions.api;
         const sorted = GvgPlans.getSorted();
@@ -274,7 +354,7 @@ function renderStrategy(params) {
     const tags = [];
     // 情报刀（浅红）/ 探路刀（浅绿）
     // 不在标签上加原生 title：否则会额外弹出浏览器自带小字 tooltip，
-    // 内容统一由 strategyTooltip 的 ag-grid 自定义 tooltip（即时显示）提供
+    // 内容统一由下面自定义的 strategyTooltip 提供
     if (intel) {
         tags.push(`<span class="gvgTag gvgTagIntel">${escapeHtml(i18next.t('Intel blade'))}</span>`);
     } else {
@@ -284,7 +364,10 @@ function renderStrategy(params) {
     const textStyle = 'display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:100%';
     const text = `<span class="gvgStrategyText" style="${textStyle}">${escapeHtml(strategy || '-')}</span>`;
 
-    return `<span class="gvgStrategyCell">${tags.join('')}${text}</span>`;
+    // tooltip 内容编码后放进 data 属性，避免换行/引号在属性里出问题
+    const tooltipData = encodeURIComponent(strategyTooltip(params));
+
+    return `<span class="gvgStrategyCell" data-gvg-tooltip="${tooltipData}">${tags.join('')}${text}</span>`;
 }
 
 /** strategy 列的 tooltip：情报 + 进攻要求 + 策略 合并全文，每行带字段前缀 */

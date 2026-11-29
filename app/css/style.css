@@ -2608,11 +2608,6 @@ input[type=submit].gvgFilterClear {
   color: #2a7a2a;
   border: 1px solid #c2e9c2;
 }
-.gvgTagAttack {
-  background-color: #fde2e2;
-  color: #a33;
-  border: 1px solid #f5c2c2;
-}
 
 /* ===== GVG 编辑 / 详情弹窗 ===== */
 .gvgForm {

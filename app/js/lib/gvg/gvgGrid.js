@@ -111,7 +111,6 @@ module.exports = {
             // 避免 flex 算出小数宽度后被四舍五入出 1px 溢出、出现"永远有个右滚条"
             suppressHorizontalScroll: true,
             tooltipShowDelay: 0,
-            enableBrowserTooltips: true,
             getRowNodeId: (data) => data.id,
             isExternalFilterPresent: () => filterCodes.some((code) => !!code),
             doesExternalFilterPass: (node) => matchesDefenseFilters(node.data),
@@ -273,10 +272,12 @@ function renderStrategy(params) {
 
     const tags = [];
     // 情报刀（浅红）/ 探路刀（浅绿）
+    // 不在标签上加原生 title：否则会额外弹出浏览器自带小字 tooltip，
+    // 内容统一由 strategyTooltip 的 ag-grid 自定义 tooltip（即时显示）提供
     if (intel) {
-        tags.push(`<span class="gvgTag gvgTagIntel" title="${escapeHtml(intel)}">${escapeHtml(i18next.t('Intel blade'))}</span>`);
+        tags.push(`<span class="gvgTag gvgTagIntel">${escapeHtml(i18next.t('Intel blade'))}</span>`);
     } else {
-        tags.push(`<span class="gvgTag gvgTagScout" title="${escapeHtml(i18next.t('No intel requirement'))}">${escapeHtml(i18next.t('Scout blade'))}</span>`);
+        tags.push(`<span class="gvgTag gvgTagScout">${escapeHtml(i18next.t('Scout blade'))}</span>`);
     }
 
     const textStyle = 'display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:100%';

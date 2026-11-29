@@ -715,6 +715,8 @@ input, button {
    用 pre 而非 pre-line：行内（含空格处）不折行，只在 \n 处换行。 */
 .ag-theme-balham .ag-tooltip {
   white-space: pre !important;
+  font-size: 15px !important;
+  line-height: 1.5;
 }
 
 .ag-theme-balham .ag-overlay-loading-wrapper {

@@ -342,25 +342,17 @@ function buildEditHtml(draft, entries) {
                 <span class="gvgFormLabel" data-t>${i18next.t(
                     'Intel requirement'
                 )}</span>
-                <input type="text" id="gvgIntel" class="gvgTextInput"
-                       value="${escapeHtml(draft.intel)}"
-                       placeholder="${escapeHtml(
-                           i18next.t(
-                               'Leave empty if there is no intel requirement'
-                           )
-                       )}">
+                <textarea id="gvgIntel" class="gvgTextArea" rows="1" placeholder="${escapeHtml(
+                    i18next.t('Leave empty if there is no intel requirement')
+                )}">${escapeHtml(draft.intel)}</textarea>
             </div>
             <div class="gvgFormRow">
                 <span class="gvgFormLabel" data-t>${i18next.t(
                     'Attack requirement'
                 )}</span>
-                <input type="text" id="gvgAttackRequirement" class="gvgTextInput"
-                       value="${escapeHtml(draft.attackRequirement || '')}"
-                       placeholder="${escapeHtml(
-                           i18next.t(
-                               'Leave empty if there is no attack requirement'
-                           )
-                       )}">
+                <textarea id="gvgAttackRequirement" class="gvgTextArea" rows="1" placeholder="${escapeHtml(
+                    i18next.t('Leave empty if there is no attack requirement')
+                )}">${escapeHtml(draft.attackRequirement || '')}</textarea>
             </div>
             <div class="gvgFormRow">
                 <span class="gvgFormLabel" data-t>${i18next.t(

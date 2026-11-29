@@ -381,15 +381,13 @@ function strategyTooltip(params) {
     const rows = [];
     if (intel) rows.push(tooltipRow('Intel requirement', intel));
     if (attackRequirement) rows.push(tooltipRow('Attack requirement', attackRequirement));
-    // 进攻策略通常较长：字段名单独一行，内容从下一行开始
-    if (strategy) rows.push(tooltipRow('Offense strategy', strategy, true));
+    if (strategy) rows.push(tooltipRow('Offense strategy', strategy));
     return rows.join('');
 }
 
-function tooltipRow(labelKey, value, labelOnOwnLine) {
-    return `<div class="gvgTooltipRow${
-        labelOnOwnLine ? ' gvgTooltipRowBlock' : ''
-    }"><span class="gvgTooltipLabel">${escapeHtml(
+/** 每个字段都是「字段名一行、内容另起一行」，长文本更好读 */
+function tooltipRow(labelKey, value) {
+    return `<div class="gvgTooltipRow"><span class="gvgTooltipLabel">${escapeHtml(
         i18next.t(labelKey)
     )}</span><span class="gvgTooltipValue">${escapeHtml(value)}</span></div>`;
 }

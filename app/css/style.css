@@ -2588,7 +2588,7 @@ input[type=submit].gvgFilterClear {
   position: fixed;
   z-index: 9999;
   display: none;
-  max-width: 640px;
+  max-width: 800px;
   padding: 6px 10px;
   border: 1px solid #bdc3c7;
   border-radius: 2px;

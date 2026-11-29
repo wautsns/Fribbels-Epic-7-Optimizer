@@ -59,7 +59,8 @@ function hideStrategyTooltip() {
 function showStrategyTooltip(text, ev) {
     if (!text) return;
     const el = ensureStrategyTooltipEl();
-    el.textContent = text;
+    // 内容里的字段值都做过 escapeHtml，可以直接按 HTML 渲染
+    el.innerHTML = text;
     el.style.display = 'block';
 
     // 先渲染拿到尺寸，再按鼠标位置摆放，避免贴边溢出
@@ -370,18 +371,24 @@ function renderStrategy(params) {
     return `<span class="gvgStrategyCell" data-gvg-tooltip="${tooltipData}">${tags.join('')}${text}</span>`;
 }
 
-/** strategy 列的 tooltip：情报 + 进攻要求 + 策略 合并全文，每行带字段前缀 */
+/** 详细信息列的 tooltip：情报 + 进攻要求 + 策略，每行的字段名加粗强调（值全部走 escapeHtml） */
 function strategyTooltip(params) {
     const data = params.data || {};
     const intel = (data.intel || '').trim();
     const attackRequirement = (data.attackRequirement || '').trim();
     const strategy = (data.strategy || '').trim();
-    const lines = [];
-    if (intel) lines.push(`${i18next.t('Intel requirement')}: ${intel}`);
-    if (attackRequirement) lines.push(`${i18next.t('Attack requirement')}: ${attackRequirement}`);
-    // 进攻策略：前缀单独一行，内容从冒号后换行开始
-    if (strategy) lines.push(`${i18next.t('Offense strategy')}:`, strategy);
-    return lines.join('\n');
+
+    const rows = [];
+    if (intel) rows.push(tooltipRow('Intel requirement', intel));
+    if (attackRequirement) rows.push(tooltipRow('Attack requirement', attackRequirement));
+    if (strategy) rows.push(tooltipRow('Offense strategy', strategy));
+    return rows.join('');
+}
+
+function tooltipRow(labelKey, value) {
+    return `<div class="gvgTooltipRow"><span class="gvgTooltipLabel">${escapeHtml(
+        i18next.t(labelKey)
+    )}</span><span class="gvgTooltipValue">${escapeHtml(value)}</span></div>`;
 }
 
 function renderActions(params) {

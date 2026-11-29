@@ -2596,9 +2596,31 @@ input[type=submit].gvgFilterClear {
   color: #000;
   font-size: 15px;
   line-height: 1.5;
-  white-space: pre-line;
+  white-space: normal;
   pointer-events: none;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+/* 每个字段一行：字段名加粗 + 强调色，和内容明显区分 */
+.gvgTooltipRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+}
+.gvgTooltipRow + .gvgTooltipRow {
+  margin-top: 4px;
+}
+.gvgTooltipLabel {
+  flex-shrink: 0;
+  font-weight: 700;
+  color: #a33;
+}
+.gvgTooltipLabel::after {
+  content: ':';
+}
+.gvgTooltipValue {
+  min-width: 0;
+  white-space: pre-line;
+  color: #000;
 }
 .gvgStrategyText {
   flex: 1;

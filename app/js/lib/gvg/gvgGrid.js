@@ -110,7 +110,8 @@ module.exports = {
             // 4 列宽度总是正好铺满视口（只有 strategy 列 flex），关掉横向滚动条，
             // 避免 flex 算出小数宽度后被四舍五入出 1px 溢出、出现"永远有个右滚条"
             suppressHorizontalScroll: true,
-            tooltipShowDelay: 0,
+            // ag-grid 26 会把该值下限钳到 200ms
+            tooltipShowDelay: 300,
             getRowNodeId: (data) => data.id,
             isExternalFilterPresent: () => filterCodes.some((code) => !!code),
             doesExternalFilterPass: (node) => matchesDefenseFilters(node.data),

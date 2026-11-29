@@ -2609,6 +2609,11 @@ input[type=submit].gvgFilterClear {
 .gvgTooltipRow + .gvgTooltipRow {
   margin-top: 4px;
 }
+/* 长内容字段（进攻策略）：字段名单独一行，内容另起一行 */
+.gvgTooltipRowBlock {
+  flex-direction: column;
+  gap: 0;
+}
 .gvgTooltipLabel {
   flex-shrink: 0;
   font-weight: 700;

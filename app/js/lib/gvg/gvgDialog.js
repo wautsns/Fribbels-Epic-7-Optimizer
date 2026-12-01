@@ -562,15 +562,10 @@ function refreshEeControl(index, heroId, value) {
             heroId,
             wanted
         )}</select>`;
-        // 如果已经是 select 且 multiple-select 还在，用 innerHTML 替换原生选项后需要 refresh 插件
+        // 已经是 select：只替换选项。专属是原生 select，不能被 multiple-select 接管
+        //（插件会把它包成 .ms-parent，未指定宽度时收缩成 0 宽，只剩一条竖线）
         if (container.tagName === 'SELECT') {
             container.innerHTML = buildEeOptionHtml(heroId, wanted);
-            // multiple-select 插件刷新
-            if (typeof $ !== 'undefined' && $.fn && $.fn.multipleSelect) {
-                try {
-                    $(`#gvgOffense${index}Ee`).multipleSelect('refresh');
-                } catch (e) {}
-            }
         } else {
             container.outerHTML = newHtml;
         }

@@ -2680,25 +2680,17 @@ input[type=submit].gvgFilterClear {
   width: max-content;
   max-width: 100%;
 }
-/* 专属（可升级 / 光暗 5★）没有可选项时渲染成只读 span，它匹配不到上面的 select 规则，
-   没有边框和内边距，宽度只有文字那么宽（≈14px）—— 看起来像下拉框被挤没了。
-   这里补成和原生 select 一致的外框，并锁一个最小宽度，保证任何时候都不会塌掉。 */
-.gvgForm span.gvgNativeSelect {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 56px;
-  height: 28px;
-  padding: 0 4px;
-  border: 1px solid #aab;
-  border-radius: 4px;
+/* 专属（光暗 5★ / 无专属）固定显示 disabled select，保持与可编辑 select 同宽，
+   箭头由浏览器原生绘制（disabled 态下会自动变灰，作为不可交互的视觉暗示）。 */
+.gvgForm select.gvgNativeSelect:disabled {
   background-color: #fff;
   color: #444;
-  font-size: 14px;
-  box-sizing: border-box;
+  cursor: default;
 }
 .gvgForm select.gvgShortSelect {
-  min-width: 56px;
+  /* 固定宽度，覆盖父级 select.gvgNativeSelect 的 width:max-content，
+     保证 disabled（有/无）和可编辑（Ⅰ/Ⅱ/Ⅲ/任意）两种态宽度完全一致 */
+  width: 72px;
 }
 .gvgForm textarea {
   border: 1px solid #aab;

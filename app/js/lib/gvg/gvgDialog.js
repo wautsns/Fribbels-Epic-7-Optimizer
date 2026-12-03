@@ -534,9 +534,10 @@ function eeReadOnlyLabel(heroId) {
  */
 function buildEeControlHtml(index, heroId, currentValue) {
     if (eeIsReadOnly(heroId)) {
-        const display = eeReadOnlyLabel(heroId);
         const value = eeReadOnlyValue(heroId);
-        return `<span id="gvgOffense${index}Ee" class="gvgNativeSelect gvgReadOnlyText" data-ee-value="${value}">${escapeHtml(display)}</span>`;
+        return `<select id="gvgOffense${index}Ee" class="gvgNativeSelect gvgShortSelect" disabled>
+            <option value="${value}">${escapeHtml(eeReadOnlyLabel(heroId))}</option>
+        </select>`;
     }
     // 三色有专属 → 下拉
     return `<select id="gvgOffense${index}Ee" class="gvgNativeSelect gvgShortSelect">${buildEeOptionHtml(
@@ -545,30 +546,22 @@ function buildEeControlHtml(index, heroId, currentValue) {
     )}</select>`;
 }
 
-/** 刷新 ee 控件（select ↔ span 切换 + 值更新） */
+/** 刷新 ee 控件（disabled select ↔ select 切换 + 值更新） */
 function refreshEeControl(index, heroId, value) {
     const container = document.getElementById(`gvgOffense${index}Ee`);
     if (!container) return;
 
     if (eeIsReadOnly(heroId)) {
-        // 换成 span
-        const display = eeReadOnlyLabel(heroId);
+        // 换成 disabled select（固定显示灰色箭头，与可编辑 select 宽度对齐）
         const v = eeReadOnlyValue(heroId);
-        container.outerHTML = `<span id="gvgOffense${index}Ee" class="gvgNativeSelect gvgReadOnlyText" data-ee-value="${v}">${escapeHtml(display)}</span>`;
+        container.outerHTML = `<select id="gvgOffense${index}Ee" class="gvgNativeSelect gvgShortSelect" disabled>
+            <option value="${v}">${escapeHtml(eeReadOnlyLabel(heroId))}</option>
+        </select>`;
     } else {
-        // 换成 select
+        // 换成可编辑 select：替换选项 + 移除 disabled
         const wanted = ['any', '1', '2', '3'].includes(value) ? value : defaultEeKey(heroId);
-        const newHtml = `<select id="gvgOffense${index}Ee" class="gvgNativeSelect gvgShortSelect">${buildEeOptionHtml(
-            heroId,
-            wanted
-        )}</select>`;
-        // 已经是 select：只替换选项。专属是原生 select，不能被 multiple-select 接管
-        //（插件会把它包成 .ms-parent，未指定宽度时收缩成 0 宽，只剩一条竖线）
-        if (container.tagName === 'SELECT') {
-            container.innerHTML = buildEeOptionHtml(heroId, wanted);
-        } else {
-            container.outerHTML = newHtml;
-        }
+        container.innerHTML = buildEeOptionHtml(heroId, wanted);
+        container.removeAttribute('disabled');
     }
 }
 

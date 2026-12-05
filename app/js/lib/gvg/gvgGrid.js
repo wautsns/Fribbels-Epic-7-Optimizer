@@ -148,15 +148,17 @@ module.exports = {
                     minWidth: 124,
                     maxWidth: 124,
                     sortable: true,
-                    // 进攻也按 heroCode 升序排（与防守阵容同一套规则）
+                    // 排序键 = 头像显示顺序（前/下/上站位）的 heroCode 序列，
+                    // 保证行序和进攻列里第一、第二个头像的视觉顺序一致
                     valueGetter: (params) => {
                         const members =
                             (params.data && params.data.offense.members) || [];
-                        return codeSortKey(
-                            members.map((member) =>
+                        return members
+                            .map((member) =>
                                 GvgPlans.heroCodeOfMember(member)
                             )
-                        );
+                            .filter(Boolean)
+                            .join('|');
                     },
                     cellRenderer: renderOffenseTeam,
                 },

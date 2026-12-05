@@ -133,6 +133,12 @@ module.exports = {
                     width: 132,
                     minWidth: 132,
                     maxWidth: 132,
+                    sortable: true,
+                    // 排序键 = heroCode 升序拼起来，和防守阵容的存储/展示顺序一致
+                    valueGetter: (params) =>
+                        codeSortKey(
+                            params.data && params.data.defense.heroCodes
+                        ),
                     cellRenderer: renderDefenseTeam,
                 },
                 {
@@ -141,6 +147,17 @@ module.exports = {
                     width: 124,
                     minWidth: 124,
                     maxWidth: 124,
+                    sortable: true,
+                    // 进攻也按 heroCode 升序排（与防守阵容同一套规则）
+                    valueGetter: (params) => {
+                        const members =
+                            (params.data && params.data.offense.members) || [];
+                        return codeSortKey(
+                            members.map((member) =>
+                                GvgPlans.heroCodeOfMember(member)
+                            )
+                        );
+                    },
                     cellRenderer: renderOffenseTeam,
                 },
                 {
@@ -313,6 +330,15 @@ function matchesDefenseFilters(plan) {
  * 单元格渲染
  * ------------------------------------------------------------------ */
 
+/** 排序键：heroCode 升序拼接，防守/进攻两列共用「按英雄 code 排」的规则 */
+function codeSortKey(codes) {
+    return (codes || [])
+        .filter(Boolean)
+        .slice()
+        .sort()
+        .join('|');
+}
+
 function heroImage(name, size) {
     if (!name) return '';
     const src = HeroesGrid.heroIconSrc(name);
@@ -418,7 +444,9 @@ function pinButton(rowId, label, titleKey, active, onClick) {
     const button = document.createElement('button');
     button.className =
         'gvgRowButton gvgPinButton' + (active ? ' gvgPinButtonActive' : '');
-    button.title = i18next.t(titleKey);
+    button.title = active
+        ? i18next.t('Click again to unset')
+        : i18next.t(titleKey);
     button.innerText = label;
     button.addEventListener('click', (event) => {
         event.stopPropagation();

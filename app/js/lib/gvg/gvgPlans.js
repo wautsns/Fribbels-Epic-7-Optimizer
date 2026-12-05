@@ -561,10 +561,15 @@ module.exports = {
         const plan = plans.find((item) => item.id === id);
         if (!plan) return false;
 
-        // 进攻阵容 1 同时只能有一份：直接覆盖，原来的进攻阵容 1 自然回到普通徽章
         const current = loadTeams();
-        current.first = plan.id;
-        if (current.second === plan.id) current.second = null;
+        // 再次点击已置为进攻阵容 1 的作业 = 取消标记
+        if (current.first === plan.id) {
+            current.first = null;
+        } else {
+            // 进攻阵容 1 同时只能有一份：直接覆盖，原来的进攻阵容 1 自然回到普通徽章
+            current.first = plan.id;
+            if (current.second === plan.id) current.second = null;
+        }
         saveTeams();
 
         // 只设置阵容标记，不自动更新 lastUsedAt（design.md：使用时间由用户手动标记）
@@ -576,10 +581,15 @@ module.exports = {
         const plan = plans.find((item) => item.id === id);
         if (!plan) return false;
 
-        // 进攻阵容 2 同样只能有一份
         const current = loadTeams();
-        current.second = plan.id;
-        if (current.first === plan.id) current.first = null;
+        // 再次点击已置为进攻阵容 2 的作业 = 取消标记
+        if (current.second === plan.id) {
+            current.second = null;
+        } else {
+            // 进攻阵容 2 同样只能有一份
+            current.second = plan.id;
+            if (current.first === plan.id) current.first = null;
+        }
         saveTeams();
 
         // 只设置阵容标记，不自动更新 lastUsedAt（design.md：使用时间由用户手动标记）

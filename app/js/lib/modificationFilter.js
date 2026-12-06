@@ -171,7 +171,7 @@ module.exports = {
                         continue;
                     }
 
-                    if (keepList.includes(substat.type) && keepStatOptions != "replace") {
+                    if (keepList.includes(substat.type) && keepStatOptions == "neverReplace") {
                         continue;
                     }
 

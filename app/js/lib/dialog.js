@@ -705,20 +705,20 @@ module.exports = {
                                         <option value=20 ${hero.rollQuality == 20 ? "selected" : ""}>20%</option>
                                         <option value=30 ${hero.rollQuality == 30 ? "selected" : ""}>30%</option>
                                         <option value=40 ${hero.rollQuality == 40 ? "selected" : ""}>40%</option>
-                                        <option value=50 ${(hero.rollQuality == 50 || hero.rollQuality == undefined) ? "selected" : ""}>50%</option>
+                                        <option value=50 ${hero.rollQuality == 50 ? "selected" : ""}>50%</option>
                                         <option value=60 ${hero.rollQuality == 60 ? "selected" : ""}>60%</option>
                                         <option value=70 ${hero.rollQuality == 70 ? "selected" : ""}>70%</option>
                                         <option value=80 ${hero.rollQuality == 80 ? "selected" : ""}>80%</option>
                                         <option value=90 ${hero.rollQuality == 90 ? "selected" : ""}>90%</option>
-                                        <option value=100 ${hero.rollQuality == 100 ? "selected" : ""}>Max</option>
+                                        <option value=100 ${(hero.rollQuality == 100 || hero.rollQuality == undefined) ? "selected" : ""}>Max</option>
                                     </select>
                                 </div>
 
                                 <div class="editGearFormRow">
                                     <div class="editGearStatLabel" id="keepStatsLabel" data-t>${i18next.t("Wanted Stats")}</div>
                                     <select id="keepStatOptions" class="editGearStatSelect">
-                                        <option value="neverReplace" ${(hero.keepStatOptions == "neverReplace" || !hero.keepStatOptions) ? "selected" : ""}>${i18next.t("Never replace wanted stats")}</option>
-                                        <option value="replace" ${hero.keepStatOptions == "replace" ? "selected" : ""}>${i18next.t("Allow replacing wanted with wanted")}</option>
+                                        <option value="neverReplace" ${hero.keepStatOptions == "neverReplace" ? "selected" : ""}>${i18next.t("Never replace wanted stats")}</option>
+                                        <option value="replace" ${(hero.keepStatOptions == "replace" || !hero.keepStatOptions) ? "selected" : ""}>${i18next.t("Allow replacing wanted with wanted")}</option>
                                     </select>
                                 </div>
                             </div>

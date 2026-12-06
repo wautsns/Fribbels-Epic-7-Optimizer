@@ -491,7 +491,7 @@ public class ItemsRequestHandler extends RequestHandler implements HttpHandler {
             dbItem.setEquippedById(item.getEquippedById());
             dbItem.setLocked(item.isLocked());
             dbItem.setDisableReforges(item.isDisableReforges());
-            dbItem.setDisableMods(item.isDisableMods());
+            dbItem.setDisableModsMask(item.getDisableModsMask());
             dbItem.setAugmentedStats(item.getAugmentedStats());
             dbItem.setReforgedStats(item.getReforgedStats());
             dbItem.setEnhance(item.getEnhance());

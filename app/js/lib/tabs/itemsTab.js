@@ -163,6 +163,12 @@ async function removeGear(item) {
     const targets = selected && selected.length ? selected : item ? [item] : [];
     if (!targets.length) return;
 
+    const confirmed = await Dialog.confirmation(
+        i18next.t('Delete {{count}} selected item(s)?', { count: targets.length }),
+        i18next.t('Confirm')
+    );
+    if (!confirmed) return;
+
     await Api.deleteItems(targets.map(x => x.id));
 
     Notifier.quick(`${i18next.t("Removed ")}` + targets.length + `${i18next.t(" item(s).")}`)
@@ -564,7 +570,7 @@ function showItemContextMenu(event, item) {
     closeItemContextMenu();
 
     const items = [
-        {label: i18next.t('Equip / Edit Item'), action: () => editGear(item)},
+        {label: i18next.t('Edit Item'), action: () => editGear(item)},
         {label: i18next.t('Reforge Item'), action: () => reforgeGear(item)},
         {label: i18next.t('Remove Items'), action: () => removeGear(item), danger: true},
     ];

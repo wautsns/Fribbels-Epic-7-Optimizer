@@ -29,6 +29,7 @@ const filters = {
     duplicateFilter: null,
     equippedOrNotFilter: null,
     modifyFilter: null,
+    specialFilter: null,
 }
 
 module.exports = {
@@ -39,10 +40,16 @@ module.exports = {
     showItemContextMenu,
 
     isExternalFilterPresent: () => {
-        return filters.substatFilter.length > 0;
+        return filters.substatFilter.length > 0 || !!filters.specialFilter;
     },
 
     doesExternalFilterPass: (rowData) => {
+        if (filters.specialFilter) {
+            const item = rowData.data;
+            if (!item.locked && !item.disableReforges && !(item.disableModsMask || 0)) {
+                return false;
+            }
+        }
         var allMatch = true;
         for (var i = 0; i < filters.substatFilter.length; i++) {
             var sf = filters.substatFilter[i];
@@ -348,6 +355,9 @@ const elementsByFilter = {
     equippedOrNotFilter: [
         "equippedFilter",
     ],
+    specialFilter: [
+        "specialSettingsFilter",
+    ],
     modifyFilter: [
         "modifyAtkFilter",
         "modifyAtkPercentFilter",
@@ -411,10 +421,12 @@ function filterSimilarItems(item) {
     filters.duplicateFilter = null;
     filters.equippedOrNotFilter = null;
     filters.modifyFilter = null;
+    filters.specialFilter = null;
     clearFilterButtons('levelFilter');
     clearFilterButtons('enhanceFilter');
     clearFilterButtons('equippedOrNotFilter');
     clearFilterButtons('modifyFilter');
+    clearFilterButtons('specialFilter');
 
     filters.setFilter = item.set || null;
     filters.gearFilter = item.gear ? item.gear.toLowerCase() : null;
@@ -536,8 +548,10 @@ function setupEventListeners() {
 
     // Other
     setupFilterListener("equippedFilter", "equippedOrNotFilter", "equipped")
+    setupFilterListener("specialSettingsFilter", "specialFilter", true)
 
     setupClearListener("clearOtherFilter", "equippedOrNotFilter")
+    setupClearListener("clearOtherFilter", "specialFilter")
 
     setupClearListener("clearAllFilter", "equippedOrNotFilter")
 

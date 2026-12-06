@@ -728,7 +728,7 @@ module.exports = {
                                     <label class="editGearCheckbox"><input type="checkbox" id="skipSpeedConversion" ${hero.skipSpeedConversion !== false ? "checked" : ""}> ${i18next.t("Don't convert speed")}</label>
                                 </div>
                                 <div class="editGearFormRow">
-                                    <label class="editGearCheckbox"><input type="checkbox" id="skipCritChanceWhenCd" ${hero.skipCritChanceWhenCd !== false ? "checked" : ""}> ${i18next.t("Don't convert crit chance when crit damage exists")}</label>
+                                    <label class="editGearCheckbox"><input type="checkbox" id="skipCritAndCdWhenBoth" ${hero.skipCritAndCdWhenBoth !== false ? "checked" : ""}> ${i18next.t("Don't convert crit chance and crit damage when both exist")}</label>
                                 </div>
                                 <div class="editGearFormRow">
                                     <label class="editGearCheckbox"><input type="checkbox" id="skipAtkPercentToFlat" ${hero.skipAtkPercentToFlat !== false ? "checked" : ""}> ${i18next.t("Don't convert Attack% to flat stats")}</label>
@@ -737,7 +737,7 @@ module.exports = {
                                     <label class="editGearCheckbox"><input type="checkbox" id="skipHpPercentToFlat" ${hero.skipHpPercentToFlat !== false ? "checked" : ""}> ${i18next.t("Don't convert Health% to flat stats")}</label>
                                 </div>
                                 <div class="editGearFormRow">
-                                    <label class="editGearCheckbox"><input type="checkbox" id="skipDefPercentToFlat" ${hero.skipDefPercentToFlat !== false ? "checked" : ""}> ${i18next.t("Don't convert Defense% to flat stats")}</label>
+                                    <label class="editGearCheckbox"><input type="checkbox" id="skipDefPercentToFlat" ${hero.skipDefPercentToFlat ? "checked" : ""}> ${i18next.t("Don't convert Defense% to flat stats")}</label>
                                 </div>
                             </div>
 
@@ -873,7 +873,7 @@ module.exports = {
                         modGrade: document.getElementById('modGrade').value,
                         keepStatOptions: document.getElementById('keepStatOptions').value,
                         skipSpeedConversion: document.getElementById('skipSpeedConversion').checked,
-                        skipCritChanceWhenCd: document.getElementById('skipCritChanceWhenCd').checked,
+                        skipCritAndCdWhenBoth: document.getElementById('skipCritAndCdWhenBoth').checked,
                         skipAtkPercentToFlat: document.getElementById('skipAtkPercentToFlat').checked,
                         skipHpPercentToFlat: document.getElementById('skipHpPercentToFlat').checked,
                         skipDefPercentToFlat: document.getElementById('skipDefPercentToFlat').checked,

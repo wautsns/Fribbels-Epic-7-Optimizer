@@ -18,7 +18,7 @@ public class ModStatsRequest extends Request {
     private String modGrade;
     private String keepStatOptions;
     private Boolean skipSpeedConversion;
-    private Boolean skipCritChanceWhenCd;
+    private Boolean skipCritAndCdWhenBoth;
     private Boolean skipAtkPercentToFlat;
     private Boolean skipHpPercentToFlat;
     private Boolean skipDefPercentToFlat;

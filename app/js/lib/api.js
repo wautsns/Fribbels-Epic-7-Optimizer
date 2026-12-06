@@ -96,7 +96,7 @@ module.exports = {
             modGrade: modStats.modGrade,
             keepStatOptions: modStats.keepStatOptions,
             skipSpeedConversion: modStats.skipSpeedConversion,
-            skipCritChanceWhenCd: modStats.skipCritChanceWhenCd,
+            skipCritAndCdWhenBoth: modStats.skipCritAndCdWhenBoth,
             skipAtkPercentToFlat: modStats.skipAtkPercentToFlat,
             skipHpPercentToFlat: modStats.skipHpPercentToFlat,
             skipDefPercentToFlat: modStats.skipDefPercentToFlat,

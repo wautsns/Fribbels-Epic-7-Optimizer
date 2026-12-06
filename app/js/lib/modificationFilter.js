@@ -81,12 +81,12 @@ module.exports = {
         const rollQuality = hero.rollQuality / 100;
         const grade = hero.modGrade
         const keepStatOptions = hero.keepStatOptions
-        // 这些“不转换”开关默认全部开启
+        // 速度/暴击/攻击%/生命%默认开启，防御%默认关闭
         const skipSpeedConversion = hero.skipSpeedConversion !== false;
-        const skipCritChanceWhenCd = hero.skipCritChanceWhenCd !== false;
+        const skipCritAndCdWhenBoth = hero.skipCritAndCdWhenBoth !== false;
         const skipAtkPercentToFlat = hero.skipAtkPercentToFlat !== false;
         const skipHpPercentToFlat = hero.skipHpPercentToFlat !== false;
-        const skipDefPercentToFlat = hero.skipDefPercentToFlat !== false;
+        const skipDefPercentToFlat = hero.skipDefPercentToFlat === true;
 
         const newItems = []
 
@@ -99,8 +99,11 @@ module.exports = {
             const disableModsMask = item.disableModsMask || 0;
 
             const existingSubstats = item.substats.map(x => x.type);
+            const hasCritChance = (item.main && item.main.type === 'CriticalHitChancePercent')
+                || item.substats.some(x => x.type === 'CriticalHitChancePercent');
             const hasCritDamage = (item.main && item.main.type === 'CriticalHitDamagePercent')
                 || item.substats.some(x => x.type === 'CriticalHitDamagePercent');
+            const hasCritAndCritDamage = hasCritChance && hasCritDamage;
             var elegibleSubstats = item.substats.filter(x => (x.rolls <= limitRolls && replaceableList.includes(x.type))
                                                              || x.modified);
 
@@ -155,8 +158,10 @@ module.exports = {
                         continue;
                     }
 
-                    // 存在爆伤时不转换暴击：暴击只能同属性重摇
-                    if (skipCritChanceWhenCd && substat.type === 'CriticalHitChancePercent' && hasCritDamage && replacementStat != substat.type) {
+                    // 同时存在暴击和爆伤时，两者都不能转换为其他属性
+                    if (skipCritAndCdWhenBoth && hasCritAndCritDamage
+                        && (substat.type === 'CriticalHitChancePercent' || substat.type === 'CriticalHitDamagePercent')
+                        && replacementStat != substat.type) {
                         continue;
                     }
 

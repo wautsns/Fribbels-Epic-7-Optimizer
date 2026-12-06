@@ -2170,11 +2170,11 @@ input:checked + .darkSlider:before {
 /* 浅色主题：弹窗内的副属穿梭框固定用浅色，
    避免设置里的暗色输入框配色导致“黑底黑字、按钮发灰” */
 .swal2-container .dragOrderList {
-  background: #f4f4f4;
-  border-color: #c8c8c8;
+  background: #f0f0f0;
+  border-color: #bdbdbd;
 }
 .swal2-container .dragOrderList .list-group-item {
-  background: #e2e2e2;
+  background: #d0d0d0;
   color: #000;
 }
 .swal2-container .dragOrderList .draggableColumnLabel {

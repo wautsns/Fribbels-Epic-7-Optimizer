@@ -105,7 +105,7 @@ public class Hero {
     private String modGrade;
     private String keepStatOptions;
     private Boolean skipSpeedConversion;
-    private Boolean skipCritChanceWhenCd;
+    private Boolean skipCritAndCdWhenBoth;
     private Boolean skipAtkPercentToFlat;
     private Boolean skipHpPercentToFlat;
     private Boolean skipDefPercentToFlat;
@@ -239,7 +239,7 @@ public class Hero {
         this.modGrade = modStatsRequest.getModGrade();
         this.keepStatOptions = modStatsRequest.getKeepStatOptions();
         this.skipSpeedConversion = modStatsRequest.getSkipSpeedConversion();
-        this.skipCritChanceWhenCd = modStatsRequest.getSkipCritChanceWhenCd();
+        this.skipCritAndCdWhenBoth = modStatsRequest.getSkipCritAndCdWhenBoth();
         this.skipAtkPercentToFlat = modStatsRequest.getSkipAtkPercentToFlat();
         this.skipHpPercentToFlat = modStatsRequest.getSkipHpPercentToFlat();
         this.skipDefPercentToFlat = modStatsRequest.getSkipDefPercentToFlat();

@@ -288,7 +288,7 @@
   "dmgs": "伤害速",
   "Don't change": "不要改变",
   "Don't convert Attack% to flat stats": "不转换攻击%至固定值",
-  "Don't convert crit chance when crit damage exists": "存在爆伤时不转换暴击",
+  "Don't convert crit chance and crit damage when both exist": "不转换同时存在的暴击暴伤",
   "Don't convert Defense% to flat stats": "不转换防御%至固定值",
   "Don't convert Health% to flat stats": "不转换生命%至固定值",
   "Don't convert speed": "不转换速度",

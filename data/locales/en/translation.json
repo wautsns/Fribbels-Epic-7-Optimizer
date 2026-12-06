@@ -274,7 +274,7 @@
   "DmgS": "DmgS",
   "Don't change": "Don't change",
   "Don't convert Attack% to flat stats": "Don't convert Attack% to flat stats",
-  "Don't convert crit chance when crit damage exists": "Don't convert crit chance when crit damage exists",
+  "Don't convert crit chance and crit damage when both exist": "Don't convert crit chance and crit damage when both exist",
   "Don't convert Defense% to flat stats": "Don't convert Defense% to flat stats",
   "Don't convert Health% to flat stats": "Don't convert Health% to flat stats",
   "Don't convert speed": "Don't convert speed",

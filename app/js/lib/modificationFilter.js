@@ -116,10 +116,9 @@ module.exports = {
             for (var i = 0; i < item.substats.length; i++) {
                 const substat = item.substats[i];
 
-                // 4 位掩码：bit0 = 第 1 条副属，bit1 = 第 2 条……被锁定的副属不参与改造
-                if (disableModsMask & (1 << i)) {
-                    continue;
-                }
+                // 4 位掩码：bit0 = 第 1 条副属，bit1 = 第 2 条……
+                // 被锁定的副属禁止换成其他属性，但仍允许同属性重摇
+                const substatLocked = !!(disableModsMask & (1 << i));
 
                 if (ignoreList.includes(substat.type)) {
                     continue;
@@ -138,6 +137,11 @@ module.exports = {
                 }
 
                 for (replacementStat of keepList) {
+                    // 被锁定的副属只允许同属性重摇，不允许变更为其他属性
+                    if (substatLocked && replacementStat != substat.type) {
+                        continue;
+                    }
+
                     if (replacementStat == item.main.type) {
                         continue;
                     }

@@ -139,7 +139,7 @@ module.exports = {
         let gridDiv = document.getElementById('gear-grid');
         itemsGrid = new Grid(gridDiv, gridOptions);
         global.itemsGrid = itemsGrid;
-        wireBailiTooltip(gridDiv);
+        wireBailiTooltip();
         ItemsGrid.refreshFilters(ItemsTab.getFilters());
         console.log("!!! itemsGrid", itemsGrid);
 
@@ -525,10 +525,15 @@ function showBailiTooltip(text, ev) {
     el.style.top = `${Math.max(8, top)}px`;
 }
 
-/** 事件委托：进入百里单元格立即显示，离开则收起（只绑定一次） */
-function wireBailiTooltip(gridDiv) {
-    gridDiv.addEventListener('mouseover', (e) => {
-        const cell = e.target && e.target.closest ? e.target.closest('.bailiCell') : null;
+let bailiTooltipWired = false;
+
+/** 事件委托：进入百里单元格立即显示，离开则收起（全局只绑定一次） */
+function wireBailiTooltip() {
+    if (bailiTooltipWired) return;
+    bailiTooltipWired = true;
+
+    document.addEventListener('mouseover', (e) => {
+        const cell = e.target && e.target.closest ? e.target.closest('[data-baili-tooltip]') : null;
         if (!cell) return;
         // 在同一个单元格的子元素之间移动时，不重复处理
         if (cell === bailiTooltipCell) return;
@@ -543,8 +548,8 @@ function wireBailiTooltip(gridDiv) {
         showBailiTooltip(text, e);
     });
 
-    gridDiv.addEventListener('mouseout', (e) => {
-        const cell = e.target && e.target.closest ? e.target.closest('.bailiCell') : null;
+    document.addEventListener('mouseout', (e) => {
+        const cell = e.target && e.target.closest ? e.target.closest('[data-baili-tooltip]') : null;
         if (!cell) return;
         // 在同一个单元格内部的子元素之间移动不算离开
         if (e.relatedTarget && cell.contains(e.relatedTarget)) return;
@@ -552,7 +557,7 @@ function wireBailiTooltip(gridDiv) {
     });
 
     // 滚动后 tooltip 位置会失效，直接收起
-    gridDiv.addEventListener('scroll', hideBailiTooltip, true);
+    document.addEventListener('scroll', hideBailiTooltip, true);
     window.addEventListener('resize', hideBailiTooltip);
 }
 

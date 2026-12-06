@@ -440,6 +440,16 @@ module.exports = {
 
         const score = wssToText(item);
         const bailiText = Number.isFinite(item.baili) ? item.baili.toFixed(2) : "-";
+        let bailiTooltip = i18next.t("Not calculated");
+        if (Number.isFinite(item.baili)) {
+            const profile = Baili.scoreItem(item);
+            bailiTooltip = Baili.DIRECTIONS
+                .map((d) => ({ label: i18next.t(d.label), value: profile[d.key] || 0 }))
+                .filter((x) => x.value > 0)
+                .sort((a, b) => b.value - a.value)
+                .map((x) => `${x.label}：${Number(x.value).toFixed(2)}`)
+                .join('\n');
+        }
 
         const color = colorsByRank[item.rank];
         const gearImage = Assets.getGearAsset(item.gear);
@@ -503,7 +513,7 @@ module.exports = {
       <div class="itemDisplayScoreValue">${score}</div>
     </div>
     <div class="itemDisplayScoreDivider"></div>
-    <div class="itemDisplayScoreBlock">
+    <div class="itemDisplayScoreBlock" data-baili-tooltip="${encodeURIComponent(bailiTooltip)}">
       <div class="itemDisplaySubstatType">${i18next.t("Baili")}</div>
       <div class="itemDisplayScoreValue">${bailiText}</div>
     </div>

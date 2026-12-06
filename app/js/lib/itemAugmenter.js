@@ -9,12 +9,41 @@ module.exports = {
             Reforge.augmentMaterial(item);
             augmentStats(item);
             augmentReforgeStats(item);
+            calculateWss(item);
 
             if (!item.id) {
                 item.id = uuidv4();
             }
         }
     }
+}
+
+// 与后端 ItemDb.calculateWss 保持一致的权重，用于改造/预览后同步分数
+const atkValue = 3.46 / 39;
+const defValue = 4.99 / 31;
+const hpValue = 3.09 / 174;
+
+function wssFromStats(stats) {
+    return stats.AttackPercent +
+        stats.DefensePercent +
+        stats.HealthPercent +
+        stats.EffectResistancePercent +
+        stats.EffectivenessPercent +
+        stats.Speed * 2 +
+        stats.CriticalHitDamagePercent * 1.125 +
+        stats.CriticalHitChancePercent * 1.5 +
+        stats.Attack * atkValue +
+        stats.Defense * defValue +
+        stats.Health * hpValue;
+}
+
+function round2(value) {
+    return Math.round(value * 100) / 100;
+}
+
+function calculateWss(item) {
+    item.wss = round2(wssFromStats(item.augmentedStats));
+    item.reforgedWss = round2(wssFromStats(item.reforgedStats));
 }
 
 const substatsByRankAndEnhance = {

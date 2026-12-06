@@ -35,6 +35,9 @@ module.exports = {
 
     getFilters: () => filters,
 
+    /** 装备行右键菜单（编辑 / 重铸 / 删除） */
+    showItemContextMenu,
+
     isExternalFilterPresent: () => {
         return filters.substatFilter.length > 0;
     },
@@ -69,17 +72,8 @@ module.exports = {
         //     module.exports.redraw();
         // });
 
-        document.getElementById('editGear').addEventListener("click", () => {
-            editGear();
-        });
-        document.getElementById('reforgeGear').addEventListener("click", () => {
-            reforgeGear();
-        });
         document.getElementById('addGear').addEventListener("click", () => {
             addGear();
-        });
-        document.getElementById('removeGear').addEventListener("click", () => {
-            removeGear();
         });
         document.getElementById('unequipAllGear').addEventListener("click", () => {
             unequipAllGear();
@@ -101,14 +95,11 @@ module.exports = {
     }
 }
 
-async function editGear() {
-    const items = ItemsGrid.getSelectedGear();
-    if (!items || items.length != 1) {
+async function editGear(item) {
+    if (!item) {
         Notifier.warn("Select one item to edit.")
         return;
     }
-
-    const item = items[0]
 
     const editedItem = await Dialog.editGearDialog(item, true, false);
     console.warn("EDITITEMS", editedItem);
@@ -123,14 +114,11 @@ async function editGear() {
     Saves.autoSave();
 }
 
-async function reforgeGear() {
-    const items = ItemsGrid.getSelectedGear();
-    if (!items || items.length != 1) {
+async function reforgeGear(item) {
+    if (!item) {
         Notifier.warn("Select one item to reforge.")
         return;
     }
-
-    const item = items[0]
 
     if (item.level != 85 || item.enhance != 15) {
         Notifier.warn("Only +15 level 85 gear can be reforged.")
@@ -169,12 +157,15 @@ async function addGear() {
     Saves.autoSave();
 }
 
-async function removeGear() {
-    const items = ItemsGrid.getSelectedGear();
+async function removeGear(item) {
+    // 右键那一行已被选中：多选时删除全部选中的，否则只删这一行
+    const selected = ItemsGrid.getSelectedGear();
+    const targets = selected && selected.length ? selected : item ? [item] : [];
+    if (!targets.length) return;
 
-    await Api.deleteItems(items.map(x => x.id));
+    await Api.deleteItems(targets.map(x => x.id));
 
-    Notifier.quick(`${i18next.t("Removed ")}` + items.length + `${i18next.t(" item(s).")}`)
+    Notifier.quick(`${i18next.t("Removed ")}` + targets.length + `${i18next.t(" item(s).")}`)
 
     module.exports.redraw();
     Saves.autoSave();
@@ -540,4 +531,83 @@ function setupEventListeners() {
             $('#modifySwitchIcon').attr("src", "./assets/lesser.png");
         }
     })
+}
+
+/* ---------------- 装备列表右键菜单 ---------------- */
+
+let itemContextMenuElement = null;
+let itemContextMenuMouseDown = null;
+let itemContextMenuKeyDown = null;
+
+function closeItemContextMenu() {
+    if (itemContextMenuMouseDown) {
+        document.removeEventListener('mousedown', itemContextMenuMouseDown, true);
+        itemContextMenuMouseDown = null;
+    }
+    if (itemContextMenuKeyDown) {
+        document.removeEventListener('keydown', itemContextMenuKeyDown, true);
+        itemContextMenuKeyDown = null;
+    }
+    window.removeEventListener('scroll', closeItemContextMenu, true);
+    window.removeEventListener('blur', closeItemContextMenu);
+
+    if (itemContextMenuElement) {
+        itemContextMenuElement.remove();
+        itemContextMenuElement = null;
+    }
+}
+
+/** 装备行右键菜单；复用英雄右键菜单的样式 */
+function showItemContextMenu(event, item) {
+    if (!event || !item) return;
+
+    closeItemContextMenu();
+
+    const items = [
+        {label: i18next.t('Equip / Edit Item'), action: () => editGear(item)},
+        {label: i18next.t('Reforge Item'), action: () => reforgeGear(item)},
+        {label: i18next.t('Remove Items'), action: () => removeGear(item), danger: true},
+    ];
+
+    const menu = document.createElement('div');
+    menu.className = 'heroContextMenu';
+
+    items.forEach((menuItem) => {
+        const entry = document.createElement('div');
+        entry.className = 'heroContextMenuItem' + (menuItem.danger ? ' heroContextMenuDanger' : '');
+        entry.textContent = menuItem.label;
+        entry.addEventListener('click', (clickEvent) => {
+            clickEvent.stopPropagation();
+            closeItemContextMenu();
+            menuItem.action();
+        });
+        menu.appendChild(entry);
+    });
+
+    document.body.appendChild(menu);
+    itemContextMenuElement = menu;
+
+    // 贴着鼠标弹出，超出窗口时向内侧收
+    const rect = menu.getBoundingClientRect();
+    const left = Math.max(4, Math.min(event.clientX, window.innerWidth - rect.width - 4));
+    const top = Math.max(4, Math.min(event.clientY, window.innerHeight - rect.height - 4));
+    menu.style.left = left + 'px';
+    menu.style.top = top + 'px';
+
+    itemContextMenuMouseDown = (mouseEvent) => {
+        if (itemContextMenuElement && itemContextMenuElement.contains(mouseEvent.target)) return;
+        closeItemContextMenu();
+    };
+    itemContextMenuKeyDown = (keyEvent) => {
+        if (keyEvent.key === 'Escape') closeItemContextMenu();
+    };
+
+    // 延后挂载，避免当前这次右键事件立刻把菜单关掉
+    setTimeout(() => {
+        if (!itemContextMenuElement) return;
+        document.addEventListener('mousedown', itemContextMenuMouseDown, true);
+        document.addEventListener('keydown', itemContextMenuKeyDown, true);
+        window.addEventListener('scroll', closeItemContextMenu, true);
+        window.addEventListener('blur', closeItemContextMenu);
+    }, 0);
 }

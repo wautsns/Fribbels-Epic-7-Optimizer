@@ -170,10 +170,8 @@ module.exports = {
         tippy('#gearActionsTooltip', {
             content:
 
-'<p>'+i18next.t("Edit Selected Item - Change an items stats, levels, or equip it onto someone.")+'</p>'
-+'<p>'+i18next.t("Reforge Item - Only works on +15 level 85 gears, predicts the item's reforged stats and generates the edited version.")+'</p>'
+'<p>'+i18next.t("Right-click a gear row to edit, reforge, or delete it.")+'</p>'
 +'<p>'+i18next.t("Add New Item - Create a new item and fill in its stats.")+'</p>'
-+'<p>'+i18next.t("Remove Items - Unequips and then deletes the items. Multiple selection enabled.")+'</p>'
 +'<p>'+i18next.t("Unequip All Items - Unequips every equipped item from all units.")+'</p>'
 
         });

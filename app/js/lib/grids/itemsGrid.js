@@ -113,6 +113,19 @@ module.exports = {
             immutableData: true,
             suppressCellSelection: true,
             enableRangeSelection: false,
+            // 右键菜单：社区版没有原生菜单，自己弹（编辑 / 重铸 / 删除）
+            suppressContextMenu: true,
+            onCellContextMenu: (params) => {
+                if (!params.data || !params.event) return;
+                params.event.preventDefault();
+                // 右键目标行就是操作对象：未选中时先独占选中；
+                // 已多选时保留多选，删除可以一次删掉所有选中的装备
+                if (!params.node.isSelected()) {
+                    params.api.deselectAll();
+                    params.node.setSelected(true);
+                }
+                ItemsTab.showItemContextMenu(params.event, params.data);
+            },
             isExternalFilterPresent: ItemsTab.isExternalFilterPresent,
             doesExternalFilterPass: ItemsTab.doesExternalFilterPass,
             getRowNodeId: (data) => {

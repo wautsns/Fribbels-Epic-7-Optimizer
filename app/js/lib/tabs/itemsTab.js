@@ -363,6 +363,74 @@ const elementsByFilter = {
     ]
 }
 
+/** 把筛选按钮 id 还原成 setupFilterListener 里使用的取值 */
+function filterButtonValue(filterKey, id) {
+    const base = id.slice(0, -'Filter'.length);
+    if (filterKey == 'gearFilter') return base;
+    if (filterKey == 'setFilter') return base.charAt(0).toUpperCase() + base.slice(1);
+    if (filterKey == 'statFilter') return base.slice('mainStat'.length);
+    if (filterKey == 'substatFilter') return base.slice('subStat'.length);
+    return base;
+}
+
+/** 同步左侧筛选按钮的选中态 */
+function syncFilterButtons(filterKey, selectedValues) {
+    const selected = new Set(
+        filterKey == 'substatFilter'
+            ? (selectedValues || [])
+            : (selectedValues ? [selectedValues] : [])
+    );
+    elementsByFilter[filterKey].forEach((id) => {
+        const element = document.getElementById(id);
+        if (!element) return;
+        if (selected.has(filterButtonValue(filterKey, id))) {
+            element.classList.add('gearTabButtonSelected');
+        } else {
+            element.classList.remove('gearTabButtonSelected');
+        }
+    });
+}
+
+function clearFilterButtons(filterKey) {
+    (elementsByFilter[filterKey] || []).forEach((id) => {
+        const element = document.getElementById(id);
+        if (element) element.classList.remove('gearTabButtonSelected');
+    });
+}
+
+/*
+ * 筛选同类：按选中装备的套装 / 部位 / 主属性 / 副属性类型筛选。
+ * 同时清掉其它会排除该装备的筛选（等级、强化、重复、已装备、改造），
+ * 保证结果是「同类」的完整列表。
+ */
+function filterSimilarItems(item) {
+    if (!item) return;
+
+    filters.levelFilter = null;
+    filters.enhanceFilter = null;
+    filters.duplicateFilter = null;
+    filters.equippedOrNotFilter = null;
+    filters.modifyFilter = null;
+    clearFilterButtons('levelFilter');
+    clearFilterButtons('enhanceFilter');
+    clearFilterButtons('equippedOrNotFilter');
+    clearFilterButtons('modifyFilter');
+
+    filters.setFilter = item.set || null;
+    filters.gearFilter = item.gear ? item.gear.toLowerCase() : null;
+    filters.statFilter = (item.main && item.main.type) || null;
+    filters.substatFilter = (item.substats || [])
+        .map((substat) => substat && substat.type)
+        .filter((type) => type && type != 'None');
+
+    syncFilterButtons('setFilter', filters.setFilter);
+    syncFilterButtons('gearFilter', filters.gearFilter);
+    syncFilterButtons('statFilter', filters.statFilter);
+    syncFilterButtons('substatFilter', filters.substatFilter);
+
+    ItemsGrid.refreshFilters(filters);
+}
+
 function setupEventListeners() {
     // Gears
     setupFilterListener("weaponFilter", "gearFilter", "weapon");
@@ -572,6 +640,7 @@ function showItemContextMenu(event, item) {
     const items = [
         {label: i18next.t('Edit Item'), action: () => editGear(item)},
         {label: i18next.t('Reforge Item'), action: () => reforgeGear(item)},
+        {label: i18next.t('Filter Similar'), action: () => filterSimilarItems(item)},
         {label: i18next.t('Remove Items'), action: () => removeGear(item), danger: true},
     ];
 

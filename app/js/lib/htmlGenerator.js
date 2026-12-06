@@ -94,9 +94,11 @@ function statToText(stat, baseStats, item, checkboxPrefix, showMaxSpeed) {
     }
 }
 
-// 副属性跳数（rolls）展示，例如 生命(5)
+// 副属性跳数展示：substat.rolls 含初始那 1 跳，这里只显示强化跳数（-1），
+// 没有强化跳数（<=0）时不显示，例如 生命(5)
 function formatRolls(rolls) {
-    return rolls ? `(${rolls})` : '';
+    const enhanceRolls = (Number(rolls) || 0) - 1;
+    return enhanceRolls > 0 ? `(${enhanceRolls})` : '';
 }
 
 function rateBaseScore(stats, baseStats) {

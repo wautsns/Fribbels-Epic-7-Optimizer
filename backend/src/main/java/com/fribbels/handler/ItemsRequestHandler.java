@@ -170,6 +170,7 @@ public class ItemsRequestHandler extends RequestHandler implements HttpHandler {
                 matchingExistingItem.setStorage(newItem.getStorage());
                 matchingExistingItem.setAugmentedStats(newItem.getAugmentedStats());
                 matchingExistingItem.setReforgedStats(newItem.getReforgedStats());
+                matchingExistingItem.setBaili(newItem.getBaili());
                 matchingExistingItem.setEnhance(newItem.getEnhance());
                 matchingExistingItem.setUpgradeable(newItem.getUpgradeable());
                 matchingExistingItem.setConvertable(newItem.getConvertable());
@@ -226,6 +227,7 @@ public class ItemsRequestHandler extends RequestHandler implements HttpHandler {
                     matchingExistingItem.setMain(newItem.getMain());
                     matchingExistingItem.setAugmentedStats(newItem.getAugmentedStats());
                     matchingExistingItem.setReforgedStats(newItem.getReforgedStats());
+                matchingExistingItem.setBaili(newItem.getBaili());
                     matchingExistingItem.setEnhance(newItem.getEnhance());
                     matchingExistingItem.setLevel(newItem.getLevel());
                     matchingExistingItem.setUpgradeable(newItem.getUpgradeable());
@@ -506,6 +508,7 @@ public class ItemsRequestHandler extends RequestHandler implements HttpHandler {
             dbItem.setConvertable(item.getConvertable());
             dbItem.setMaterial(item.getMaterial());
             dbItem.setAllowedMods(item.getAllowedMods());
+            dbItem.setBaili(item.getBaili());
             itemDb.calculateWss(dbItem);
             System.out.println("EDITED ITEM");
         }

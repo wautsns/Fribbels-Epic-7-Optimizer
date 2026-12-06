@@ -1302,5 +1302,17 @@
   "Deleted {{count}} useless build(s).": "Deleted {{count}} useless build(s).",
   "Last used": "Last used",
   "Never used": "Never used",
-  "Created": "Created"
+  "Created": "Created",
+  "Baili": "Baili",
+  "Output": "Output",
+  "Best direction": "Best direction",
+  "Not calculated": "Not calculated",
+  "First Speed": "First Speed",
+  "Crit DPS": "Crit DPS",
+  "Resist Tank": "Resist Tank",
+  "Pure Tank": "Pure Tank",
+  "Hit Tank": "Hit Tank",
+  "Dual Effect": "Dual Effect",
+  "HP/DEF Bruiser": "HP/DEF Bruiser",
+  "Flat Bruiser": "Flat Bruiser"
 }

@@ -88,6 +88,8 @@ module.exports = {
                 {headerName: i18next.t('Res'), field: 'augmentedStats.EffectResistancePercent', width: 46, cellRenderer: (params) => params.value == 0 ? "" : params.value},
                 // 分数由后端按 2 位小数返回，这里固定显示 2 位
                 {headerName: i18next.t('Score'), field: 'reforgedWss', width: 52, cellStyle: scoreColumnGradient, valueFormatter: (params) => (params.value == null ? '' : Number(params.value).toFixed(2))},
+                // 百里：显示最高百里分，未计算的老数据显示 '-'，最佳方向放在 tooltip 里
+                {headerName: i18next.t('Baili'), field: 'baili', width: 52, cellRenderer: renderBaili},
                 {headerName: i18next.t('Equipped'), field: 'equippedByName', width: 100, sort: 'asc', cellRenderer: (params) => renderStat(i18next.t(params.value))},
                 // {headerName: i18next.t('Mconf'), field: 'mconfidence', width: 50},
                 // {headerName: i18next.t('Material'), field: 'material', width: 120},
@@ -137,6 +139,7 @@ module.exports = {
         let gridDiv = document.getElementById('gear-grid');
         itemsGrid = new Grid(gridDiv, gridOptions);
         global.itemsGrid = itemsGrid;
+        wireBailiTooltip(gridDiv);
         ItemsGrid.refreshFilters(ItemsTab.getFilters());
         console.log("!!! itemsGrid", itemsGrid);
 
@@ -463,6 +466,92 @@ module.exports = {
             //     type: 'notEqual',
             //     filter: modifyFilter
             // });
+
+/* ---------------- 百里列 + 自定义 tooltip ---------------- */
+
+/*
+ * 百里为 null = 老数据未计算，显示 '-'；否则显示最高分（2 位小数），
+ * tooltip 里显示最高分对应的方向。自定义 tooltip 是为了绕开 ag-grid 26
+ * 写死的「10 秒自动消失」，并且不做任何显示延迟。
+ */
+function renderBaili(params) {
+    if (params.value == null) {
+        const tooltip = i18next.t('Not calculated');
+        return `<span class="bailiCell" data-baili-tooltip="${encodeURIComponent(tooltip)}">-</span>`;
+    }
+
+    const profile = Baili.scoreItem(params.data);
+    const best = Baili.getBest(profile);
+    const labelKey = best.key ? Baili.getLabelKey(best.key) : null;
+    const direction = labelKey ? i18next.t(labelKey) : i18next.t('None');
+    const tooltip = `${i18next.t('Best direction')}: ${direction}`;
+
+    return `<span class="bailiCell" data-baili-tooltip="${encodeURIComponent(tooltip)}">${Number(params.value).toFixed(2)}</span>`;
+}
+
+let bailiTooltipEl = null;
+let bailiTooltipCell = null;
+
+function ensureBailiTooltipEl() {
+    if (!bailiTooltipEl || !bailiTooltipEl.isConnected) {
+        bailiTooltipEl = document.createElement('div');
+        bailiTooltipEl.className = 'bailiTooltip';
+        document.body.appendChild(bailiTooltipEl);
+    }
+    return bailiTooltipEl;
+}
+
+function hideBailiTooltip() {
+    bailiTooltipCell = null;
+    if (bailiTooltipEl) bailiTooltipEl.style.display = 'none';
+}
+
+function showBailiTooltip(text, ev) {
+    if (!text) return;
+    const el = ensureBailiTooltipEl();
+    el.textContent = text;
+    el.style.display = 'block';
+
+    // 先渲染拿到尺寸，再按鼠标位置摆放，避免贴边溢出
+    const rect = el.getBoundingClientRect();
+    let left = ev.clientX + 14;
+    let top = ev.clientY + 18;
+    if (left + rect.width > window.innerWidth - 8) left = window.innerWidth - rect.width - 8;
+    if (top + rect.height > window.innerHeight - 8) top = ev.clientY - rect.height - 12;
+    el.style.left = `${Math.max(8, left)}px`;
+    el.style.top = `${Math.max(8, top)}px`;
+}
+
+/** 事件委托：进入百里单元格立即显示，离开则收起（只绑定一次） */
+function wireBailiTooltip(gridDiv) {
+    gridDiv.addEventListener('mouseover', (e) => {
+        const cell = e.target && e.target.closest ? e.target.closest('.bailiCell') : null;
+        if (!cell) return;
+        // 在同一个单元格的子元素之间移动时，不重复处理
+        if (cell === bailiTooltipCell) return;
+
+        hideBailiTooltip();
+        bailiTooltipCell = cell;
+        const text = cell.dataset.bailiTooltip
+            ? decodeURIComponent(cell.dataset.bailiTooltip)
+            : '';
+        if (!text) return;
+
+        showBailiTooltip(text, e);
+    });
+
+    gridDiv.addEventListener('mouseout', (e) => {
+        const cell = e.target && e.target.closest ? e.target.closest('.bailiCell') : null;
+        if (!cell) return;
+        // 在同一个单元格内部的子元素之间移动不算离开
+        if (e.relatedTarget && cell.contains(e.relatedTarget)) return;
+        hideBailiTooltip();
+    });
+
+    // 滚动后 tooltip 位置会失效，直接收起
+    gridDiv.addEventListener('scroll', hideBailiTooltip, true);
+    window.addEventListener('resize', hideBailiTooltip);
+}
 
 function renderActions(params) {
     const id = params.value;

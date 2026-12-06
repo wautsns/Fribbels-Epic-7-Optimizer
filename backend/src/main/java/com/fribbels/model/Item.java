@@ -63,6 +63,8 @@ public class Item {
     // 分数保留 2 位小数（原来是 int，小数位被取整丢掉了）
     private double wss;
     private double reforgedWss;
+    // 百里最高分；null = 老数据未计算
+    private Double baili;
 
     private String duplicateId;
     private String allowedMods;

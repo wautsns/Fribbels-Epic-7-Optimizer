@@ -87,6 +87,7 @@ global.Stat = require('../models/stat').Stat;
 global.Item = require('../models/item').Item;
 global.MainStatFixer = require('./mainStatFixer');
 global.GearRating = require('./gearRating');
+global.Baili = require('./baili');
 global.OptimizationRequest = require('../models/optimizationRequest').OptimizationRequest;
 global.Importer = require('./importer');
 global.ItemAugmenter = require('./itemAugmenter');

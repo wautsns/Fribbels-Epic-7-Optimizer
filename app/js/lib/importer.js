@@ -250,6 +250,7 @@ module.exports = {
 
                 console.log("ITEMS", items);
                 ItemAugmenter.augment(items);
+                Baili.apply(items);
 
                 await Api.mergeItems(items, 0);
 
@@ -290,6 +291,7 @@ module.exports = {
 
                 console.log("ITEMS", items);
                 ItemAugmenter.augment(items);
+                Baili.apply(items);
 
                 const confirm = await Dialog.confirmation("Add new items to your existing items? This can cause duplicate items if screenshots include existing gear. Use this only for the screenshot importer. If you want to update your existing gear with new screenshots, use the Merge option instead.");
                 if (!confirm) {
@@ -337,6 +339,7 @@ module.exports = {
 
                 console.log("ITEMS", items);
                 ItemAugmenter.augment(items);
+                Baili.apply(items);
 
                 await Api.mergeItems(items, enhanceLimit);
 
@@ -410,6 +413,7 @@ module.exports = {
 
                 console.log("ITEMS", items);
                 ItemAugmenter.augment(items);
+                Baili.apply(items);
 
                 const confirm = await Dialog.confirmation("Are you sure you want to overwrite the optimizer's hero data with ingame hero data?");
                 if (!confirm) {

@@ -1168,6 +1168,8 @@ module.exports = {
                     }
 
                     ItemAugmenter.augment([editedItem]);
+                    // 编辑保存 / 新增装备时重算百里分（老数据不重算，保持 null）
+                    Baili.apply([editedItem]);
                     if (item.id && edit) {
                         editedItem.id = item.id;
                     }

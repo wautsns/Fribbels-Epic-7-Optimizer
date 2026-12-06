@@ -94,6 +94,11 @@ function statToText(stat, baseStats, item, checkboxPrefix, showMaxSpeed) {
     }
 }
 
+// 副属性跳数（rolls）展示，例如 生命(5)
+function formatRolls(rolls) {
+    return rolls ? `(${rolls})` : '';
+}
+
 function rateBaseScore(stats, baseStats) {
     const atkScore = (stats.AttackPercent + (stats.Attack / baseStats.atk * 100));
     const hpScore = (stats.HealthPercent  + (stats.Health / baseStats.hp * 100));
@@ -302,7 +307,7 @@ module.exports = {
 
         }
 
-        $('#itemsGridItemDisplaySubstatType' + index).html(i18next.t(displayStat));
+        $('#itemsGridItemDisplaySubstatType' + index).html(i18next.t(displayStat) + (needsChange ? '' : formatRolls(rolls)));
         $('#itemsGridItemDisplaySubstatValue' + index).html(displayValue);
 
         if (needsChange) {
@@ -481,30 +486,30 @@ module.exports = {
   <div class="itemDisplayMainValue">${main.value}</div>
 </div>
 <div class="itemDisplaySubstats">
-  <div class="itemDisplaySubstat" onmouseover="HtmlGenerator.modify('${checkboxPrefix}', true, '${substat0.modifiedStat}', '${substat0.value}', ${substat0.reforge}, ${substat0.rolls}, 0)" onmouseout="HtmlGenerator.modify('${checkboxPrefix}', false, '${substat0.type}', '${substat0.value}', '${substat0.value}', '${substat0.value}', 0)">
+  <div class="itemDisplaySubstat" onmouseover="HtmlGenerator.modify('${checkboxPrefix}', true, '${substat0.modifiedStat}', '${substat0.value}', ${substat0.reforge}, ${substat0.rolls}, 0)" onmouseout="HtmlGenerator.modify('${checkboxPrefix}', false, '${substat0.type}', '${substat0.value}', ${substat0.reforge}, ${substat0.rolls}, 0)">
     <div class="itemDisplaySubstatValueAndConversion">
-        <div class="itemDisplaySubstatType" id="${checkboxPrefix}ItemDisplaySubstatType0">${i18next.t(substat0.type)}</div>
+        <div class="itemDisplaySubstatType" id="${checkboxPrefix}ItemDisplaySubstatType0">${i18next.t(substat0.type)}${formatRolls(substat0.rolls)}</div>
         ${generateSubstatConversionImage(item, 0)}
     </div>
     <div class="itemDisplaySubstatValue" id="${checkboxPrefix}ItemDisplaySubstatValue0">${substat0.value}</div>
   </div>
-  <div class="itemDisplaySubstat" onmouseover="HtmlGenerator.modify('${checkboxPrefix}', true, '${substat1.modifiedStat}', '${substat1.value}', ${substat1.reforge}, ${substat1.rolls}, 1)" onmouseout="HtmlGenerator.modify('${checkboxPrefix}', false, '${substat1.type}', '${substat1.value}', '${substat1.value}', '${substat1.value}', 1)">
+  <div class="itemDisplaySubstat" onmouseover="HtmlGenerator.modify('${checkboxPrefix}', true, '${substat1.modifiedStat}', '${substat1.value}', ${substat1.reforge}, ${substat1.rolls}, 1)" onmouseout="HtmlGenerator.modify('${checkboxPrefix}', false, '${substat1.type}', '${substat1.value}', ${substat1.reforge}, ${substat1.rolls}, 1)">
     <div class="itemDisplaySubstatValueAndConversion">
-        <div class="itemDisplaySubstatType" id="${checkboxPrefix}ItemDisplaySubstatType1">${i18next.t(substat1.type)}</div>
+        <div class="itemDisplaySubstatType" id="${checkboxPrefix}ItemDisplaySubstatType1">${i18next.t(substat1.type)}${formatRolls(substat1.rolls)}</div>
         ${generateSubstatConversionImage(item, 1)}
     </div>
     <div class="itemDisplaySubstatValue" id="${checkboxPrefix}ItemDisplaySubstatValue1">${substat1.value}</div>
   </div>
-  <div class="itemDisplaySubstat" onmouseover="HtmlGenerator.modify('${checkboxPrefix}', true, '${substat2.modifiedStat}', '${substat2.value}', ${substat2.reforge}, ${substat2.rolls}, 2)" onmouseout="HtmlGenerator.modify('${checkboxPrefix}', false, '${substat2.type}', '${substat2.value}', '${substat2.value}', '${substat2.value}', 2)">
+  <div class="itemDisplaySubstat" onmouseover="HtmlGenerator.modify('${checkboxPrefix}', true, '${substat2.modifiedStat}', '${substat2.value}', ${substat2.reforge}, ${substat2.rolls}, 2)" onmouseout="HtmlGenerator.modify('${checkboxPrefix}', false, '${substat2.type}', '${substat2.value}', ${substat2.reforge}, ${substat2.rolls}, 2)">
     <div class="itemDisplaySubstatValueAndConversion">
-        <div class="itemDisplaySubstatType" id="${checkboxPrefix}ItemDisplaySubstatType2">${i18next.t(substat2.type)}</div>
+        <div class="itemDisplaySubstatType" id="${checkboxPrefix}ItemDisplaySubstatType2">${i18next.t(substat2.type)}${formatRolls(substat2.rolls)}</div>
         ${generateSubstatConversionImage(item, 2)}
     </div>
     <div class="itemDisplaySubstatValue" id="${checkboxPrefix}ItemDisplaySubstatValue2">${substat2.value}</div>
   </div>
-  <div class="itemDisplaySubstat" onmouseover="HtmlGenerator.modify('${checkboxPrefix}', true, '${substat3.modifiedStat}', '${substat3.value}', ${substat3.reforge}, ${substat3.rolls}, 3)" onmouseout="HtmlGenerator.modify('${checkboxPrefix}', false, '${substat3.type}', '${substat3.value}', '${substat3.value}', '${substat3.value}', 3)">
+  <div class="itemDisplaySubstat" onmouseover="HtmlGenerator.modify('${checkboxPrefix}', true, '${substat3.modifiedStat}', '${substat3.value}', ${substat3.reforge}, ${substat3.rolls}, 3)" onmouseout="HtmlGenerator.modify('${checkboxPrefix}', false, '${substat3.type}', '${substat3.value}', ${substat3.reforge}, ${substat3.rolls}, 3)">
     <div class="itemDisplaySubstatValueAndConversion">
-        <div class="itemDisplaySubstatType" id="${checkboxPrefix}ItemDisplaySubstatType3">${i18next.t(substat3.type)}</div>
+        <div class="itemDisplaySubstatType" id="${checkboxPrefix}ItemDisplaySubstatType3">${i18next.t(substat3.type)}${formatRolls(substat3.rolls)}</div>
         ${generateSubstatConversionImage(item, 3)}
     </div>
     <div class="itemDisplaySubstatValue" id="${checkboxPrefix}ItemDisplaySubstatValue3">${substat3.value}</div>

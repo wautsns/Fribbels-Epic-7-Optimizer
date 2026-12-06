@@ -58,6 +58,8 @@ const DIRECTIONS = [
     { key: 'HpDefBruiser', label: 'HP/DEF Bruiser' },
     { key: 'Bruiser', label: 'Bruiser' },
     { key: 'FlatBruiser', label: 'Flat Bruiser' },
+    // 未来可期：只在其它 11 个方向全为 0 时才计分
+    { key: 'Potential', label: 'Future Potential' },
 ];
 
 // slots 里没有列出的部位 = 该方向不给这个部位计分
@@ -206,6 +208,9 @@ const SPEED_SET_TIERS = [[68, 2, -134], [73, 3, -207], [78, 4, -285]];
 const SPEED_OTHER_SETS = [CRIT, HEALTH, DEFENSE, IMMUNITY, PENETRATION, TORRENT, HIT, RESIST, FERVOR];
 const SPEED_OTHER_TIERS = [[70, 0.8, -54], [75, 1, -69]];
 
+// 未来可期：装等 >= 75 时，2/3 × (装等 − 73.5)；装等按全部副属性计算
+const POTENTIAL_TIERS = [[75, 2 / 3, -49]];
+
 const SPEED_MIN_FOR_LAYER = 18;
 
 // 副属性权重 = 程序里「分数」那一列（reforgedWss）的权重
@@ -342,7 +347,12 @@ function scoreSpeedLayer(item) {
         : evalTiers(SPEED_OTHER_TIERS, level);
 }
 
-// 返回 11 个方向的分数（0 = 不适用 / 未达第一档）
+// 返回 12 个方向的分数（0 = 不适用 / 未达第一档）
+function scorePotential(item) {
+    // 有效属性 = 全部副属性
+    return evalTiers(POTENTIAL_TIERS, levelFor(item, ALL_STAT_TYPES));
+}
+
 function scoreItem(item) {
     const result = {};
     DIRECTIONS.forEach((d) => { result[d.key] = 0; });
@@ -356,6 +366,12 @@ function scoreItem(item) {
 
     result.FirstSpeed = scoreFirstSpeed(item);
     result.Speed = scoreSpeedLayer(item);
+
+    // 未来可期只在其它方向全为 0 时才计分
+    const others = DIRECTIONS
+        .filter((d) => d.key !== 'Potential')
+        .map((d) => result[d.key]);
+    result.Potential = others.some((score) => score > 0) ? 0 : scorePotential(item);
 
     return result;
 }

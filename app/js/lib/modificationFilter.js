@@ -81,6 +81,12 @@ module.exports = {
         const rollQuality = hero.rollQuality / 100;
         const grade = hero.modGrade
         const keepStatOptions = hero.keepStatOptions
+        // 这些“不转换”开关默认全部开启
+        const skipSpeedConversion = hero.skipSpeedConversion !== false;
+        const skipCritChanceWhenCd = hero.skipCritChanceWhenCd !== false;
+        const skipAtkPercentToFlat = hero.skipAtkPercentToFlat !== false;
+        const skipHpPercentToFlat = hero.skipHpPercentToFlat !== false;
+        const skipDefPercentToFlat = hero.skipDefPercentToFlat !== false;
 
         const newItems = []
 
@@ -93,6 +99,8 @@ module.exports = {
             const disableModsMask = item.disableModsMask || 0;
 
             const existingSubstats = item.substats.map(x => x.type);
+            const hasCritDamage = (item.main && item.main.type === 'CriticalHitDamagePercent')
+                || item.substats.some(x => x.type === 'CriticalHitDamagePercent');
             var elegibleSubstats = item.substats.filter(x => (x.rolls <= limitRolls && replaceableList.includes(x.type))
                                                              || x.modified);
 
@@ -142,6 +150,27 @@ module.exports = {
                         continue;
                     }
 
+                    // 不转换速度：速度只能同属性重摇
+                    if (skipSpeedConversion && substat.type === 'Speed' && replacementStat != substat.type) {
+                        continue;
+                    }
+
+                    // 存在爆伤时不转换暴击：暴击只能同属性重摇
+                    if (skipCritChanceWhenCd && substat.type === 'CriticalHitChancePercent' && hasCritDamage && replacementStat != substat.type) {
+                        continue;
+                    }
+
+                    // 百分比属性不转换为任意固定值属性（攻击/生命/防御）
+                    if (skipAtkPercentToFlat && substat.type === 'AttackPercent' && ['Attack', 'Health', 'Defense'].includes(replacementStat)) {
+                        continue;
+                    }
+                    if (skipHpPercentToFlat && substat.type === 'HealthPercent' && ['Attack', 'Health', 'Defense'].includes(replacementStat)) {
+                        continue;
+                    }
+                    if (skipDefPercentToFlat && substat.type === 'DefensePercent' && ['Attack', 'Health', 'Defense'].includes(replacementStat)) {
+                        continue;
+                    }
+
                     if (replacementStat == item.main.type) {
                         continue;
                     }
@@ -172,13 +201,6 @@ module.exports = {
                     }
 
                     if (keepList.includes(substat.type) && keepStatOptions == "neverReplace") {
-                        continue;
-                    }
-
-                    // 偏好属性之间只允许「靠上的替代靠下的」，同属性重摇不受限
-                    const sourceIndex = keepList.indexOf(substat.type);
-                    const targetIndex = keepList.indexOf(replacementStat);
-                    if (sourceIndex > -1 && targetIndex > sourceIndex) {
                         continue;
                     }
 

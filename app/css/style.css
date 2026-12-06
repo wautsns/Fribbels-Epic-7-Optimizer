@@ -957,6 +957,15 @@ input[type=number]::-webkit-outer-spin-button {
   margin-top: auto;
   margin-bottom: auto;
 }
+/* “不转换”选项整行复选框，字号与上方选项保持一致 */
+.editGearCheckbox {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: inherit;
+  font-size: inherit;
+  margin: 2px 0;
+}
 .editSkillLabel {
   width: 200px;
   text-align: left;
@@ -2068,7 +2077,7 @@ input:checked + .darkSlider:before {
   cursor: move;
   cursor: -webkit-grabbing;
   background-color: var(--inactive-color);
-  color: var(--font-color);
+  color: inherit;
   border-radius: 1rem;
   border-radius: 5px;
   margin-top: 5px;
@@ -2137,7 +2146,7 @@ input:checked + .darkSlider:before {
   cursor: pointer;
   border: 1px solid var(--border-color, #888);
   background-color: var(--btn-color, #343127);
-  color: var(--font-color, #ffffff);
+  color: #ffffff;
 }
 .resultPriorityDirection.disliked {
   background-color: var(--accent-red, #F84C48);
@@ -2158,6 +2167,19 @@ input:checked + .darkSlider:before {
   min-height: 430px;
   width: 120px;
 }
+/* 浅色主题：弹窗内的副属穿梭框固定用浅色，
+   避免设置里的暗色输入框配色导致“黑底黑字、按钮发灰” */
+.swal2-container .dragOrderList {
+  background: #f4f4f4;
+  border-color: #c8c8c8;
+}
+.swal2-container .dragOrderList .list-group-item {
+  background: #e2e2e2;
+  color: #000;
+}
+.swal2-container .dragOrderList .draggableColumnLabel {
+  color: #000;
+}
 .draggableMovableContainer {
   height: 380px;
 }
@@ -2166,6 +2188,9 @@ input:checked + .darkSlider:before {
     --input-color: #e0e0e0;
     --inactive-color: #cacaca;
     --bg-color: #ffffff;
+    /* 浅色主题此前没有定义 --font-color，导致弹窗里 color: var(--font-color)
+       失效并继承 SweetAlert 的浅灰文字，这里补上高对比度颜色 */
+    --font-color: #333333;
 
 /*
     --bg-color: #212529;
@@ -2177,6 +2202,18 @@ input:checked + .darkSlider:before {
     --accent-green: #00BE9B;
     --scrollbar-grey: #5a5a5a;
     --link-blue: #1e90ff;*/
+}
+
+/* 弹窗文字单独定一套 --font-color：
+   设置页会把用户/默认文字色（默认 #E2E2E2）内联写到 :root，浅色主题下弹窗文字会淡到看不清。
+   这里在 .swal2-container 作用域内把它覆盖为纯黑；暗色主题由 darktheme.css 覆盖。 */
+.swal2-container {
+  --font-color: #000000;
+}
+
+.swal2-html-container,
+.swal2-content {
+  color: var(--font-color);
 }
 
 /* Collapse */

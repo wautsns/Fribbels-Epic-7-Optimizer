@@ -95,6 +95,11 @@ module.exports = {
             keepStats: modStats.keepStats,
             modGrade: modStats.modGrade,
             keepStatOptions: modStats.keepStatOptions,
+            skipSpeedConversion: modStats.skipSpeedConversion,
+            skipCritChanceWhenCd: modStats.skipCritChanceWhenCd,
+            skipAtkPercentToFlat: modStats.skipAtkPercentToFlat,
+            skipHpPercentToFlat: modStats.skipHpPercentToFlat,
+            skipDefPercentToFlat: modStats.skipDefPercentToFlat,
             rollQuality: modStats.rollQuality,
             limitRolls: modStats.limitRolls,
 

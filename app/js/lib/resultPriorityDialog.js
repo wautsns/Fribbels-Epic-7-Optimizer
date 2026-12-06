@@ -12,7 +12,7 @@ async function editResultPriorityDialog(state) {
     const normalizedState = ResultPriority.normalizeState(state);
     const renderAvailableItems = (fields) => fields.map(field => {
         const label = ResultPriority.FIELD_NAMES[field];
-        return `<div class="resultPriorityItem" data-id="${field}" style="color: var(--font-color)">${i18next.t(label)}</div>`;
+        return `<div class="resultPriorityItem" data-id="${field}">${i18next.t(label)}</div>`;
     }).join('');
     const renderSelectedItems = (fields) => fields.map(field => {
         const label = ResultPriority.FIELD_NAMES[field];
@@ -30,13 +30,13 @@ async function editResultPriorityDialog(state) {
             <div class="groupContainer resultPriorityDialog">
                 <div class="groupColumn resultPriorityDataColumn">
                     <div class="dragOrderList">
-                        <div class="draggableColumnLabel" style="color: var(--font-color)">${i18next.t('Data type')}</div>
+                        <div class="draggableColumnLabel">${i18next.t('Data type')}</div>
                         <div id="resultPriorityAvailableList" class="draggableMovableContainer resultPriorityDataList">${renderAvailableItems(ResultPriority.getAvailableFields(normalizedState))}</div>
                     </div>
                 </div>
                 <div class="groupColumn resultPriorityOrderColumn">
                     <div class="dragOrderList">
-                        <div class="draggableColumnLabel" style="color: var(--font-color)">${i18next.t('Result order')}</div>
+                        <div class="draggableColumnLabel">${i18next.t('Result order')}</div>
                         <div id="resultPriorityOrderList" class="draggableMovableContainer resultPriorityOrderList">${renderSelectedItems(normalizedState.order)}</div>
                     </div>
                 </div>

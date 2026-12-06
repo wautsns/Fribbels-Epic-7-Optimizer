@@ -239,6 +239,24 @@ input[type=checkbox]:checked:after {
     background: var(--bg-color);
 }
 
+/* 暗色主题下弹窗内的副属穿梭框保持暗色 */
+.swal2-container .dragOrderList {
+    background: var(--input-color);
+    border-color: var(--border-color, #888);
+}
+.swal2-container .dragOrderList .list-group-item {
+    background: var(--inactive-color);
+    color: var(--font-color);
+}
+.swal2-container .dragOrderList .draggableColumnLabel {
+    color: var(--font-color);
+}
+
+/* style.css 在 .swal2-container 里把弹窗文字固定成黑色，暗色主题覆盖回浅色 */
+.swal2-container {
+    --font-color: #e2e2e2;
+}
+
 .swal2-html-container {
     color: var(--font-color);
 }

@@ -104,6 +104,11 @@ public class Hero {
 
     private String modGrade;
     private String keepStatOptions;
+    private Boolean skipSpeedConversion;
+    private Boolean skipCritChanceWhenCd;
+    private Boolean skipAtkPercentToFlat;
+    private Boolean skipHpPercentToFlat;
+    private Boolean skipDefPercentToFlat;
     private Float rollQuality;
     private Integer limitRolls;
     private List<StatType> keepStats;
@@ -233,6 +238,11 @@ public class Hero {
     public void setModStats(final ModStatsRequest modStatsRequest) {
         this.modGrade = modStatsRequest.getModGrade();
         this.keepStatOptions = modStatsRequest.getKeepStatOptions();
+        this.skipSpeedConversion = modStatsRequest.getSkipSpeedConversion();
+        this.skipCritChanceWhenCd = modStatsRequest.getSkipCritChanceWhenCd();
+        this.skipAtkPercentToFlat = modStatsRequest.getSkipAtkPercentToFlat();
+        this.skipHpPercentToFlat = modStatsRequest.getSkipHpPercentToFlat();
+        this.skipDefPercentToFlat = modStatsRequest.getSkipDefPercentToFlat();
         this.rollQuality = modStatsRequest.getRollQuality();
         this.limitRolls = modStatsRequest.getLimitRolls();
         this.keepStats = modStatsRequest.getKeepStats();

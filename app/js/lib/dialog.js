@@ -245,7 +245,7 @@ module.exports = {
                 html: `
                     <link href="https://cdn.jsdelivr.net/npm/@sweetalert2/themes@4.0.1/minimal/minimal.min.css" rel="stylesheet">
 
-                    <p style="color: var(--font-color)" data-t>${i18next.t("Skill options")}</p>
+                    <p data-t>${i18next.t("Skill options")}</p>
                     <div class="horizontalSpace"></div>
                     <div class="horizontalSpace"></div>
 
@@ -274,7 +274,7 @@ module.exports = {
                 // html: `
                 //     <link href="https://cdn.jsdelivr.net/npm/@sweetalert2/themes@4.0.1/minimal/minimal.min.css" rel="stylesheet">
 
-                //     <p style="color: var(--font-color)" data-t>${i18next.t("Skill options")}</p>
+                //     <p data-t>${i18next.t("Skill options")}</p>
                 //     <div class="horizontalSpace"></div>
                 //     <div class="horizontalSpace"></div>
 
@@ -400,7 +400,7 @@ module.exports = {
                         <div class="editGearFormRow">
                             <div class="editGearFormHalf">
 
-                                <p style="color: var(--font-color)" data-t>${i18next.t("Add Artifact/EE/Imprint bonus stats")}</p>
+                                <p data-t>${i18next.t("Add Artifact/EE/Imprint bonus stats")}</p>
 
                                 <div class="editGearFormRow">
                                     <div class="editGearStatLabel" data-t>${i18next.t("Artifact")}</div>
@@ -447,7 +447,7 @@ module.exports = {
                             <div class="editGearFormVertical"></div>
 
                             <div class="editGearFormHalf">
-                                <p style="color: var(--font-color)" data-t>${i18next.t("Add any other non item bonus stats")}</p>
+                                <p data-t>${i18next.t("Add any other non item bonus stats")}</p>
 
                                 <div class="editGearFormRow">
                                     <div class="editGearStatLabel" data-t>${i18next.t("Attack")}</div>
@@ -518,7 +518,7 @@ module.exports = {
                                 </div>
 
 
-                                <p style="color: var(--font-color)" data-t>${i18next.t("Final stat multipliers (e.g. Lethe artifact)")}</p>
+                                <p data-t>${i18next.t("Final stat multipliers (e.g. Lethe artifact)")}</p>
 
                                 <div class="editGearFormRow">
                                     <div class="editGearStatLabel" data-t>${i18next.t("Final Attack")}</div>
@@ -670,12 +670,12 @@ module.exports = {
                     <div class="editGearForm">
                         <link href="https://cdn.jsdelivr.net/npm/@sweetalert2/themes@4.0.1/minimal/minimal.min.css" rel="stylesheet">
 
-                        <p style="color: var(--font-color)" data-t>${i18next.t("Substat modification priority")}</p>
+                        <p data-t>${i18next.t("Substat modification priority")}</p>
 
                         <div class="editGearFormRow">
 
                             <div class="editGearFormHalf">
-                                <p style="color: var(--font-color)" data-t>${i18next.t("Options")}</p>
+                                <p data-t>${i18next.t("Options")}</p>
 
                                 <div class="editGearFormRow">
                                     <div class="editGearStatLabel" id="limitRollsLabel" data-t>${i18next.t("Limit Rolls")}</div>
@@ -718,8 +718,26 @@ module.exports = {
                                     <div class="editGearStatLabel" id="keepStatsLabel" data-t>${i18next.t("Wanted Stats")}</div>
                                     <select id="keepStatOptions" class="editGearStatSelect">
                                         <option value="neverReplace" ${hero.keepStatOptions == "neverReplace" ? "selected" : ""}>${i18next.t("Never replace wanted stats")}</option>
-                                        <option value="replace" ${(hero.keepStatOptions == "replace" || !hero.keepStatOptions) ? "selected" : ""}>${i18next.t("Allow upper to replace lower")}</option>
+                                        <option value="replace" ${(hero.keepStatOptions == "replace" || !hero.keepStatOptions) ? "selected" : ""}>${i18next.t("Allow replacing wanted with wanted")}</option>
                                     </select>
+                                </div>
+
+                                <div class="horizontalLine"></div>
+
+                                <div class="editGearFormRow">
+                                    <label class="editGearCheckbox"><input type="checkbox" id="skipSpeedConversion" ${hero.skipSpeedConversion !== false ? "checked" : ""}> ${i18next.t("Don't convert speed")}</label>
+                                </div>
+                                <div class="editGearFormRow">
+                                    <label class="editGearCheckbox"><input type="checkbox" id="skipCritChanceWhenCd" ${hero.skipCritChanceWhenCd !== false ? "checked" : ""}> ${i18next.t("Don't convert crit chance when crit damage exists")}</label>
+                                </div>
+                                <div class="editGearFormRow">
+                                    <label class="editGearCheckbox"><input type="checkbox" id="skipAtkPercentToFlat" ${hero.skipAtkPercentToFlat !== false ? "checked" : ""}> ${i18next.t("Don't convert Attack% to flat stats")}</label>
+                                </div>
+                                <div class="editGearFormRow">
+                                    <label class="editGearCheckbox"><input type="checkbox" id="skipHpPercentToFlat" ${hero.skipHpPercentToFlat !== false ? "checked" : ""}> ${i18next.t("Don't convert Health% to flat stats")}</label>
+                                </div>
+                                <div class="editGearFormRow">
+                                    <label class="editGearCheckbox"><input type="checkbox" id="skipDefPercentToFlat" ${hero.skipDefPercentToFlat !== false ? "checked" : ""}> ${i18next.t("Don't convert Defense% to flat stats")}</label>
                                 </div>
                             </div>
 
@@ -727,13 +745,13 @@ module.exports = {
 
                             <div class="editGearFormHalf">
                                 <div>
-                                    <p style="color: var(--font-color)" data-t>${i18next.t("Substat selections")}</p>
+                                    <p data-t>${i18next.t("Substat selections")}</p>
                                 </div>
 
                                 <div class="groupContainer editGearFormHalf">
                                     <div class="groupColumn">
                                         <div id="keepGroup" class="dragOrderList">
-                                            <div class="draggableColumnLabel" style="color: var(--font-color)" id="keepColumnLabel" data-t>${i18next.t("Wanted substats")}</div>
+                                            <div class="draggableColumnLabel" id="keepColumnLabel" data-t>${i18next.t("Wanted substats")}</div>
                                             <div id="keepContainer" class="draggableMovableContainer">
                                                 ${generateStatList(hero, "keep")}
                                             </div>
@@ -741,7 +759,7 @@ module.exports = {
                                     </div>
                                     <div class="groupColumn">
                                         <div id="ignoreGroup" class="dragOrderList">
-                                            <div class="draggableColumnLabel" style="color: var(--font-color)" id="ignoreColumnLabel" data-t>${i18next.t("Don't change")}</div>
+                                            <div class="draggableColumnLabel" id="ignoreColumnLabel" data-t>${i18next.t("Don't change")}</div>
                                             <div id="ignoreContainer" class="draggableMovableContainer">
                                                 ${generateStatList(hero, "ignore")}
                                             </div>
@@ -749,7 +767,7 @@ module.exports = {
                                     </div>
                                     <div class="groupColumn">
                                         <div id="replaceableGroup" class="dragOrderList">
-                                            <div class="draggableColumnLabel" style="color: var(--font-color)" id="replaceableColumnLabel" data-t>${i18next.t("Replaceable substats")}</div>
+                                            <div class="draggableColumnLabel" id="replaceableColumnLabel" data-t>${i18next.t("Replaceable substats")}</div>
                                             <div id="replaceableContainer" class="draggableMovableContainer">
                                                 ${generateStatList(hero, "replaceable")}
                                             </div>
@@ -820,16 +838,16 @@ module.exports = {
 
                     tippy('#keepStatsLabel', {
                         placement: 'top',
-                        content: '<p>' + i18next.t("Choose whether wanted substats in the lower part of the list can be replaced by wanted substats above them. For example, a crit chance roll can become a speed roll when speed is listed above crit chance. Same-type re-rolls (a min roll to a max roll) are allowed either way. When not allowed, wanted substats are left unmodified.") + '</p>'
+                        content: '<p>' + i18next.t("Choose whether wanted stats should be allowed to be replaced with wanted stats when optimizing. For example, when allowed, a min speed roll could be replaced by a max speed roll. When not allowed, the speed will be left unmodified.") + '</p>'
                     })
                     tippy('#keepStatOptions', {
                         placement: 'top',
-                        content: '<p>' + i18next.t("Choose whether wanted substats in the lower part of the list can be replaced by wanted substats above them. For example, a crit chance roll can become a speed roll when speed is listed above crit chance. Same-type re-rolls (a min roll to a max roll) are allowed either way. When not allowed, wanted substats are left unmodified.") + '</p>'
+                        content: '<p>' + i18next.t("Choose whether wanted stats should be allowed to be replaced with wanted stats when optimizing. For example, when allowed, a min speed roll could be replaced by a max speed roll. When not allowed, the speed will be left unmodified.") + '</p>'
                     })
 
                     tippy('#keepGroup', {
                         placement: 'top',
-                        content: '<p>' + i18next.t("Choose the substats that you want to modify for. Substats in the replaceable column will be replaced by substats in wanted column. The order of this column is a priority: a lower wanted substat can only be replaced by a wanted substat above it.") + '</p>'
+                        content: '<p>' + i18next.t("Choose the substats that you want to modify for. Substats in the replaceable column will be replaced by substats in wanted column.") + '</p>'
                     })
 
                     tippy('#ignoreGroup', {
@@ -854,6 +872,11 @@ module.exports = {
 
                         modGrade: document.getElementById('modGrade').value,
                         keepStatOptions: document.getElementById('keepStatOptions').value,
+                        skipSpeedConversion: document.getElementById('skipSpeedConversion').checked,
+                        skipCritChanceWhenCd: document.getElementById('skipCritChanceWhenCd').checked,
+                        skipAtkPercentToFlat: document.getElementById('skipAtkPercentToFlat').checked,
+                        skipHpPercentToFlat: document.getElementById('skipHpPercentToFlat').checked,
+                        skipDefPercentToFlat: document.getElementById('skipDefPercentToFlat').checked,
                         rollQuality: parseFloat(document.getElementById('rollQuality').value),
                         limitRolls: parseInt(document.getElementById('limitRolls').value),
                         heroInfo: heroInfo
@@ -873,7 +896,7 @@ module.exports = {
                     <div class="editGearForm">
                         <link href="https://cdn.jsdelivr.net/npm/@sweetalert2/themes@4.0.1/minimal/minimal.min.css" rel="stylesheet">
 
-                        <p style="color: var(--font-color)">${i18next.t("Build name")}</p>
+                        <p>${i18next.t("Build name")}</p>
                         <input type="text" class="bonusStatInput" id="editBuildName" value="${name ? name : ""}" autofocus="autofocus" onfocus="this.select()" style="width:200px !important">
                     </div>
                 `,
@@ -900,7 +923,7 @@ module.exports = {
                     <div class="editGearForm">
                         <link href="https://cdn.jsdelivr.net/npm/@sweetalert2/themes@4.0.1/minimal/minimal.min.css" rel="stylesheet">
 
-                        <p style="color: var(--font-color)">${i18next.t("Rank #")}</p>
+                        <p>${i18next.t("Rank #")}</p>
                         <input type="number" class="bonusStatInput" id="editRank" value="${""}" autofocus="autofocus" onfocus="this.select()" style="width:100px !important">
                     </div>
                 `,
@@ -1626,3 +1649,4 @@ function generateStatList(hero, state) {
     }
     return result;
 }
+

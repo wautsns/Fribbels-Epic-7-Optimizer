@@ -17,6 +17,11 @@ public class ModStatsRequest extends Request {
 
     private String modGrade;
     private String keepStatOptions;
+    private Boolean skipSpeedConversion;
+    private Boolean skipCritChanceWhenCd;
+    private Boolean skipAtkPercentToFlat;
+    private Boolean skipHpPercentToFlat;
+    private Boolean skipDefPercentToFlat;
     private Float rollQuality;
     private Integer limitRolls;
     private List<StatType> keepStats;

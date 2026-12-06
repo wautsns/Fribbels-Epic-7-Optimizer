@@ -364,6 +364,17 @@ module.exports = {
             const heroId = document.getElementById('inputHeroAdd').value;
             if (!heroId) return;
 
+            // 已有非 0 的属性优先级时先二次确认，避免误点覆盖
+            const priorityInputIds = ['atkSliderInput', 'hpSliderInput', 'defSliderInput', 'spdSliderInput', 'crSliderInput', 'cdSliderInput', 'effSliderInput', 'resSliderInput'];
+            const hasPriority = priorityInputIds.some(id => {
+                const input = document.getElementById(id);
+                return input && (parseFloat(input.value) || 0) !== 0;
+            });
+            if (hasPriority) {
+                const confirmed = await Dialog.confirmation(i18next.t("Auto will overwrite the current attribute priority. Continue?"));
+                if (!confirmed) return;
+            }
+
             // derive the attribute priority sliders from the stat filters, set bonuses and
             // accessory main stats that are already selected on this screen
             const heroResponse = await Api.getHeroById(heroId, $('#inputPredictReforges').prop('checked'));

@@ -164,6 +164,7 @@
   "All selected": "已全选",
   "All": "全部",
   "Allow replacing wanted with wanted": "允许偏好属性重复取代",
+  "Auto will overwrite the current attribute priority. Continue?": "自动计算会覆盖当前的属性优先级，是否继续？",
   "AND": "与",
   "Apocalypse Ravi's 30% Crit Chance bonus from S2 is already automatically added.": "末日萝菲30%被动生命加成已自动添加.",
   "Appended": "成功追加",

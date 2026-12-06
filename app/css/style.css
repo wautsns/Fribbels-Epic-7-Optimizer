@@ -561,6 +561,52 @@ input, button {
   line-height: 22px;
 }
 
+.itemDisplayScoreRow {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  line-height: 22px;
+}
+
+.itemDisplayScoreBlock {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+}
+
+.itemDisplayScoreBlock:first-child {
+  flex: 0 1 auto;
+  overflow: hidden;
+}
+
+.itemDisplayScoreBlock:last-child {
+  flex: 0 0 auto;
+}
+
+.itemDisplayScoreBlock .itemDisplaySubstatType {
+  white-space: nowrap;
+  flex: none;
+}
+
+.itemDisplayScoreValue {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
+.itemDisplayScoreDivider {
+  width: 1px;
+  height: 12px;
+  background: #d2d2d2;
+  margin: 0 5px;
+  flex: none;
+}
+
 .itemDisplayFooter {
   display: flex;
   flex-direction: row;

@@ -1,6 +1,7 @@
 const stringSimilarity = require('string-similarity');
 
 const tippy = require('tippy.js').default;
+const Baili = require('./baili');
 
 tippy.setDefaultProps({
     allowHTML: true,
@@ -453,6 +454,11 @@ module.exports = {
 
         ItemAugmenter.augment([item])
 
+        // 已计算过百里的装备（含改造预览）按当前副属性重算；老数据保持 null，显示“-”
+        if (item.baili != null) {
+            Baili.apply([item]);
+        }
+
         const main = statToText(item.main, baseStats, item, checkboxPrefix);
         const substat0 = statToText(item.substats[0], baseStats, item, checkboxPrefix);
         const substat1 = statToText(item.substats[1], baseStats, item, checkboxPrefix);
@@ -460,6 +466,7 @@ module.exports = {
         const substat3 = statToText(item.substats[3], baseStats, item, checkboxPrefix);
 
         const score = wssToText(item);
+        const bailiText = Number.isFinite(item.baili) ? item.baili.toFixed(2) : "-";
 
         const color = colorsByRank[item.rank];
         const gearImage = Assets.getGearAsset(item.gear);
@@ -517,9 +524,16 @@ module.exports = {
     <div class="itemDisplaySubstatValue" id="${checkboxPrefix}ItemDisplaySubstatValue3">${substat3.value}</div>
   </div>
   <div class="horizontalLine"></div>
-  <div class="itemDisplaySubstat">
-    <div class="itemDisplaySubstatType">${i18next.t("Score")}</div>
-    <div class="itemDisplaySubstatValue">${score}</div>
+  <div class="itemDisplayScoreRow">
+    <div class="itemDisplayScoreBlock">
+      <div class="itemDisplaySubstatType">${i18next.t("Score")}</div>
+      <div class="itemDisplayScoreValue">${score}</div>
+    </div>
+    <div class="itemDisplayScoreDivider"></div>
+    <div class="itemDisplayScoreBlock">
+      <div class="itemDisplaySubstatType">${i18next.t("Baili")}</div>
+      <div class="itemDisplayScoreValue">${bailiText}</div>
+    </div>
   </div>
 </div>
 <div class="itemDisplayFooter">

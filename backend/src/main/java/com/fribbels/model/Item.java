@@ -53,7 +53,7 @@ public class Item {
 
     private boolean locked;
     private boolean disableReforges;
-    private boolean disableMods;
+    private int disableModsMask;
 //    private boolean alreadyPredictedReforge;
     public int reforgeable;
     public int upgradeable;

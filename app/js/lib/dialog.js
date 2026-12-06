@@ -1021,7 +1021,12 @@ module.exports = {
 
                         <div class="editGearFormRow">
                             <div class="editGearStatLabel" data-t>${i18next.t("Disable mods")}</div>
-                            <input type="checkbox" id="editGearDisableMods" ${item.disableMods ? "checked" : ""}>
+                            <span>
+                                <label><input type="checkbox" id="editGearDisableMods1" ${(item.disableModsMask & 1) ? "checked" : ""}> 1</label>
+                                <label><input type="checkbox" id="editGearDisableMods2" ${(item.disableModsMask & 2) ? "checked" : ""}> 2</label>
+                                <label><input type="checkbox" id="editGearDisableMods3" ${(item.disableModsMask & 4) ? "checked" : ""}> 3</label>
+                                <label><input type="checkbox" id="editGearDisableMods4" ${(item.disableModsMask & 8) ? "checked" : ""}> 4</label>
+                            </span>
                         </div>
 
                         </br>
@@ -1114,7 +1119,10 @@ module.exports = {
                         level: parseInt(document.getElementById('editGearLevel').value) || 0,
                         locked: document.getElementById('editGearLocked').checked,
                         disableReforges: document.getElementById('editGearDisableReforges').checked,
-                        disableMods: document.getElementById('editGearDisableMods').checked,
+                        disableModsMask: (document.getElementById('editGearDisableMods1').checked ? 1 : 0)
+                            | (document.getElementById('editGearDisableMods2').checked ? 2 : 0)
+                            | (document.getElementById('editGearDisableMods3').checked ? 4 : 0)
+                            | (document.getElementById('editGearDisableMods4').checked ? 8 : 0),
                     }
 
                     if (!editedItem.rank || editedItem.rank == "None" ||

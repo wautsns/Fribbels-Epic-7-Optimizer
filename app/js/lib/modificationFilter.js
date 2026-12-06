@@ -90,9 +90,7 @@ module.exports = {
             item.upgradeable = 0;
             newItems.push(item);
 
-            if (item.disableMods) {
-                continue;
-            }
+            const disableModsMask = item.disableModsMask || 0;
 
             const existingSubstats = item.substats.map(x => x.type);
             var elegibleSubstats = item.substats.filter(x => (x.rolls <= limitRolls && discardList.includes(x.type))
@@ -117,6 +115,11 @@ module.exports = {
 
             for (var i = 0; i < item.substats.length; i++) {
                 const substat = item.substats[i];
+
+                // 4 位掩码：bit0 = 第 1 条副属，bit1 = 第 2 条……被锁定的副属不参与改造
+                if (disableModsMask & (1 << i)) {
+                    continue;
+                }
 
                 if (ignoreList.includes(substat.type)) {
                     continue;

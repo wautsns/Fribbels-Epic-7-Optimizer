@@ -75,7 +75,7 @@ module.exports = {
 
         var keepList = hero.keepStats || [];
         var ignoreList = hero.ignoreStats || [];
-        var discardList = hero.discardStats || [];
+        var replaceableList = hero.replaceableStats || [];
 
         const limitRolls = hero.limitRolls;
         const rollQuality = hero.rollQuality / 100;
@@ -93,7 +93,7 @@ module.exports = {
             const disableModsMask = item.disableModsMask || 0;
 
             const existingSubstats = item.substats.map(x => x.type);
-            var elegibleSubstats = item.substats.filter(x => (x.rolls <= limitRolls && discardList.includes(x.type))
+            var elegibleSubstats = item.substats.filter(x => (x.rolls <= limitRolls && replaceableList.includes(x.type))
                                                              || x.modified);
 
             if (item.enhance != 15) {
@@ -129,7 +129,7 @@ module.exports = {
                 }
 
 
-                if (!substat.modified && !discardList.includes(substat.type) && !keepList.includes(substat.type)) {
+                if (!substat.modified && !replaceableList.includes(substat.type) && !keepList.includes(substat.type)) {
                     continue;
                 }
                 if (substat.rolls > limitRolls) {
@@ -172,6 +172,13 @@ module.exports = {
                     }
 
                     if (keepList.includes(substat.type) && keepStatOptions == "neverReplace") {
+                        continue;
+                    }
+
+                    // 偏好属性之间只允许「靠上的替代靠下的」，同属性重摇不受限
+                    const sourceIndex = keepList.indexOf(substat.type);
+                    const targetIndex = keepList.indexOf(replacementStat);
+                    if (sourceIndex > -1 && targetIndex > sourceIndex) {
                         continue;
                     }
 

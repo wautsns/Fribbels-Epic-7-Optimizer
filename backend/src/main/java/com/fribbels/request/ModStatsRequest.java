@@ -21,6 +21,6 @@ public class ModStatsRequest extends Request {
     private Integer limitRolls;
     private List<StatType> keepStats;
     private List<StatType> ignoreStats;
-    private List<StatType> discardStats;
+    private List<StatType> replaceableStats;
     private String heroId;
 }

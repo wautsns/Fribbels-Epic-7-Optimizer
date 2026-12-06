@@ -718,7 +718,7 @@ module.exports = {
                                     <div class="editGearStatLabel" id="keepStatsLabel" data-t>${i18next.t("Wanted Stats")}</div>
                                     <select id="keepStatOptions" class="editGearStatSelect">
                                         <option value="neverReplace" ${hero.keepStatOptions == "neverReplace" ? "selected" : ""}>${i18next.t("Never replace wanted stats")}</option>
-                                        <option value="replace" ${(hero.keepStatOptions == "replace" || !hero.keepStatOptions) ? "selected" : ""}>${i18next.t("Allow replacing wanted with wanted")}</option>
+                                        <option value="replace" ${(hero.keepStatOptions == "replace" || !hero.keepStatOptions) ? "selected" : ""}>${i18next.t("Allow upper to replace lower")}</option>
                                     </select>
                                 </div>
                             </div>
@@ -748,10 +748,10 @@ module.exports = {
                                         </div>
                                     </div>
                                     <div class="groupColumn">
-                                        <div id="modifyGroup" class="dragOrderList">
-                                            <div class="draggableColumnLabel" style="color: var(--font-color)" id="discardColumnLabel" data-t>${i18next.t("Unwanted substats")}</div>
-                                            <div id="modifyContainer" class="draggableMovableContainer">
-                                                ${generateStatList(hero, "discard")}
+                                        <div id="replaceableGroup" class="dragOrderList">
+                                            <div class="draggableColumnLabel" style="color: var(--font-color)" id="replaceableColumnLabel" data-t>${i18next.t("Replaceable substats")}</div>
+                                            <div id="replaceableContainer" class="draggableMovableContainer">
+                                                ${generateStatList(hero, "replaceable")}
                                             </div>
                                         </div>
                                     </div>
@@ -784,7 +784,7 @@ module.exports = {
                         animation: 100,
                         fallbackOnBody: true,
                     });
-                    global.modifyGroup = Sortable.create(document.getElementById('modifyContainer'), {
+                    global.replaceableGroup = Sortable.create(document.getElementById('replaceableContainer'), {
                         group: "nested",
                         filter: ".draggableColumnLabel",
                         animation: 100,
@@ -820,16 +820,16 @@ module.exports = {
 
                     tippy('#keepStatsLabel', {
                         placement: 'top',
-                        content: '<p>' + i18next.t("Choose whether wanted stats should be allowed to be replaced with wanted stats when optimizing. For example, when allowed, a min speed roll could be replaced by a max speed roll. When not allowed, the speed will be left unmodified.") + '</p>'
+                        content: '<p>' + i18next.t("Choose whether wanted substats in the lower part of the list can be replaced by wanted substats above them. For example, a crit chance roll can become a speed roll when speed is listed above crit chance. Same-type re-rolls (a min roll to a max roll) are allowed either way. When not allowed, wanted substats are left unmodified.") + '</p>'
                     })
                     tippy('#keepStatOptions', {
                         placement: 'top',
-                        content: '<p>' + i18next.t("Choose whether wanted stats should be allowed to be replaced with wanted stats when optimizing. For example, when allowed, a min speed roll could be replaced by a max speed roll. When not allowed, the speed will be left unmodified.") + '</p>'
+                        content: '<p>' + i18next.t("Choose whether wanted substats in the lower part of the list can be replaced by wanted substats above them. For example, a crit chance roll can become a speed roll when speed is listed above crit chance. Same-type re-rolls (a min roll to a max roll) are allowed either way. When not allowed, wanted substats are left unmodified.") + '</p>'
                     })
 
                     tippy('#keepGroup', {
                         placement: 'top',
-                        content: '<p>' + i18next.t("Choose the substats that you want to modify for. Substats in the unwanted column will be replaced by substats in wanted column.") + '</p>'
+                        content: '<p>' + i18next.t("Choose the substats that you want to modify for. Substats in the replaceable column will be replaced by substats in wanted column. The order of this column is a priority: a lower wanted substat can only be replaced by a wanted substat above it.") + '</p>'
                     })
 
                     tippy('#ignoreGroup', {
@@ -837,9 +837,9 @@ module.exports = {
                         content: '<p>' + i18next.t("Choose the substats to not modify. Substats in this column will not get replaced, and will also not be selected for.") + '</p>'
                     })
 
-                    tippy('#modifyGroup', {
+                    tippy('#replaceableGroup', {
                         placement: 'top',
-                        content: '<p>' + i18next.t("Choose the substats that you want to discard when modifying. Substats in the unwanted column will be replaced by substats in wanted column.") + '</p>'
+                        content: '<p>' + i18next.t("Choose the substats that you can replace when modifying. Substats in the replaceable column will be replaced by substats in wanted column.") + '</p>'
                     })
                 },
                 focusConfirm: false,
@@ -848,7 +848,7 @@ module.exports = {
                 cancelButtonText: i18next.t("Cancel"),
                 preConfirm: async () => {
                     const editedHero = {
-                        discardStats: modifyGroup.toArray().filter(x => stats.includes(x)),
+                        replaceableStats: replaceableGroup.toArray().filter(x => stats.includes(x)),
                         ignoreStats: ignoreGroup.toArray().filter(x => stats.includes(x)),
                         keepStats: keepGroup.toArray().filter(x => stats.includes(x)),
 
@@ -1603,19 +1603,19 @@ function getGearMaterialOptionsHtml(item) {
 
 function generateStatList(hero, state) {
     var keepStats = hero.keepStats || [];
-    var discardStats = hero.discardStats || [];
+    var replaceableStats = hero.replaceableStats || [];
     keepStats = keepStats.filter(x => !!x && x != 'undefined');
-    discardStats = discardStats.filter(x => !!x && x != 'undefined');
+    replaceableStats = replaceableStats.filter(x => !!x && x != 'undefined');
     var list;
 
     if (state == "keep") {
         list = keepStats
-    } else if (state == "discard") {
-        list = discardStats
+    } else if (state == "replaceable") {
+        list = replaceableStats
     } else {
 
 
-        const ignoreList = stats.filter(x => !keepStats.includes(x) && !discardStats.includes(x))
+        const ignoreList = stats.filter(x => !keepStats.includes(x) && !replaceableStats.includes(x))
         list = ignoreList;
     }
 

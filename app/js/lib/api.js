@@ -90,7 +90,7 @@ module.exports = {
 
     setModStats: async (modStats, heroId) => {
         return post('/heroes/setModStats', {
-            discardStats: modStats.discardStats,
+            replaceableStats: modStats.replaceableStats,
             ignoreStats: modStats.ignoreStats,
             keepStats: modStats.keepStats,
             modGrade: modStats.modGrade,

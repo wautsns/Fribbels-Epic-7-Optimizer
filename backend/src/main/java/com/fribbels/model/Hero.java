@@ -108,7 +108,7 @@ public class Hero {
     private Integer limitRolls;
     private List<StatType> keepStats;
     private List<StatType> ignoreStats;
-    private List<StatType> discardStats;
+    private List<StatType> replaceableStats;
 
     private int[] sets;
     private int cp;
@@ -237,7 +237,7 @@ public class Hero {
         this.limitRolls = modStatsRequest.getLimitRolls();
         this.keepStats = modStatsRequest.getKeepStats();
         this.ignoreStats = modStatsRequest.getIgnoreStats();
-        this.discardStats = modStatsRequest.getDiscardStats();
+        this.replaceableStats = modStatsRequest.getReplaceableStats();
     }
 
     public void setBonusStats(final BonusStatsRequest bonusStats) {

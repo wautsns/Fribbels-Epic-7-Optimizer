@@ -717,7 +717,7 @@ module.exports = {
                                 <div class="editGearFormRow">
                                     <div class="editGearStatLabel" id="keepStatsLabel" data-t>${i18next.t("Wanted Stats")}</div>
                                     <select id="keepStatOptions" class="editGearStatSelect">
-                                        <option value="neverReplace" ${(hero.keepStatOptions == "noReplace" || !hero.keepStatOptions) ? "selected" : ""}>${i18next.t("Never replace wanted stats")}</option>
+                                        <option value="neverReplace" ${(hero.keepStatOptions == "neverReplace" || !hero.keepStatOptions) ? "selected" : ""}>${i18next.t("Never replace wanted stats")}</option>
                                         <option value="replace" ${hero.keepStatOptions == "replace" ? "selected" : ""}>${i18next.t("Allow replacing wanted with wanted")}</option>
                                     </select>
                                 </div>

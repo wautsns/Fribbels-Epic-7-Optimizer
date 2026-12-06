@@ -46,7 +46,6 @@ module.exports = {
                         substat.modified = true;
                     }
                 }
-                console.warn("remodded", item);
             } else {
                 result.push(undefined)
                 continue;
@@ -165,7 +164,7 @@ module.exports = {
                         continue;
                     }
 
-                    if (keepList.includes(substat.type) && keepStatOptions == "neverReplace") {
+                    if (keepList.includes(substat.type) && keepStatOptions != "replace") {
                         continue;
                     }
 
@@ -218,8 +217,6 @@ module.exports = {
         }
 
         moddedItems = newModdedItems;
-
-        console.warn("newItems", items, newItems);
 
         return newItems;
     }

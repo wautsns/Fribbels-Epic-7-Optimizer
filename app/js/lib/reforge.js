@@ -166,12 +166,6 @@ module.exports = {
 
             actualUnreforgedScore += substat.unreforgedValue * substatWeights[substat.type];
         }
-
-        console.warn(JSON.stringify(gear.substats, null, 2));
-
-        console.warn("range: " + minPossibleUnreforgedScore + " - " + maxPossibleUnreforgedScore);
-        console.warn("actual", actualUnreforgedScore);
-        console.warn("percent", (actualUnreforgedScore - minPossibleUnreforgedScore) / (maxPossibleUnreforgedScore - minPossibleUnreforgedScore) * 100);
     }
 }
                 // substat.multi = 39;
@@ -1052,9 +1046,6 @@ const plainStatsByLevel = {
                         minRoll = Math.floor(statRanges[statTypeChanged].min);
                         maxRoll = Math.ceil(statRanges[statTypeChanged].max);
                     }
-
-                    console.warn(minRoll)
-                    console.warn(maxRoll)
 
                     var increment = 0;
                     if (isFlat) {

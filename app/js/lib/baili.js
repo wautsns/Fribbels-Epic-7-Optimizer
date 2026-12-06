@@ -374,11 +374,6 @@ function getBest(profile) {
     return { key: bestKey, value: bestValue };
 }
 
-function getLabelKey(key) {
-    const direction = DIRECTIONS.find((d) => d.key === key);
-    return direction ? direction.label : null;
-}
-
 // 计算并写入 item.baili（最高分）；老数据不调用这里，因此保持 null
 function apply(items) {
     if (!items) return;
@@ -394,6 +389,5 @@ module.exports = {
     SUBSTAT_WEIGHTS,
     scoreItem,
     getBest,
-    getLabelKey,
     apply,
 };

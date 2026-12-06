@@ -2641,7 +2641,7 @@ input[type=submit].gvgFilterClear {
   color: #000;
   font-size: 15px;
   line-height: 1.5;
-  white-space: normal;
+  white-space: pre-line;
   pointer-events: none;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }

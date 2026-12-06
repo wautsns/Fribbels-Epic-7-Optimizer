@@ -480,11 +480,14 @@ function renderBaili(params) {
         return `<span class="bailiCell" data-baili-tooltip="${encodeURIComponent(tooltip)}">-</span>`;
     }
 
+    // tooltip 里列出所有 > 0 的方向，按分数从大到小，每行「方向：分数」
     const profile = Baili.scoreItem(params.data);
-    const best = Baili.getBest(profile);
-    const labelKey = best.key ? Baili.getLabelKey(best.key) : null;
-    const direction = labelKey ? i18next.t(labelKey) : i18next.t('None');
-    const tooltip = `${i18next.t('Best direction')}: ${direction}`;
+    const tooltip = Baili.DIRECTIONS
+        .map((d) => ({ label: i18next.t(d.label), value: profile[d.key] || 0 }))
+        .filter((x) => x.value > 0)
+        .sort((a, b) => b.value - a.value)
+        .map((x) => `${x.label}：${Number(x.value).toFixed(2)}`)
+        .join('\n');
 
     return `<span class="bailiCell" data-baili-tooltip="${encodeURIComponent(tooltip)}">${Number(params.value).toFixed(2)}</span>`;
 }

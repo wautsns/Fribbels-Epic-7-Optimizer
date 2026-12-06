@@ -9,10 +9,6 @@ tippy.setDefaultProps({
     maxWidth: 550,
 });
 
-function isItemModded(item) {
-    return item.substats.filter(x => x.modified).length > 0;
-}
-
 function statToText(stat, baseStats, item, checkboxPrefix, showMaxSpeed) {
     if (!stat) {
         return {
@@ -133,33 +129,10 @@ function wssToText(item) {
         baseStats.hp = baseStats.bonusStats.overrideHp || baseStats.hp;
         baseStats.def = baseStats.bonusStats.overrideDef || baseStats.def;
 
-        /*
-         * 有白字副属性时，wss 里的白字是按通用系数折算的，和「按这个英雄的基础属性反算」
-         * 出来的分数不是一个数。原来两个都显示成 "wss (按基础属性换算)"，容易看混，
-         * 现在只显示反算后的那个（统一 2 位小数）。
-         */
-        const score = rateBaseScore(item.augmentedStats, baseStats).toFixed(2)
-        const reforgedScore = rateBaseScore(item.reforgedStats, baseStats).toFixed(2)
-
-        if (Reforge.isReforgeable(item)) {
-            if (isItemModded(item) && item.substats.filter(x => x.originalType).length > 0) {
-                return reforgedScore;
-            } else {
-                return `${score} ➤ ${reforgedScore}`;
-            }
-        } else {
-            return score
-        }
+        // 只显示重铸后的分数；有白字副属性时按该英雄的基础属性反算
+        return rateBaseScore(item.reforgedStats, baseStats).toFixed(2)
     } else {
-        if (Reforge.isReforgeable(item)) {
-            if (isItemModded(item) && item.substats.filter(x => x.originalType).length > 0) {
-                return Number(item.reforgedWss).toFixed(2);
-            } else {
-                return `${Number(item.wss).toFixed(2)} ➤ ${Number(item.reforgedWss).toFixed(2)}`;
-            }
-        } else {
-            return Number(item.wss).toFixed(2);
-        }
+        return Number(item.reforgedWss).toFixed(2);
     }
 }
 

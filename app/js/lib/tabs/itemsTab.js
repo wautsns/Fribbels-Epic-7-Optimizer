@@ -38,6 +38,8 @@ module.exports = {
 
     /** 装备行右键菜单（编辑 / 重铸 / 删除） */
     showItemContextMenu,
+    /** 编辑单件装备（双击行 / 右键菜单共用） */
+    editGear,
 
     isExternalFilterPresent: () => {
         return filters.substatFilter.length > 0 || !!filters.specialFilter;

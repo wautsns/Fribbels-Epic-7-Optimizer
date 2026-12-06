@@ -128,6 +128,11 @@ module.exports = {
                 }
                 ItemsTab.showItemContextMenu(params.event, params.data);
             },
+            // 双击行直接打开编辑弹窗
+            onRowDoubleClicked: (params) => {
+                if (!params.data) return;
+                ItemsTab.editGear(params.data);
+            },
             isExternalFilterPresent: ItemsTab.isExternalFilterPresent,
             doesExternalFilterPass: ItemsTab.doesExternalFilterPass,
             getRowNodeId: (data) => {

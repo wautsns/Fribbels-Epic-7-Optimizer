@@ -2098,8 +2098,8 @@ input:checked + .darkSlider:before {
 .resultPriorityItem {
   cursor: move;
   cursor: -webkit-grabbing;
-  background-color: var(--inactive-color);
-  color: var(--font-color);
+  background-color: #d0d0d0;
+  color: #000;
   border-radius: 5px;
   margin-top: 5px;
   min-height: 30px;

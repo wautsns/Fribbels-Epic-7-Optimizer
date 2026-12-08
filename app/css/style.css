@@ -2133,12 +2133,12 @@ input:checked + .darkSlider:before {
   justify-content: space-between;
   gap: 8px;
   cursor: move;
-  background-color: var(--inactive-color);
+  background-color: #d0d0d0;
   border-radius: 5px;
   margin-top: 5px;
   min-height: 30px;
   padding: 0 6px;
-  color: var(--font-color);
+  color: #000;
 }
 .resultPriorityDirection {
   min-width: 48px;

@@ -80,9 +80,9 @@ module.exports = {
 
         // 拉取最新数据（英雄/神器/翻译）
         document.getElementById('pullLatestDataSubmit').addEventListener("click", async () => {
-            Notifier.info(i18next.t("Pull Latest Data") + "...");
+            Notifier.info("Pulling latest data...");
             await HeroData.refreshData();
-            Notifier.info(i18next.t("Pull Latest Data") + " " + i18next.t("Complete"));
+            Notifier.info("Latest data pulled");
         });
 
         // 检查更新

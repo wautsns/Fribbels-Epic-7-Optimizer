@@ -1321,5 +1321,19 @@
   "HP/DEF Bruiser": "HP/DEF Bruiser",
   "Flat Bruiser": "Flat Bruiser",
   "Future Potential": "Future Potential",
-  "Filter Similar": "Filter Similar"
+  "Filter Similar": "Filter Similar",
+  "Bunny Girl Maid Cecilia": "Bunny Girl Maid Cecilia",
+  "Covert Service": "Covert Service",
+  "Minimum enhance": "Minimum enhance",
+  "Flat Attack, Defense, and Health are converted to equivalent percentages using the selected hero's base stats before comparison.": "Flat Attack, Defense, and Health are converted to equivalent percentages using the selected hero's base stats before comparison.",
+  "<b>Results - </b> Number of matching builds found. The backend searches all permutations and retains the best Top-K results to control memory usage.": "<b>Results - </b> Number of matching builds found. The backend searches all permutations and retains the best Top-K results to control memory usage.",
+  "Marioth - for helping the discord community &amp; keeping the optimizer updated": "Marioth - for helping the discord community &amp; keeping the optimizer updated",
+  "Pulling latest data...": "Pulling latest data...",
+  "Latest data pulled": "Latest data pulled",
+  "s1": "S1",
+  "s2": "S2",
+  "s3": "S3",
+  "S1": "S1",
+  "S2": "S2",
+  "S3": "S3"
 }

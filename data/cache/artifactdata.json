@@ -3111,5 +3111,16 @@
       "defense": 0,
       "health": 76
     }
+  },
+  "Covert Service": {
+    "code": "efh30",
+    "name": "Covert Service",
+    "rarity": 5,
+    "role": "manauser",
+    "stats": {
+      "attack": 9,
+      "defense": 0,
+      "health": 76
+    }
   }
 }

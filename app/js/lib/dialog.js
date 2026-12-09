@@ -54,14 +54,14 @@ module.exports = {
             "att_rate": i18next.t("% Attack"),
             "max_hp_rate": i18next.t("% Health"),
             "def_rate": i18next.t("% Defense"),
-            "att": i18next.t(" Attack"),
-            "max_hp": i18next.t(" Health"),
-            "def": i18next.t(" Defense"),
-            "speed": i18next.t(" Speed"),
+            "att": i18next.t("Attack"),
+            "max_hp": i18next.t("Health"),
+            "def": i18next.t("Defense"),
+            "speed": i18next.t("Speed"),
             "res": i18next.t("% Res"),
             "cri": i18next.t("% Crit rate"),
             "acc": i18next.t("% Eff"),
-            "coop": i18next.t(" Dual Attack")
+            "coop": i18next.t("Dual Attack")
         }
 
         e7StatToOptimizerStat = {

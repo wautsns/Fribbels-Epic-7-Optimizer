@@ -1,4 +1,55 @@
 /* eslint-disable */
+const fs = require('fs');
+const path = require('path');
+
+// --- missing key 写入器 ---
+// i18next 找不到翻译 key 时会触发 missingKey 事件,这里把 key 用 Node.js fs
+// 追加到 data/locales/<lang>/translation.missing.json。800ms debounce 避免高频 IO。
+const _pendingMissing = {};   // { "zh::translation": Set(["HeroName", ...]) }
+let _flushTimer = null;
+const _FLUSH_DEBOUNCE_MS = 800;
+
+function _missingFilePath(lng, ns) {
+    return Files.path(Files.getDataPath() + `/locales/${lng}/${ns}.missing.json`);
+}
+
+function _scheduleMissingWrite(lng, ns, key) {
+    const bucket = `${lng}::${ns}`;
+    if (!_pendingMissing[bucket]) _pendingMissing[bucket] = new Set();
+    _pendingMissing[bucket].add(key);
+
+    if (_flushTimer) clearTimeout(_flushTimer);
+    _flushTimer = setTimeout(_flushMissing, _FLUSH_DEBOUNCE_MS);
+}
+
+function _flushMissing() {
+    if (_flushTimer) { clearTimeout(_flushTimer); _flushTimer = null; }
+    for (const [bucket, keys] of Object.entries(_pendingMissing)) {
+        const [lng, ns] = bucket.split('::');
+        if (!keys.size) continue;
+        const filePath = _missingFilePath(lng, ns);
+        try {
+            let existing = {};
+            if (fs.existsSync(filePath)) {
+                try { existing = JSON.parse(fs.readFileSync(filePath, 'utf8')); } catch (_) { existing = {}; }
+            }
+            let changed = false;
+            for (const k of keys) {
+                if (!(k in existing)) { existing[k] = k; changed = true; }
+            }
+            if (changed) {
+                const dir = path.dirname(filePath);
+                if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+                fs.writeFileSync(filePath, JSON.stringify(existing, null, 2), 'utf8');
+                console.log(`[i18n.missing] +${keys.size} key(s) → ${filePath}`);
+            }
+        } catch (e) {
+            console.warn('[i18n.missing] flush failed:', filePath, e.message);
+        }
+    }
+    for (const k of Object.keys(_pendingMissing)) _pendingMissing[k] = new Set();
+}
+
 module.exports = {
     initialize: async () => {
         // 只保留 en / zh 两种语言
@@ -9,10 +60,8 @@ module.exports = {
             type: 'languageDetector',
             async: false,
             detect: () => {
-                // 只有 en / zh 两份语言文件，其余系统语言统一回落到 en
                 const queryLang = new URLSearchParams(window.location.search).get('lng');
                 let lang = queryLang || navigator.language || navigator.userLanguage || 'en';
-                // 各种中文变体 (zh-CN / zh-TW / zh-HK ...) 统一使用 zh
                 return lang.toLowerCase().startsWith('zh') ? 'zh' : 'en';
             },
             init: () => {},
@@ -30,20 +79,38 @@ module.exports = {
             pluralSeparator: false,
             contextSeparator: false,
             backend: {
-                // backends: [
-                // window.i18nextLocalStorageBackend,  // primary
-                // window.i18nextHttpBackend               // fallback
-                // ],backendOptions: [{
-                //   // prefix: 'i18next_res_',
-                //   // expiration
-                //   // expirationTime: 7*24*60*60*1000,
-                //   // store: window.localStorage
-                // }, {
                 loadPath: Files.path(Files.getDataPath() + '/locales/{{lng}}/{{ns}}.json'),
-                addPath: Files.path(Files.getDataPath() + '/locales/{{lng}}/{{ns}}.missing.json'),
-                // }]
-            }
+            },
         });
+
+        // 监听 missingKey 事件 → 用 Node.js fs 写入 translation.missing.json
+        // (http-backend 原有的 create() 在 file:// 下发 HTTP POST 会静默失败)
+        i18next.on('missingKey', (lngs, namespace, key) => {
+            const langs = Array.isArray(lngs) ? lngs : [lngs];
+            for (const lng of langs) _scheduleMissingWrite(lng, namespace, key);
+        });
+
+        // 启动时扫一遍所有非 en 语言 translation.json 里 v===k 且 en 有真翻译的条目,写进 missing
+        try {
+            const localesDir = Files.path(Files.getDataPath() + '/locales');
+            if (fs.existsSync(localesDir)) {
+                const enPath = path.join(localesDir, 'en', 'translation.json');
+                if (fs.existsSync(enPath)) {
+                    const en = JSON.parse(fs.readFileSync(enPath, 'utf8'));
+                    for (const langDir of fs.readdirSync(localesDir)) {
+                        if (langDir === 'en') continue;
+                        const langPath = path.join(localesDir, langDir, 'translation.json');
+                        if (!fs.existsSync(langPath)) continue;
+                        const data = JSON.parse(fs.readFileSync(langPath, 'utf8'));
+                        for (const [k, v] of Object.entries(data)) {
+                            if (v === k && en[k] && en[k] !== k) {
+                                _scheduleMissingWrite(langDir, 'translation', k);
+                            }
+                        }
+                    }
+                }
+            }
+        } catch (_) {}
 
 
         window.i18next.on('languageChanged initialized reloadResources', function() {

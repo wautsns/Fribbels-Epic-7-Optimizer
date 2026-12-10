@@ -444,7 +444,7 @@ module.exports = {
                     id: member.heroId,
                     name,
                     index,
-                    label: `${i18next.t(name)}${index != null ? ` #${index}` : ''} (${count})`,
+                    label: `${i18next.t(name)}${index != null ? `#${index}` : ''} (${count})`,
                 });
             })
         );

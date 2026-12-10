@@ -422,7 +422,7 @@ module.exports = {
                     <img class="gvgUnusedHeroAvatar" src="${avatar}">
                     <div class="gvgUnusedHeroInfo">
                         <div class="gvgUnusedHeroName">${escapeHtml(
-                            `${i18next.t(hero.name)} #${rank}`
+                            `${i18next.t(hero.name)}#${rank}`
                         )}</div>
                         <div class="gvgUnusedHeroMeta">${escapeHtml(
                             meta || '-'

@@ -155,6 +155,8 @@ const instance = heroTable.createHeroTable({
                 EmulatorEquip.equipHeroBuild();
             } else if (action === 'remove') {
                 HeroesTab.removeBuild(hero, build);
+            } else if (action === 'conflictCheck') {
+                HeroesTab.checkBuildConflict(hero, build);
             }
         },
 

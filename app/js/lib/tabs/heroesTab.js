@@ -1,5 +1,6 @@
 const { v4: uuidv4 } = require('uuid');
 const tinygradient = require('tinygradient');
+const Swal = require('sweetalert2');
 var useReforgedStats = true;
 
 module.exports = {
@@ -11,6 +12,7 @@ module.exports = {
     setHeroRank,
     removeHero,
     cleanupUselessBuilds,
+    checkBuildConflict,
     equipBuild,
     unequipBuild,
     removeBuild,
@@ -308,6 +310,35 @@ async function removeHero(row) {
 }
 
 /*
+ * 公共工具：扫描全量英雄（排除 excludeHeroId 对应的那一条），
+ * 构建「itemId → Map<"英雄名#index", Set<配置编号(1-based)>>」的索引，
+ * 同时返回 otherHeroItemIds（其他英雄任何 build 里出现过的装备 id 集合）。
+ * cleanupUselessBuilds 和 checkBuildConflict 都用它，避免两段循环复制。
+ */
+function buildItemConflictMap(allHeroes, excludeHeroId) {
+    const otherHeroItemIds = new Set();
+    const itemConflictMap = new Map();
+    for (const hero of allHeroes) {
+        if (String(hero.id) === String(excludeHeroId)) continue;
+        const heroKey = `${i18next.t(hero.name)}#${hero.index}`;
+        const builds = hero.builds || [];
+        for (let bIdx = 0; bIdx < builds.length; bIdx++) {
+            const build = builds[bIdx];
+            for (const itemId of build.items || []) {
+                if (itemId == null) continue;
+                const idStr = String(itemId);
+                otherHeroItemIds.add(idStr);
+                if (!itemConflictMap.has(idStr)) itemConflictMap.set(idStr, new Map());
+                const heroSlot = itemConflictMap.get(idStr);
+                if (!heroSlot.has(heroKey)) heroSlot.set(heroKey, new Set());
+                heroSlot.get(heroKey).add(bIdx + 1);
+            }
+        }
+    }
+    return { otherHeroItemIds, itemConflictMap };
+}
+
+/*
  * 清除"无用配置"：
  *   builds 后端已按优先级排序，首条是不考虑他人装备的最好配置。
  *   当首条有装备被其他英雄抢时，你会保存一条"次之"的配置，依此类推。
@@ -322,16 +353,8 @@ async function cleanupUselessBuilds(row) {
     const response = await Api.getAllHeroes();
     const allHeroes = response.heroes || [];
 
-    // 2) 先收集"其他英雄"所有 build 用到的 item id 集合
-    const otherHeroItemIds = new Set();
-    for (const hero of allHeroes) {
-        if (String(hero.id) === String(row.id)) continue;
-        for (const build of hero.builds || []) {
-            for (const itemId of build.items || []) {
-                if (itemId != null) otherHeroItemIds.add(String(itemId));
-            }
-        }
-    }
+    // 2) 构建冲突索引（公共函数，同时修 hero.name 未翻译的问题）
+    const { otherHeroItemIds, itemConflictMap } = buildItemConflictMap(allHeroes, row.id);
 
     // 3) 从前往后找第一条「items 完全不在 otherHeroItemIds 里」的 build
     const ownBuilds = row.builds; // 已按优先级降序
@@ -346,9 +369,42 @@ async function cleanupUselessBuilds(row) {
         }
     }
 
+    // 3.1) 为 ownBuilds 里每条配置计算冲突摘要，两条分支都要用
+    //      返回 [{displayIdx, html}]，只含确实有冲突的配置
+    const buildConflictSummaries = [];
+    for (let i = 0; i < ownBuilds.length; i++) {
+        const items = (ownBuilds[i] && ownBuilds[i].items ? ownBuilds[i].items : []).map(String);
+        const perHeroBuilds = new Map();
+        for (const itemId of items) {
+            const heroSlot = itemConflictMap.get(itemId);
+            if (!heroSlot) continue;
+            for (const [heroKey, buildSet] of heroSlot) {
+                if (!perHeroBuilds.has(heroKey)) perHeroBuilds.set(heroKey, new Set());
+                for (const b of buildSet) perHeroBuilds.get(heroKey).add(b);
+            }
+        }
+        if (perHeroBuilds.size === 0) continue;
+        const heroParts = [];
+        for (const [heroKey, buildSet] of perHeroBuilds) {
+            const sortedIdx = Array.from(buildSet).sort((a, b) => a - b);
+            heroParts.push(`${heroKey}(${sortedIdx.join(',')})`);
+        }
+        buildConflictSummaries.push({
+            displayIdx: i + 1,
+            html: i18next.t("Configuration {{n}} conflicts with {{list}}", {
+                n: i + 1,
+                list: heroParts.join(', '),
+            }),
+        });
+    }
+
+    // 两条早退分支都带完整冲突清单
     if (lowerBoundIndex === -1) {
         // 所有配置的装备都在被抢，没有下限配置可作为保留基准
-        Notifier.info(i18next.t("No useless builds to clear — all configurations have gear contested by other heroes."));
+        const bodyHtml = `<div style="text-align:left;max-height:280px;overflow:auto;margin-bottom:12px;">${
+            buildConflictSummaries.map((s) => `<div>${s.html}</div>`).join('')
+        }</div>${i18next.t("No useless builds to clear — all configurations have gear contested by other heroes.")}`;
+        Dialog.htmlSuccess(bodyHtml);
         return;
     }
 
@@ -359,13 +415,27 @@ async function cleanupUselessBuilds(row) {
         return;
     }
 
-    const confirmed = await Dialog.confirmation(
-        i18next.t("Delete {{count}} useless build(s)? Keeps the top {{keep}} configuration(s).", {
-            count: uselessBuilds.length,
-            keep: lowerBoundIndex + 1,
-        }),
-        i18next.t("Confirm Clear Useless Builds")
-    );
+    // 4.1) 把只属于 useless 区的冲突行挑出来给确认弹窗
+    const uselessStartDisplayIdx = lowerBoundIndex + 2; // displayIdx 从 1 起
+    const uselessConflictLines = buildConflictSummaries
+        .filter((s) => s.displayIdx >= uselessStartDisplayIdx)
+        .map((s) => s.html);
+
+    const bodyHtml = uselessConflictLines.length > 0
+        ? `<div style="text-align:left;max-height:240px;overflow:auto;margin-bottom:12px;">${
+              uselessConflictLines.map((line) => `<div>${line}</div>`).join('')
+          }</div>${
+              i18next.t("Delete {{count}} useless build(s)? Keeps the top {{keep}} configuration(s).", {
+                  count: uselessBuilds.length,
+                  keep: lowerBoundIndex + 1,
+              })
+          }`
+        : i18next.t("Delete {{count}} useless build(s)? Keeps the top {{keep}} configuration(s).", {
+              count: uselessBuilds.length,
+              keep: lowerBoundIndex + 1,
+          });
+
+    const confirmed = await Dialog.htmlConfirmation(bodyHtml, i18next.t("Confirm Clear Useless Builds"));
     if (!confirmed) return;
 
     // 5) 逐个删除（build.items 是唯一标识）
@@ -387,6 +457,56 @@ async function cleanupUselessBuilds(row) {
     }
 
     Notifier.success(i18next.t("Deleted {{count}} useless build(s).", { count: uselessBuilds.length }));
+}
+
+/*
+ * 检查单条配装的装备冲突：只看这一条 build 的 6 件装备，正被哪些其他英雄的
+ * 哪些配置（builds 数组索引 1-based）占用。
+ * 弹窗：有冲突 → warning 图标 + 清单；无冲突 → 对勾图标 + 友好提示。
+ */
+async function checkBuildConflict(hero, build) {
+    if (!hero || !build) return;
+
+    const response = await Api.getAllHeroes();
+    const allHeroes = response.heroes || [];
+    const { itemConflictMap } = buildItemConflictMap(allHeroes, hero.id);
+
+    // 只对这一条 build 的 6 件装备做聚合
+    const perHeroBuilds = new Map();
+    const items = (build.items || []).map(String);
+    for (const itemId of items) {
+        const heroSlot = itemConflictMap.get(itemId);
+        if (!heroSlot) continue;
+        for (const [heroKey, buildSet] of heroSlot) {
+            if (!perHeroBuilds.has(heroKey)) perHeroBuilds.set(heroKey, new Set());
+            for (const b of buildSet) perHeroBuilds.get(heroKey).add(b);
+        }
+    }
+
+    if (perHeroBuilds.size === 0) {
+        // 绿色对勾：这条配置的装备没被任何人抢
+        const html = `<div style="text-align:left;">${i18next.t("No gear conflicts for this configuration — none of the 6 items are used by other heroes' builds.")}</div>`;
+        Dialog.htmlSuccess(html);
+        return;
+    }
+
+    // 有冲突 → warning 图标 + 清单，每行一个英雄
+    const rows = [];
+    for (const [heroKey, buildSet] of perHeroBuilds) {
+        const sortedIdx = Array.from(buildSet).sort((a, b) => a - b);
+        rows.push(`<div>${heroKey}(${sortedIdx.join(',')})</div>`);
+    }
+    const bodyHtml =
+        `<div style="text-align:left;font-weight:500;margin-bottom:8px;">${i18next.t("This build's gear conflicts with the following heroes' configurations:")}</div>`
+        + `<div style="text-align:left;max-height:280px;overflow:auto;">${rows.join('')}</div>`;
+
+    Swal.fire({
+        icon: 'warning',
+        title: i18next.t("Gear conflict"),
+        html: bodyHtml,
+        confirmButtonText: i18next.t("OK"),
+        focusConfirm: false,
+    });
 }
 
 /*

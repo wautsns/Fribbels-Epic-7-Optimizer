@@ -1186,7 +1186,7 @@ function clearHeroOptions(id) {
 function heroOptionText(hero) {
     const name = i18next.t(hero.name);
     const rank = Number(hero.index);
-    return Number.isFinite(rank) ? `${name} #${rank}` : name;
+    return Number.isFinite(rank) ? `${name}#${rank}` : name;
 }
 
 function setSort4Piece(sets, arr) {

@@ -49,7 +49,15 @@ module.exports = {
             // 用户看到的就是最终高度的表单，不会有"跳一下"。
             willOpen: () => wireEditDialogBeforeShow(),
             didOpen: () => wireEditDialogAfterShow(entries, requirements),
-            preConfirm: () => readPlanFromDialog(draft, requirements),
+            preConfirm: () => {
+                const plan = readPlanFromDialog(draft, requirements);
+                const error = validateDraft(plan);
+                if (error) {
+                    Swal.showValidationMessage(i18next.t(error));
+                    return false;
+                }
+                return plan;
+            },
         });
 
         if (!result.value) return null;
@@ -363,8 +371,6 @@ function buildEditHtml(draft, entries) {
                 )}</textarea>
             </div>
         </div>
-
-        <div id="gvgValidationMessage" class="gvgValidationMessage"></div>
     </div>`;
 }
 
@@ -642,19 +648,8 @@ function wireEditDialogBeforeShow() {
     }
 }
 
-/** didOpen 阶段：弹窗已经显示出来了。做事件绑定 + 初始校验。 */
+/** didOpen 阶段：弹窗已经显示出来了。做事件绑定。 */
 function wireEditDialogAfterShow(entries, requirements) {
-    const confirmButton = Swal.getConfirmButton();
-
-    const validate = () => {
-        const draft = readPlanFromDialog(null, requirements);
-        const error = validateDraft(draft);
-
-        const message = document.getElementById('gvgValidationMessage');
-        if (message) message.innerText = error ? i18next.t(error) : '';
-        if (confirmButton) confirmButton.disabled = !!error;
-    };
-
     // 打开弹窗时的成员状态，英雄选中"不带入"时用它还原
     const snapshots = [0, 1, 2].map((index) =>
         captureMemberSnapshot(index, requirements)
@@ -674,7 +669,6 @@ function wireEditDialogAfterShow(entries, requirements) {
                         snapshots[index],
                         requirements
                     );
-                    validate();
                     return;
                 }
 
@@ -682,17 +676,8 @@ function wireEditDialogAfterShow(entries, requirements) {
                 const wrapper = entries.find((item) => item.id === entryId);
                 const hero = wrapper && (wrapper.hero || wrapper);
                 if (hero) applyHeroEntry(index, hero, requirements);
-                validate();
             });
         }
-
-        const defense = document.getElementById(`gvgDefense${index}`);
-        if (defense) bindChange(defense, validate);
-    });
-
-    ['gvgIntel', 'gvgAttackRequirement', 'gvgStrategy'].forEach((id) => {
-        const element = document.getElementById(id);
-        if (element) element.addEventListener('input', validate);
     });
 
     // lastUsedAt 启用/禁用 checkbox → date input 联动
@@ -704,28 +689,8 @@ function wireEditDialogAfterShow(entries, requirements) {
                 lastUsedDate.disabled = !lastUsedEnabled.checked;
                 if (!lastUsedEnabled.checked) lastUsedDate.value = '';
             }
-            validate();
         });
     }
-    if (lastUsedDate) lastUsedDate.addEventListener('input', validate);
-
-    [0, 1, 2].forEach((index) => {
-        [
-            'Hero',
-            'Position',
-            'Ee',
-            'ArtifactLevel',
-        ].forEach((suffix) => {
-            const element = document.getElementById(
-                `gvgOffense${index}${suffix}`
-            );
-            // 英雄下拉有自己的监听（换英雄要清需求、刷新 artifact），这里跳过避免重复校验
-            if (element && suffix !== 'Hero') bindChange(element, validate);
-        });
-    });
-
-    // 首次校验（禁用保存按钮如果有必填项缺失）
-    validate();
 }
 
 /**
@@ -1061,7 +1026,7 @@ async function loadHeroEntries() {
 
                 return {
                     id: hero.id,
-                    name: `${i18next.t(hero.name)} #${rank}`,
+                    name: `${i18next.t(hero.name)}#${rank}`,
                     artifactText,
                     requirementText,
                     equippedCount: Object.values(hero.equipment || {}).filter(

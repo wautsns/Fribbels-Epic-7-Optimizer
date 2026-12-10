@@ -77,6 +77,8 @@ module.exports = {
                             .catch(() => {});
                     } else if (action === 'remove') {
                         HeroesTab.removeBuild(hero, build, refresh);
+                    } else if (action === 'conflictCheck') {
+                        HeroesTab.checkBuildConflict(hero, build);
                     }
                 },
             },

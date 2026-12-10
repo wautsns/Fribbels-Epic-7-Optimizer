@@ -892,7 +892,7 @@ function buildGrid(localeText) {
             {
                 headerName: '',
                 colId: 'buildActions',
-                width: 114,
+                width: 150,
                 sortable: false,
                 resizable: false,
                 suppressMovable: true,
@@ -1221,6 +1221,8 @@ function onBuildCellClicked(params) {
         hooks.onBuildAction('oneClick', hero, params.data);
     } else if (target.classList.contains('buildDeleteIcon')) {
         hooks.onBuildAction('remove', hero, params.data);
+    } else if (target.classList.contains('buildConflictCheckIcon')) {
+        hooks.onBuildAction('conflictCheck', hero, params.data);
     }
 }
 
@@ -1241,7 +1243,7 @@ function buildConflictOwners(build) {
         // 所以冲突提示带上「优先度列」的值，便于区分是哪一条（和配装器排除下拉的口径一致）
         const name = i18next.t(conflict.heroName);
         const index = Number(conflict.heroIndex);
-        const label = Number.isFinite(index) ? `${name} #${index}` : name;
+        const label = Number.isFinite(index) ? `${name}#${index}` : name;
         if (!owners.includes(label)) owners.push(label);
     });
 
@@ -1257,7 +1259,7 @@ function buildConflictTitle(build) {
     slots.forEach((conflict) => {
         const name = i18next.t(conflict.heroName);
         const index = Number(conflict.heroIndex);
-        const label = Number.isFinite(index) ? `${name} #${index}` : name;
+        const label = Number.isFinite(index) ? `${name}#${index}` : name;
         if (!bySlot.has(conflict.slot)) bySlot.set(conflict.slot, []);
         if (!bySlot.get(conflict.slot).includes(label)) bySlot.get(conflict.slot).push(label);
     });

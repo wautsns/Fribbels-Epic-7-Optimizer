@@ -240,7 +240,7 @@ function getHeroImageAttributes(item) {
     if (item && item.equippedByName) {
         const name = i18next.t(item.equippedByName);
         heroTitle = (index !== null && index !== undefined && Number.isFinite(Number(index)))
-            ? ` title="${name} #${index}"`
+            ? ` title="${name}#${index}"`
             : ` title="${name}"`;
     }
 
@@ -401,6 +401,7 @@ module.exports = {
 
         return equipIcon
             + oneClickIcon
+            + `<i class="fas fa-search buildGlyph buildConflictCheckIcon" title="${i18next.t('Check Gear Conflicts')}"></i>`
             + `<i class="fas fa-trash buildGlyph buildDeleteIcon" title="${i18next.t('Remove Build')}"></i>`;
     },
 

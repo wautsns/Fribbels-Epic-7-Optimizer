@@ -13,5 +13,4 @@ import lombok.ToString;
 public class GetHeroByIdRequest extends Request {
 
     private String id;
-    private boolean useReforgeStats;
 }

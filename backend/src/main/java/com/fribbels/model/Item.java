@@ -54,6 +54,9 @@ public class Item {
     private boolean locked;
     private boolean disableReforges;
     private int disableModsMask;
+    // 优化器请求里由前端按 Reforge.isReforgeableNow 打标，仅表示“本次计算按重铸后的数值处理”。
+    // 不写回物品库，只用于请求/结果行传递。
+    private boolean predictReforge;
 //    private boolean alreadyPredictedReforge;
     public int reforgeable;
     public int upgradeable;

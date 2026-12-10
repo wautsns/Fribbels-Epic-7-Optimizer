@@ -30,10 +30,9 @@ function renderEquipmentCards(items, baseStats, mods) {
 async function renderPreview(heroRow, buildRow) {
     if (!heroRow || !buildRow) return;
 
-    const useReforgeStats = HeroesTab.getUseReforgedStats();
     const [itemsResponse, heroResponse] = await Promise.all([
         Api.getItemsByIds(buildRow.items),
-        Api.getHeroById(heroRow.id, useReforgeStats),
+        Api.getHeroById(heroRow.id),
     ]);
 
     const items = itemsResponse.items || [];
@@ -56,6 +55,20 @@ async function renderPreview(heroRow, buildRow) {
             substat.originalValue = mod.originalValue;
             substat.modified = true;
         });
+    }
+
+    /*
+     * 「重铸预测」的预览：build 自己记录了哪些部位按重铸后计算，
+     * 这些部位直接显示重铸后的单值，确保卡片和 build 属性一致。
+     */
+    const reforged = buildRow.reforged || [];
+    for (let i = 0; i < 6; i++) {
+        const item = items[i];
+        if (!item || !reforged[i]) continue;
+        item.alreadyPredictedReforge = true;
+        if (item.main && item.main.reforgedValue != null) {
+            item.main.value = item.main.reforgedValue;
+        }
     }
 
     renderEquipmentCards(items, heroResponse.baseStats, mods);
@@ -124,7 +137,6 @@ const instance = heroTable.createHeroTable({
     /* 英雄页是主实例：继续占用 global.heroesGrid / buildsGrid（colorPicker 等老代码在用） */
     isPrimary: true,
     hooks: {
-        getUseReforgedStats: () => HeroesTab.getUseReforgedStats(),
         renderPreview,
         renderHeroEquipment,
 

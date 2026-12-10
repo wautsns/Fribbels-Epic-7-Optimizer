@@ -16,5 +16,4 @@ public class EquipItemsOnHeroRequest extends Request {
 
     final String heroId;
     final List<String> itemIds;
-    private boolean useReforgeStats; // Optional
 }

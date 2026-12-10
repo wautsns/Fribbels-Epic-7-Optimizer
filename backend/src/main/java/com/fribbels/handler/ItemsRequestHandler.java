@@ -272,11 +272,7 @@ public class ItemsRequestHandler extends RequestHandler implements HttpHandler {
 
             for (final HeroStats build : hero.getBuilds()) {
                 final HeroStats baseStats = baseStatsDb.getBaseStatsByName(hero.getName(), hero.getStars());
-                if (build.getMods() != null && build.getMods().stream().anyMatch(Objects::nonNull)) {
-                    heroesRequestHandler.addStatsToBuild(hero, baseStats, build, true);
-                } else {
-                    heroesRequestHandler.addStatsToBuild(hero, baseStats, build, false);
-                }
+                heroesRequestHandler.addStatsToBuild(hero, baseStats, build);
             }
         }
 
@@ -355,7 +351,6 @@ public class ItemsRequestHandler extends RequestHandler implements HttpHandler {
                                         .stream()
                                         .map(Item::getId)
                                         .collect(Collectors.toList()))
-                                .useReforgeStats(true)
                                 .build());
                     });
         }
@@ -393,7 +388,6 @@ public class ItemsRequestHandler extends RequestHandler implements HttpHandler {
                                         .stream()
                                         .map(Item::getId)
                                         .collect(Collectors.toList()))
-                                .useReforgeStats(true)
                                 .build());
                     });
         }
@@ -431,7 +425,6 @@ public class ItemsRequestHandler extends RequestHandler implements HttpHandler {
                                         .stream()
                                         .map(Item::getId)
                                         .collect(Collectors.toList()))
-                                .useReforgeStats(true)
                                 .build());
                     });
         }

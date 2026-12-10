@@ -30,8 +30,6 @@ module.exports = {
              */
             rowIdOf: (hero) => (hero && (hero.rowId || hero.id)),
             hooks: {
-                getUseReforgedStats: () => HeroesTab.getUseReforgedStats(),
-
                 // 双击：和英雄页一样跳到配装器并加载这个英雄的配置
                 onHeroDoubleClick: (hero) => {
                     if (HeroesGrid && HeroesGrid.openInOptimizer) {

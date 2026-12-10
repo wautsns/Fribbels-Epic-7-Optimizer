@@ -289,7 +289,7 @@ public class HeroesRequestHandler extends RequestHandler implements HttpHandler 
             //        System.out.println("Heroes" + heroes);
 
             for (final Hero hero : heroes) {
-                addStatsToHero(hero, request.isUseReforgeStats());
+                addStatsToHero(hero);
             }
 
             final GetAllHeroesResponse response = GetAllHeroesResponse.builder().heroes(heroes).build();
@@ -309,7 +309,7 @@ public class HeroesRequestHandler extends RequestHandler implements HttpHandler 
         return 0;
     }
 
-    private void addStatsToHero(final Hero hero, final boolean useReforgeStats) {
+    private void addStatsToHero(final Hero hero) {
 //        if ("Angelic Montmorancy".equals(hero.getName())) {
 //            System.out.println("p");
 //        }
@@ -335,7 +335,7 @@ public class HeroesRequestHandler extends RequestHandler implements HttpHandler 
 
         if (equipment.values().size() != 6) {
             hero.setStats(new HeroStats());
-            clearNullBuilds(hero, useReforgeStats);
+            clearNullBuilds(hero);
             return;
         }
 
@@ -344,7 +344,7 @@ public class HeroesRequestHandler extends RequestHandler implements HttpHandler 
         final int[] setsArr = statCalculator.buildSetsArr(items);
         final List<float[]> statAccumulators = equipment.values()
                 .stream()
-                .map(item -> statCalculator.buildStatAccumulatorArr(baseStats, item, useReforgeStats))
+                .map(item -> statCalculator.buildStatAccumulatorArr(baseStats, item))
                 .collect(Collectors.toList());
         final float[][] statAccumulatorArrs = Iterables.toArray(statAccumulators, float[].class);
 
@@ -354,17 +354,17 @@ public class HeroesRequestHandler extends RequestHandler implements HttpHandler 
         final int priority = equipment.values().stream().mapToInt(Item::getPriority).sum();
         final HeroStats finalStats = statCalculator.addAccumulatorArrsToHero(baseStats, statAccumulatorArrs, setsArr, hero, upgrades, conversions, 0, priority, false);
         hero.setStats(finalStats);
-        clearNullBuilds(hero, useReforgeStats);
+        clearNullBuilds(hero);
 
     }
 
-    private void clearNullBuilds(final Hero hero, final boolean useReforgeStats) {
+    private void clearNullBuilds(final Hero hero) {
         final HeroStats baseStats = baseStatsDb.getBaseStatsByName(hero.getName(), hero.getStars());
         final List<HeroStats> builds = hero.getBuilds();
         List<HeroStats> changedBuilds = new ArrayList<>(builds);
         for (int i = 0; i < builds.size(); i++) {
             final HeroStats build = builds.get(i);
-            if (!addStatsToBuild(hero, baseStats, build, useReforgeStats)) {
+            if (!addStatsToBuild(hero, baseStats, build)) {
                 final String buildHash = build.getBuildHash();
                 changedBuilds = changedBuilds.stream()
                         .filter(x -> !StringUtils.equals(x.getBuildHash(), buildHash))
@@ -376,7 +376,7 @@ public class HeroesRequestHandler extends RequestHandler implements HttpHandler 
         hero.setBuilds(changedBuilds);
     }
 
-    public boolean addStatsToBuild(final Hero hero, final HeroStats baseStats, final HeroStats build, final boolean useReforgeStats) {
+    public boolean addStatsToBuild(final Hero hero, final HeroStats baseStats, final HeroStats build) {
         // Update artifact
         final ArtifactStats artifactStats = artifactStatsDb.getArtifactStats(hero.getArtifactName(), parseArtifactLevel(hero.getArtifactLevel()));
         hero.artifactHealth = artifactStats.getHealth();
@@ -392,25 +392,32 @@ public class HeroesRequestHandler extends RequestHandler implements HttpHandler 
         }
         final int[] setsArr = statCalculator.buildSetsArr(items.toArray(new Item[0]));
 
+        final List<Boolean> reforged = build.getReforged();
         final float[][] statAccumulatorArrs = new float[6][];
         for (int i = 0; i < 6; i++) {
             final Item item = items.get(i);
             final Mod mod = build.getMods() == null ? null : build.getMods().get(i);
+            final boolean useReforged = reforged != null
+                    && i < reforged.size()
+                    && Boolean.TRUE.equals(reforged.get(i));
 
+            // 按该部位的口径取基础属性：标记为重铸时用 reforgedStats，否则用 augmentedStats
+            final AugmentedStats base = useReforged
+                    ? (item.getReforgedStats() == null ? item.getAugmentedStats() : item.getReforgedStats())
+                    : item.getAugmentedStats();
+
+            // 深拷贝后再套用副属性改造，避免修改物品库里的实例
+            final AugmentedStats modifiedStats = base.withAttack(base.getAttack());
             if (mod != null) {
-                final AugmentedStats clonedReforgedStats = item.getReforgedStats().withAttack(-1);
-                clonedReforgedStats.setAttack(item.getReforgedStats().getAttack());
-                final Item clonedItem = item.withReforgedStats(clonedReforgedStats);
-
-                mod.modifyAugmentedStats(clonedReforgedStats);
-
-                final float[] acc = statCalculator.buildStatAccumulatorArr(baseStats, clonedItem, useReforgeStats);
-                statAccumulatorArrs[i] = acc;
-            } else {
-                final float[] acc = statCalculator.buildStatAccumulatorArr(baseStats, item, useReforgeStats);
-                statAccumulatorArrs[i] = acc;
+                mod.modifyAugmentedStats(modifiedStats);
             }
 
+            final Item clonedItem = useReforged
+                    ? item.withReforgedStats(modifiedStats)
+                    : item.withAugmentedStats(modifiedStats);
+            clonedItem.setPredictReforge(useReforged);
+
+            statAccumulatorArrs[i] = statCalculator.buildStatAccumulatorArr(baseStats, clonedItem);
         }
 
 //        final List<float[]> statAccumulators = items
@@ -468,7 +475,7 @@ public class HeroesRequestHandler extends RequestHandler implements HttpHandler 
         final HeroStats baseStats = baseStatsDb.getBaseStatsByName(hero.getName(), hero.getStars());
         if (baseStats == null) return "";
 
-        addStatsToHero(hero, request.isUseReforgeStats());
+        addStatsToHero(hero);
         final GetHeroByIdResponse response = GetHeroByIdResponse.builder()
                 .hero(withBuildsSortedByResultPriority(hero))
                 .baseStats(baseStats)
@@ -641,7 +648,7 @@ public class HeroesRequestHandler extends RequestHandler implements HttpHandler 
         }
 
         final Hero hero = heroDb.getHeroById(heroId);
-        addStatsToHero(hero, request.isUseReforgeStats());
+        addStatsToHero(hero);
         final GetHeroByIdResponse response = GetHeroByIdResponse.builder()
                 .hero(hero)
                 .build();

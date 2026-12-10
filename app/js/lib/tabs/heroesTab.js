@@ -1,7 +1,6 @@
 const { v4: uuidv4 } = require('uuid');
 const tinygradient = require('tinygradient');
 const Swal = require('sweetalert2');
-var useReforgedStats = true;
 
 module.exports = {
     getSelectedGear,
@@ -44,21 +43,12 @@ module.exports = {
             HeroesGrid.redrawPreview();
         });
 
-        document.getElementById('heroesTabUseReforgedStats').addEventListener("change", async () => {
-            useReforgedStats = document.getElementById('heroesTabUseReforgedStats').checked;
-            console.log("REFORGE CHANGE TO " + useReforgedStats);
-            await redrawGrid();
-            clearPreview();
-            HeroesGrid.refreshBuilds();
-            HeroesGrid.redrawPreview();
-        });
-
         document.getElementById('tab4label').addEventListener("click", () => {
             module.exports.redraw();
             HeroesGrid.refreshBuilds();
         });
 
-        Api.getAllHeroes(useReforgedStats).then(response => {
+        Api.getAllHeroes().then(response => {
             console.log("Heroes response", response);
 
             if (response.heroes.length == 0) {
@@ -77,10 +67,6 @@ module.exports = {
 
     redraw: async () => {
         await redrawGrid();
-    },
-
-    getUseReforgedStats: () => {
-        return useReforgedStats;
     },
 
     getNewHeroByName: (heroName) => {
@@ -239,7 +225,7 @@ function addHero(heroName, isBuild) {
 }
 
 async function redrawGrid(id) {
-    const response = await Api.getAllHeroes(useReforgedStats)
+    const response = await Api.getAllHeroes()
     HeroesGrid.refresh(response.heroes, id);
 
     HeroesGrid.refreshFilters(filters);

@@ -62,6 +62,8 @@ public class HeroStats {
     public List<String> items;
     public List<String> modIds;
     public List<Mod> mods;
+    // 每部位是否按“重铸后”计算。旧存档/旧结果没有该字段时为 null，按全部 false 处理。
+    public List<Boolean> reforged;
 
     public String getBuildHash() {
         if (items == null || items.size() != 6) {
@@ -70,10 +72,16 @@ public class HeroStats {
 
         try {
             final MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
-            final String combinedItems = String.join("", items) + (mods == null ? "" : mods.stream()
-                                                                      .filter(Objects::nonNull)
-                                                                      .map(Mod::toString)
-                                                                      .collect(Collectors.joining("")));
+            // 没有任何部位按重铸计算时追加空串，保证与旧存档（无 reforged 字段）的哈希一致
+            final boolean hasReforged = reforged != null && reforged.stream().anyMatch(Boolean.TRUE::equals);
+            final String combinedItems = String.join("", items)
+                    + (hasReforged ? reforged.stream()
+                            .map(String::valueOf)
+                            .collect(Collectors.joining("")) : "")
+                    + (mods == null ? "" : mods.stream()
+                            .filter(Objects::nonNull)
+                            .map(Mod::toString)
+                            .collect(Collectors.joining("")));
             messageDigest.update(combinedItems.getBytes());
             final String stringHash = new String(messageDigest.digest());
 

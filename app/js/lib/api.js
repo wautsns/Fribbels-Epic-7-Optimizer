@@ -242,11 +242,9 @@ module.exports = {
         });
     },
 
-    getAllHeroes: async (useReforgeStats) => {
-        const useReforgeStatsOverride = HeroesTab.getUseReforgedStats();
-        return post('/heroes/getAllHeroes', {
-            useReforgeStats: useReforgeStatsOverride
-        });
+    getAllHeroes: async () => {
+        // 英雄与配装的重铸口径由 build 自身的 reforged 标记决定，不再需要全局开关
+        return post('/heroes/getAllHeroes', {});
     },
 
     removeHeroById: async (id) => {
@@ -279,12 +277,9 @@ module.exports = {
         });
     },
 
-    getHeroById: async (id, useReforgeStats) => {
-        // Autosave interferes with the reforge display
-        const useReforgeStatsOverride = HeroesTab.getUseReforgedStats();
+    getHeroById: async (id) => {
         const response = await post('/heroes/getHeroById', {
-            id: id,
-            useReforgeStats: useReforgeStatsOverride
+            id: id
         });
 
         // 后端在「英雄不存在 / id 为空 / 找不到基础属性」时会直接返回空字符串，
@@ -302,11 +297,10 @@ module.exports = {
         return response;
     },
 
-    equipItemsOnHero: async (heroId, itemIds, useReforgeStats) => {
+    equipItemsOnHero: async (heroId, itemIds) => {
         return post('/heroes/equipItemsOnHero', {
             heroId: heroId,
-            itemIds: itemIds,
-            useReforgeStats: useReforgeStats
+            itemIds: itemIds
         });
     },
 

@@ -12,5 +12,4 @@ import lombok.ToString;
 @ToString
 public class GetAllHeroesRequest extends Request {
 
-    private boolean useReforgeStats;
 }

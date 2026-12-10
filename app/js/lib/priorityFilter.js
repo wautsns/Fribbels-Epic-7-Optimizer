@@ -434,7 +434,8 @@ function mainTypeValue(stats, statType) {
 }
 
 function calculateScore(item, params, baseStats, reforge) {
-    const stats = reforge ? item.reforgedStats : item.augmentedStats;
+    // 重铸口径以装备自身的 predictReforge 标记为准（只有 +15 可立即重铸的装备会被标记）
+    const stats = item.predictReforge === true ? item.reforgedStats : item.augmentedStats;
 
     const atkRolls = (stats.AttackPercent + mainTypeValue(stats, "AttackPercent") + (stats.Attack + mainTypeValue(stats, "Attack"))/baseStats.atk*100) / 8;
     const hpRolls = (stats.HealthPercent + mainTypeValue(stats, "HealthPercent") + (stats.Health + mainTypeValue(stats, "Health"))/baseStats.hp*100) / 8;

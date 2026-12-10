@@ -206,12 +206,10 @@ function matchesHeroFilters(hero) {
         if (response) {
             hero = response.hero;
         } else if (selectedRow) {
-            const useReforgedStats = (hooks.getUseReforgedStats ? hooks.getUseReforgedStats() : true);
-            hero = (await Api.getHeroById(selectedRow.id, useReforgedStats)).hero;
+            hero = (await Api.getHeroById(selectedRow.id)).hero;
         } else if (currentBuildsHero) {
             // 英雄表刚好丢过选中状态时，用上一次的英雄把 builds 重画出来
-            const useReforgedStats = (hooks.getUseReforgedStats ? hooks.getUseReforgedStats() : true);
-            hero = (await Api.getHeroById(currentBuildsHero.id, useReforgedStats)).hero;
+            hero = (await Api.getHeroById(currentBuildsHero.id)).hero;
         } else {
             return;
         }
@@ -1345,8 +1343,7 @@ function oneClickEquipState() {
 }
 
 function redrawPreviewHero(heroId) {
-    const useReforgedStats = (hooks.getUseReforgedStats ? hooks.getUseReforgedStats() : true);
-    Api.getHeroById(heroId, useReforgedStats).then(async (response) => {
+    Api.getHeroById(heroId).then(async (response) => {
         const hero = response.hero;
 
         // 英雄刚被删掉时后端拿不到数据，这里直接收工，不要拿 undefined 去重画

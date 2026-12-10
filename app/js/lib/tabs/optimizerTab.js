@@ -155,7 +155,7 @@ module.exports = {
             const button = document.getElementById('optimizerOneClickEquip');
             button.disabled = true;
             try {
-                const heroResponse = await Api.getHeroById(heroId, $('#inputPredictReforges').prop('checked'));
+                const heroResponse = await Api.getHeroById(heroId);
                 const hero = heroResponse.hero;
                 const items = hero && hero.equipment
                     ? Object.values(hero.equipment).filter(Boolean)
@@ -195,7 +195,7 @@ module.exports = {
             button.disabled = true;
 
             try {
-                const heroResponse = await Api.getHeroById(heroId, $('#inputPredictReforges').prop('checked'));
+                const heroResponse = await Api.getHeroById(heroId);
                 const result = await HeroBuilds.fill(heroResponse.hero);
                 if (result) {
                     recalculateFilters();
@@ -248,7 +248,7 @@ module.exports = {
 
         $('#inputHeroAdd').change(async () => {
             const heroId = document.getElementById('inputHeroAdd').value;
-            const heroResponse = await Api.getHeroById(heroId, $('#inputPredictReforges').prop('checked'));
+            const heroResponse = await Api.getHeroById(heroId);
 
             recalculateFilters();
             redrawHeroImage();
@@ -377,7 +377,7 @@ module.exports = {
 
             // derive the attribute priority sliders from the stat filters, set bonuses and
             // accessory main stats that are already selected on this screen
-            const heroResponse = await Api.getHeroById(heroId, $('#inputPredictReforges').prop('checked'));
+            const heroResponse = await Api.getHeroById(heroId);
             const params = module.exports.getOptimizationRequestParams();
             const priorities = AttributePriority.compute(params, heroResponse.hero, heroResponse.baseStats);
 
@@ -572,6 +572,8 @@ module.exports = {
             ItemAugmenter.augment(items);
             items.forEach(x => {
                 if (Reforge.isReforgeableNow(x)) {
+                    // 逐件标记：后端/结果行只对 +15 可立即重铸的装备使用重铸值
+                    x.predictReforge = true;
                     x.substats.forEach(substat => {
                         if (substat.reforgedValue) {
                             substat.value = substat.reforgedValue;
@@ -731,7 +733,7 @@ module.exports = {
 
         if (!heroResponse) {
             const heroId = document.getElementById('inputHeroAdd').value;
-            heroResponse = await Api.getHeroById(heroId, $('#inputPredictReforges').prop('checked'));
+            heroResponse = await Api.getHeroById(heroId);
         }
 
         const hero = heroResponse.hero;
@@ -881,8 +883,8 @@ module.exports = {
         return false;
     },
 
-    drawPreview: (gearIds, mods) => {
-        console.log("Draw preview", gearIds, mods)
+    drawPreview: (gearIds, mods, reforged) => {
+        console.log("Draw preview", gearIds, mods, reforged)
 
         const moddedGear = ModificationFilter.getModsByIds(gearIds, mods);
         console.log("Modded gear results", moddedGear)
@@ -891,7 +893,7 @@ module.exports = {
             const selectedGear = response.items;
 
             const heroId = document.getElementById('inputHeroAdd').value;
-            const getHeroByIdResponse = await Api.getHeroById(heroId, $('#inputPredictReforges').prop('checked'));
+            const getHeroByIdResponse = await Api.getHeroById(heroId);
             const hero = getHeroByIdResponse.hero;
             const baseStats = getHeroByIdResponse.baseStats;
 
@@ -913,6 +915,16 @@ module.exports = {
                         selectedGear[i].substats[j].reforged = true;
                     }
 
+                }
+            }
+
+            // 结果行标记为“按重铸算”的部位：卡片直接显示重铸后的单值，
+            // 保证卡片和结果行属性一致
+            for (var i = 0; i < 6; i++) {
+                if (!reforged || !reforged[i] || !selectedGear[i]) continue;
+                selectedGear[i].alreadyPredictedReforge = true;
+                if (selectedGear[i].main && selectedGear[i].main.reforgedValue != null) {
+                    selectedGear[i].main.value = selectedGear[i].main.reforgedValue;
                 }
             }
 
@@ -1135,7 +1147,7 @@ async function redrawHeroImage() {
     $('#inputHeroImage').attr("src", image);
 
 
-    const heroResponse = await Api.getHeroById(id, $('#inputPredictReforges').prop('checked'));
+    const heroResponse = await Api.getHeroById(id);
     const hero = heroResponse.hero;
     const artifact = hero.artifactName
     const artifactData = HeroData.getArtifactByName(artifact)
@@ -1215,7 +1227,7 @@ async function recalculateFilters(e, heroResponse) {
     const params = module.exports.getOptimizationRequestParams();
 
     if (!heroResponse) {
-        heroResponse = await Api.getHeroById(heroId, $('#inputPredictReforges').prop('checked'));
+        heroResponse = await Api.getHeroById(heroId);
     }
 
     const allItemsResponse = await Api.getAllItems();
@@ -1333,7 +1345,7 @@ async function equipSelectedGear() {
     }
     const heroId = getSelectedHeroId();
 
-    const heroResult = await Api.equipItemsOnHero(heroId, selectedGear, $('#inputPredictReforges').prop('checked'));
+    const heroResult = await Api.equipItemsOnHero(heroId, selectedGear);
     const hero = heroResult.hero;
 
     const row = OptimizerGrid.getSelectedRow()
@@ -1364,7 +1376,7 @@ async function unequipSelectedGear() {
 
     await Api.unequipItems(selectedGear);
 
-    const heroResponse = await Api.getHeroById(heroId, $('#inputPredictReforges').prop('checked'));
+    const heroResponse = await Api.getHeroById(heroId);
     const hero = heroResponse.hero;
 
     OptimizerGrid.setPinnedHero(hero);
@@ -1381,7 +1393,7 @@ async function submitOptimizationFilterRequest() {
     }
 
     const heroId = document.getElementById('inputHeroAdd').value;
-    const heroResponse = await Api.getHeroById(heroId, $('#inputPredictReforges').prop('checked'));
+    const heroResponse = await Api.getHeroById(heroId);
     params.hero = heroResponse.hero;
     params.hero.artifactAttack = 0;
     params.hero.artifactHealth = 0;
@@ -1474,7 +1486,7 @@ async function submitOptimizationRequest() {
     const heroId = document.getElementById('inputHeroAdd').value;
 
     const allItemsResponse = await Api.getAllItems();
-    const heroResponse = await Api.getHeroById(heroId, $('#inputPredictReforges').prop('checked'));
+    const heroResponse = await Api.getHeroById(heroId);
     const hero = heroResponse.hero;
     const baseStats = heroResponse.baseStats;
 
@@ -1588,7 +1600,8 @@ function updateProgress() {
 async function drawPreview() {
     const selectedGear = OptimizerGrid.getSelectedGearIds();
     const selectedMods = OptimizerGrid.getSelectedGearMods();
-    module.exports.drawPreview(selectedGear, selectedMods);
+    const selectedReforged = OptimizerGrid.getSelectedGearReforged();
+    module.exports.drawPreview(selectedGear, selectedMods, selectedReforged);
 }
 
 const fourPieceSets = [

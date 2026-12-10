@@ -63,10 +63,9 @@ public class StatCalculator {
 
     public float[] getNewStatAccumulatorArr(final HeroStats base,
                                             final Item item,
-                                            final Map<String, float[]> accumulatorsByItemId,
-                                            final boolean useReforgeStats) {
+                                            final Map<String, float[]> accumulatorsByItemId) {
 
-        final float[] accumulator = buildStatAccumulatorArr(base, item, useReforgeStats);
+        final float[] accumulator = buildStatAccumulatorArr(base, item);
         item.tempStatAccArr = accumulator;
         return accumulator;
     }
@@ -195,7 +194,7 @@ flat2mod -> ddj
 
         return new HeroStats((int)atk, (int)hp, (int)def, (int) cr, cd, eff, res, 0, spd, cp, ehp, hpps, ehpps,
                 dmg, dmgps, mcdmg, mcdmgps, dmgh, dmgd, s1, s2, s3, upgrades, conversions, alreadyEquipped, score, bs, priority,
-                base.bonusStats, null, null, null, null, null, null, null);
+                base.bonusStats, null, null, null, null, null, null, null, null);
     }
 
     private int getSkillValue(final DamageMultipliers m,
@@ -248,21 +247,21 @@ flat2mod -> ddj
 
     public float[] getStatAccumulatorArr(final HeroStats base,
                                                 final Item item,
-                                                final Map<String, float[]> accumulatorsByItemId,
-                                                final boolean useReforgeStats) {
+                                                final Map<String, float[]> accumulatorsByItemId) {
         if (accumulatorsByItemId.containsKey(item.modId)) {
             return accumulatorsByItemId.get(item.modId);
         }
 
-        final float[] accumulator = buildStatAccumulatorArr(base, item, useReforgeStats);
+        final float[] accumulator = buildStatAccumulatorArr(base, item);
         accumulatorsByItemId.put(item.getModId(), accumulator);
         return accumulator;
     }
 
-    public float[] buildStatAccumulatorArr(final HeroStats base, final Item item, final boolean useReforgeStats) {
+    public float[] buildStatAccumulatorArr(final HeroStats base, final Item item) {
+        // 重铸口径以「这件装备自身」的标记为准：只有前端标记为可立即重铸（+15）的装备才用重铸值
         final AugmentedStats stats;
-        if (useReforgeStats) {
-            stats = item.getReforgedStats();
+        if (item.isPredictReforge()) {
+            stats = item.getReforgedStats() == null ? item.getAugmentedStats() : item.getReforgedStats();
         } else {
             stats = item.getAugmentedStats();
         }
@@ -295,7 +294,7 @@ flat2mod -> ddj
         }
 
         // Add scores
-        statAccumulatorArr[11] += useReforgeStats ? item.getReforgedWss() : item.getWss();
+        statAccumulatorArr[11] += item.isPredictReforge() ? item.getReforgedWss() : item.getWss();
 
         return statAccumulatorArr;
     }

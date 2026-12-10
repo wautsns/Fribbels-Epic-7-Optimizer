@@ -416,9 +416,9 @@ public class OptimizationRequestHandler extends RequestHandler implements HttpHa
         return "";
     }
 
-    public void fillAccs(StatCalculator statCalculator, Item[] items, HeroStats base, Map<String, float[]> accumulatorArrsByItemId, boolean useReforgeStats) {
+    public void fillAccs(StatCalculator statCalculator, Item[] items, HeroStats base, Map<String, float[]> accumulatorArrsByItemId) {
         for (int i = 0; i < items.length; i++) {
-            items[i].tempStatAccArr = statCalculator.getNewStatAccumulatorArr(base, items[i], accumulatorArrsByItemId, useReforgeStats);
+            items[i].tempStatAccArr = statCalculator.getNewStatAccumulatorArr(base, items[i], accumulatorArrsByItemId);
         }
     }
 
@@ -483,7 +483,7 @@ public class OptimizationRequestHandler extends RequestHandler implements HttpHa
         final HeroStats base = baseStatsDb.getBaseStatsByName(request.hero.name, request.hero.getStars());
         System.out.println("Started optimization request");
         addCalculatedFields(request);
-        final boolean useReforgeStats = request.getInputPredictReforges();
+        // 重铸口径已改为按每件装备的 predictReforge 标记，不再需要全局开关
         final List<Item> rawItems = request.getItems();
         rawItems.forEach(x -> itemDb.calculateWss(x));
 
@@ -540,12 +540,12 @@ public class OptimizationRequestHandler extends RequestHandler implements HttpHa
         final Item[] allrings = itemsByGear.get(Gear.RING).toArray(new Item[0]);
         final Item[] allboots = itemsByGear.get(Gear.BOOTS).toArray(new Item[0]);
 
-        fillAccs(statCalculator, allweapons, base, accumulatorArrsByItemId, useReforgeStats);
-        fillAccs(statCalculator, allhelmets, base, accumulatorArrsByItemId, useReforgeStats);
-        fillAccs(statCalculator, allarmors, base, accumulatorArrsByItemId, useReforgeStats);
-        fillAccs(statCalculator, allnecklaces, base, accumulatorArrsByItemId, useReforgeStats);
-        fillAccs(statCalculator, allrings, base, accumulatorArrsByItemId, useReforgeStats);
-        fillAccs(statCalculator, allboots, base, accumulatorArrsByItemId, useReforgeStats);
+        fillAccs(statCalculator, allweapons, base, accumulatorArrsByItemId);
+        fillAccs(statCalculator, allhelmets, base, accumulatorArrsByItemId);
+        fillAccs(statCalculator, allarmors, base, accumulatorArrsByItemId);
+        fillAccs(statCalculator, allnecklaces, base, accumulatorArrsByItemId);
+        fillAccs(statCalculator, allrings, base, accumulatorArrsByItemId);
+        fillAccs(statCalculator, allboots, base, accumulatorArrsByItemId);
 
         final boolean isShortCircuitable4PieceSet = request.getSetFormat() == 1 || request.getSetFormat() == 2;
 
@@ -786,6 +786,9 @@ public class OptimizationRequestHandler extends RequestHandler implements HttpHa
                                             .getModId(), allnecklaces[n].modId, allrings[r].modId, allboots[b].modId));
                                     result.setMods(Lists.newArrayList(allweapons[w].getMod(), allhelmets[h].getMod(), allarmors[a]
                                             .getMod(), allnecklaces[n].getMod(), allrings[r].getMod(), allboots[b].getMod()));
+                                    result.setReforged(Lists.newArrayList(allweapons[w].isPredictReforge(), allhelmets[h].isPredictReforge(),
+                                            allarmors[a].isPredictReforge(), allnecklaces[n].isPredictReforge(), allrings[r].isPredictReforge(),
+                                            allboots[b].isPredictReforge()));
 
                                     // The GPU kernel decides passes[] from its own float maths, which can differ by a
                                     // point from the stored stats. Re-check with the HeroStats that get displayed so
@@ -822,15 +825,15 @@ public class OptimizationRequestHandler extends RequestHandler implements HttpHa
                 executorService.submit(() -> {
                     try {
 
-                        final float[] weaponAccumulatorArr = statCalculator.getStatAccumulatorArr(base, weapon, accumulatorArrsByItemId, useReforgeStats);
+                        final float[] weaponAccumulatorArr = statCalculator.getStatAccumulatorArr(base, weapon, accumulatorArrsByItemId);
 
                         for (int h = 0; h < hSize; h++) {
                             final Item helmet = itemsByGear.get(Gear.HELMET).get(h);
-                            final float[] helmetAccumulatorArr = statCalculator.getStatAccumulatorArr(base, helmet, accumulatorArrsByItemId, useReforgeStats);
+                            final float[] helmetAccumulatorArr = statCalculator.getStatAccumulatorArr(base, helmet, accumulatorArrsByItemId);
 
                             for (int a = 0; a < aSize; a++) {
                                 final Item armor = itemsByGear.get(Gear.ARMOR).get(a);
-                                final float[] armorAccumulatorArr = statCalculator.getStatAccumulatorArr(base, armor, accumulatorArrsByItemId, useReforgeStats);
+                                final float[] armorAccumulatorArr = statCalculator.getStatAccumulatorArr(base, armor, accumulatorArrsByItemId);
 
                                 // For 4 piece sets, we can short circuit if the first 3 pieces don't match possible sets,
                                 // but only if the items are sorted & prioritized by set.
@@ -845,11 +848,11 @@ public class OptimizationRequestHandler extends RequestHandler implements HttpHa
 
                                 for (int n = 0; n < nSize; n++) {
                                     final Item necklace = itemsByGear.get(Gear.NECKLACE).get(n);
-                                    final float[] necklaceAccumulatorArr = statCalculator.getStatAccumulatorArr(base, necklace, accumulatorArrsByItemId, useReforgeStats);
+                                    final float[] necklaceAccumulatorArr = statCalculator.getStatAccumulatorArr(base, necklace, accumulatorArrsByItemId);
 
                                     for (int r = 0; r < rSize; r++) {
                                         final Item ring = itemsByGear.get(Gear.RING).get(r);
-                                        final float[] ringAccumulatorArr = statCalculator.getStatAccumulatorArr(base, ring, accumulatorArrsByItemId, useReforgeStats);
+                                        final float[] ringAccumulatorArr = statCalculator.getStatAccumulatorArr(base, ring, accumulatorArrsByItemId);
 
                                         for (int b = 0; b < bSize; b++) {
                                             if (Main.interrupt) {
@@ -859,7 +862,7 @@ public class OptimizationRequestHandler extends RequestHandler implements HttpHa
                                             if (Main.interrupt) return;
 
                                             final Item boots = itemsByGear.get(Gear.BOOTS).get(b);
-                                            final float[] bootsAccumulatorArr = statCalculator.getStatAccumulatorArr(base, boots, accumulatorArrsByItemId, useReforgeStats);
+                                            final float[] bootsAccumulatorArr = statCalculator.getStatAccumulatorArr(base, boots, accumulatorArrsByItemId);
 
                                             final Item[] collectedItems = new Item[]{weapon, helmet, armor, necklace, ring, boots};
                                             final int[] collectedSets = statCalculator.buildSetsArr(collectedItems);
@@ -909,6 +912,14 @@ public class OptimizationRequestHandler extends RequestHandler implements HttpHa
                                                         necklace.getMod(),
                                                         ring.getMod(),
                                                         boots.getMod()
+                                                ));
+                                                result.setReforged(Lists.newArrayList(
+                                                        weapon.isPredictReforge(),
+                                                        helmet.isPredictReforge(),
+                                                        armor.isPredictReforge(),
+                                                        necklace.isPredictReforge(),
+                                                        ring.isPredictReforge(),
+                                                        boots.isPredictReforge()
                                                 ));
 
                                                 resultCollector.offer(result);

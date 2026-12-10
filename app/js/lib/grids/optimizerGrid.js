@@ -160,6 +160,14 @@ module.exports = {
         return [];
     },
 
+    getSelectedGearReforged: () => {
+        const selectedRows = optimizerGrid.gridOptions.api.getSelectedRows();
+        if (selectedRows.length > 0) {
+            return selectedRows[0].reforged || [];
+        }
+        return [];
+    },
+
     getSelectedRow: () => {
         const selectedRows = optimizerGrid.gridOptions.api.getSelectedRows();
         if (selectedRows.length > 0) {
@@ -406,7 +414,8 @@ function onRowSelected(event) {
 
     const gearIds = module.exports.getSelectedGearIds();
     const mods = module.exports.getSelectedGearMods();
-    OptimizerTab.drawPreview(gearIds, mods);
+    const reforged = module.exports.getSelectedGearReforged();
+    OptimizerTab.drawPreview(gearIds, mods, reforged);
 }
 
 

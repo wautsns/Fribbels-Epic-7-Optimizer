@@ -1536,25 +1536,6 @@ body.dark-theme input {
   display: inline-block;
   cursor: pointer;
 }
-.reforgeSwitch {
-  /* 原来固定 180px 且不带 nowrap，窗口一窄标签就换行；
-     改成按内容宽度、整体不换行 */
-  min-width: 0;
-  /* 不被压缩、不参与 flex-grow；显式 align-self 保证和左边那排图标行同高居中 */
-  flex: none;
-  align-self: center;
-  height: 32px;
-  white-space: nowrap;
-  /* 文字和开关垂直居中对齐 */
-  align-items: center;
-  margin-left: auto;
-  display: flex;
-  flex-direction: row;
-}
-.reforgeSwitchLabel {
-  margin-right: 5px;
-  white-space: nowrap;
-}
 .switch {
   position: relative;
   display: inline-block;

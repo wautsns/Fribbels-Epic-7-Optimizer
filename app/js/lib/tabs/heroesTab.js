@@ -569,6 +569,7 @@ const elementsByFilter = {
         "windElementFilter",
         "lightElementFilter",
         "darkElementFilter",
+        "aetherElementFilter",
     ],
     classFilter: [
         "knightClassFilter",
@@ -615,6 +616,7 @@ function setupEventListeners() {
     setupFilterListener("windElementFilter", "elementFilter", "wind");
     setupFilterListener("lightElementFilter", "elementFilter", "light");
     setupFilterListener("darkElementFilter", "elementFilter", "dark");
+    setupFilterListener("aetherElementFilter", "elementFilter", "aether");
 
     // Classes
     setupFilterListener("knightClassFilter", "classFilter", "knight");

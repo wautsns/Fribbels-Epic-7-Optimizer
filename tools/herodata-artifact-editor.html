@@ -52,6 +52,7 @@
     border:1px solid var(--border); border-radius:6px; outline:none;
   }
   #search:focus{border-color:var(--accent)}
+  #addItemBtn{margin:0 10px 8px; flex:none; text-align:left}
   .list{flex:1; overflow:auto; padding:0 6px 10px}
   .list .item{
     width:100%; display:flex; justify-content:space-between; gap:8px;
@@ -145,6 +146,7 @@
       <button class="typeTab" data-type="translation">翻译 <span id="translationCount">-</span></button>
     </div>
     <input id="search" type="text" placeholder="搜索名称 / code" autocomplete="off">
+    <button id="addItemBtn" disabled>＋ 新增英雄</button>
     <div id="list" class="list"></div>
   </aside>
   <section id="editor" class="editor">
@@ -214,6 +216,7 @@
     resetAllBtn: document.getElementById('resetAllBtn'),
     drop: document.getElementById('drop'),
     search: document.getElementById('search'),
+    addItemBtn: document.getElementById('addItemBtn'),
     list: document.getElementById('list'),
     editor: document.getElementById('editor'),
     status: document.getElementById('status'),
@@ -263,6 +266,7 @@
   function isKeyDirty(type, key) {
     var d = state.data[type], o = state.original[type];
     if (!d || !o || !(key in d)) return false;
+    if (!(key in o)) return true; // 新增条目没有原始版本，始终视为已修改
     return JSON.stringify(d[key]) !== JSON.stringify(o[key]);
   }
   function dirtyKeys(type) {
@@ -357,7 +361,7 @@
       + '<select data-path="' + esc(path) + '" data-kind="text">'
       + opts.map(function (o) {
         return '<option value="' + esc(o) + '"' + (String(o) === String(value) ? ' selected' : '') + '>'
-          + esc(o) + '</option>';
+          + esc(o === '' ? '（通用）' : o) + '</option>';
       }).join('')
       + '</select></label>';
   }
@@ -384,6 +388,102 @@
       + '<div class="field wide"><span>命中类型 hitTypes</span><div class="checks">' + hits + '</div></div>'
       + inputField('备注 note', 'skills.' + name + '.note', skill.note, 'text')
       + '</div>';
+  }
+
+  function heroTemplate(name, code) {
+    var slug = function (v) {
+      return String(v || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    };
+    var id = slug(name) || slug(code) || 'hero';
+    var questionCircle = 'https://raw.githubusercontent.com/fribbels/Fribbels-Epic-7-Optimizer/main/data/cachedimages/question_circle.png';
+    function zeroStats() {
+      return { atk: 0, hp: 0, def: 0, spd: 0, chc: 0.15, chd: 1.5, eff: 0, efr: 0, dac: 0.03, cp: 0 };
+    }
+    return {
+      _id: id,
+      assets: { icon: '', image: questionCircle, thumbnail: questionCircle },
+      attribute: 'fire',
+      calculatedStatus: {
+        lv50FiveStarFullyAwakened: zeroStats(),
+        lv60SixStarFullyAwakened: zeroStats()
+      },
+      code: code,
+      ex_equip: [],
+      name: name,
+      rarity: 5,
+      role: 'warrior',
+      self_devotion: {
+        type: 'att_rate',
+        grades: { B: 0.06, A: 0.09, S: 0.12, SS: 0.15, SSS: 0.18 }
+      },
+      skills: {
+        S1: { hitTypes: [], options: [] },
+        S2: { hitTypes: [], options: [] },
+        S3: { hitTypes: [], options: [] }
+      },
+      zodiac: ''
+    };
+  }
+
+  function artifactTemplate(name, code) {
+    return {
+      code: code,
+      name: name,
+      rarity: 5,
+      role: '',
+      stats: { attack: 0, defense: 0, health: 0 }
+    };
+  }
+
+  function codeInUse(data, code) {
+    return Object.keys(data).some(function (k) {
+      return String((data[k] || {}).code || '') === code;
+    });
+  }
+
+  function addItem() {
+    var type = state.type;
+    if (type === 'translation') return;
+    var isHero = type === 'hero';
+    var label = isHero ? '英雄' : '神器';
+    var fileName = isHero ? 'herodata.json' : 'artifactdata.json';
+    var data = state.data[type];
+    if (!data) {
+      window.alert('请先导入 ' + fileName);
+      return;
+    }
+
+    var name = window.prompt('新增' + label + '：名称（作为 key，创建后不可改）', '');
+    if (name === null) return;
+    name = name.trim();
+    if (!name) {
+      window.alert('名称不能为空');
+      return;
+    }
+    if (Object.prototype.hasOwnProperty.call(data, name)) {
+      window.alert('已存在同名' + label + '：' + name);
+      return;
+    }
+
+    var code = window.prompt('code（' + (isHero ? '例如 c1234，可留空' : '例如 efk21，必填') + '）', '');
+    if (code === null) return;
+    code = code.trim();
+    if (!isHero && !code) {
+      window.alert('神器 code 不能为空');
+      return;
+    }
+    if (code && codeInUse(data, code)) {
+      window.alert('code 已存在：' + code);
+      return;
+    }
+
+    data[name] = isHero ? heroTemplate(name, code) : artifactTemplate(name, code);
+    state.selected[type] = name;
+    state.search = '';
+    els.search.value = '';
+    renderAll();
+    var active = els.list.querySelector('.item.active');
+    if (active && active.scrollIntoView) active.scrollIntoView({ block: 'nearest' });
   }
 
   function renderHero(item) {
@@ -439,7 +539,9 @@
     }
     var item = curItem(), key = curKey();
     if (!item) {
-      els.editor.innerHTML = '<div class="empty">' + (curData() ? '从左侧选择一个条目' : '尚未导入数据') + '</div>';
+      els.editor.innerHTML = '<div class="empty">'
+        + (curData() ? '从左侧选择一个条目，或点「＋ 新增' + (state.type === 'hero' ? '英雄' : '神器') + '」' : '尚未导入数据')
+        + '</div>';
       return;
     }
     var dirty = isKeyDirty(state.type, key);
@@ -643,7 +745,16 @@
     });
   }
 
+  function syncAddButton() {
+    var isTrans = state.type === 'translation';
+    els.addItemBtn.style.display = isTrans ? 'none' : '';
+    if (isTrans) return;
+    els.addItemBtn.textContent = state.type === 'hero' ? '＋ 新增英雄' : '＋ 新增神器';
+    els.addItemBtn.disabled = !state.data[state.type];
+  }
+
   function syncToolbar() {
+    syncAddButton();
     if (state.type === 'translation') {
       var t = curLocale();
       els.exportBtn.disabled = !t;
@@ -750,7 +861,15 @@
     var key = curKey();
     if (key == null) return;
     var orig = curOriginal();
-    if (!orig) return;
+    if (!orig) {
+      // 新增条目没有原始版本，「撤销」即删除该条目
+      if (!window.confirm('删除新增的条目「' + key + '」？')) return;
+      delete state.data[state.type][key];
+      var keys = Object.keys(state.data[state.type]);
+      state.selected[state.type] = keys.length ? keys[0] : null;
+      renderAll();
+      return;
+    }
     state.data[state.type][key] = deepClone(orig);
     renderAll();
   }
@@ -900,6 +1019,10 @@
     var dirty = dirtyKeys(type).length;
     if (dirty && !window.confirm('放弃当前文件中 ' + dirty + ' 项修改？')) return;
     state.data[type] = deepClone(state.original[type]);
+    if (!(state.selected[type] in state.data[type])) {
+      var keys = Object.keys(state.data[type]);
+      state.selected[type] = keys.length ? keys[0] : null;
+    }
     renderAll();
   }
 
@@ -1007,6 +1130,7 @@
   });
   els.exportBtn.addEventListener('click', exportCurrent);
   els.resetAllBtn.addEventListener('click', resetAll);
+  els.addItemBtn.addEventListener('click', addItem);
   els.editor.addEventListener('input', onFieldChange);
   els.editor.addEventListener('change', onFieldChange);
 

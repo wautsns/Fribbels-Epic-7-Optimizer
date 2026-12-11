@@ -256,6 +256,25 @@ module.exports = {
         await Api.setBaseStats(baseStatsByName);
     },
 
+    // 重新读取本地 cache/herodata.json 与 cache/artifactdata.json（角色/神器元数据配置页保存后调用）
+    reloadLocalData: async () => {
+        const heroesByNameStr = Files.readFileSync(Files.getDataPath() + '/cache/herodata.json');
+        heroesByName = JSON.parse(heroesByNameStr);
+        normalizeSkillOptions();
+
+        const artifactsByNameStr = Files.readFileSync(Files.getDataPath() + '/cache/artifactdata.json');
+        artifactsByName = JSON.parse(artifactsByNameStr);
+
+        const baseStatsByName = {};
+        Object.keys(heroesByName).forEach(name => {
+            baseStatsByName[name] = module.exports.getBaseStatsByName(name);
+        });
+
+        await Api.setArtifacts(artifactsByName);
+        await Api.setBaseStats(baseStatsByName);
+        console.log('HERO DATA RELOADED FROM LOCAL CACHE');
+    },
+
     // 手动刷新数据（点击检查更新时调用）
     refreshData: async () => {
         console.log('Refreshing hero data from S3...');

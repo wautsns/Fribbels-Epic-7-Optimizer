@@ -49,6 +49,7 @@ global.HeroesTab = require('./tabs/heroesTab');
 global.OptimizerTab = require('./tabs/optimizerTab');
 global.ItemsTab = require('./tabs/itemsTab');
 global.EmulatorEquip = require('./emulator/emulatorEquip');
+global.MetadataTab = require('./tabs/metadataTab');
 
 // Grid
 global.HeroesGrid = require('./grids/heroesGrid');
@@ -136,6 +137,9 @@ document.addEventListener("DOMContentLoaded", async () => {
         // GVG 作业页必须在 Saves.loadAutoSave() 之前初始化，否则恢复出来的作业没有表格可渲染
         GvgGrid.initialize();
         GvgTab.initialize();
+
+        // 必须在 Settings.initialize() 之前：loadSettings 会调用 MetadataTab.setVisible
+        MetadataTab.initialize();
 
         await Settings.initialize();
         Saves.initialize();

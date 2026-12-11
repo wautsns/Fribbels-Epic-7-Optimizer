@@ -38,7 +38,21 @@
 .tabset > #tab3:checked ~ .tab-panels > #gear-section,
 .tabset > #tab6:checked ~ .tab-panels > #importer-section,
 .tabset > #tab7:checked ~ .tab-panels > #settingsTab,
-.tabset > #tab8:checked ~ .tab-panels > #aboutTab {
+.tabset > #tab8:checked ~ .tab-panels > #aboutTab,
+.tabset > #tab11:checked ~ .tab-panels > #metadata-section {
+  display: block;
+}
+
+/* 角色/神器元数据配置页：内容是一个占满整页的 iframe（编辑器自带样式，隔离在主页面之外） */
+#metadata-section {
+  height: calc(100vh - 60px);
+  overflow: hidden;
+}
+
+#metadata-editor-frame {
+  width: 100%;
+  height: 100%;
+  border: 0;
   display: block;
 }
 

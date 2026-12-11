@@ -57,27 +57,6 @@ async function renderPreview(heroRow, buildRow) {
         });
     }
 
-    /*
-     * 先把重铸数值补齐（main/substat.reforgedValue、reforgedStats）：
-     * 下面设置 alreadyPredictedReforge 之后，Reforge.getReforgeStats 会直接跳过，
-     * 没补过的话副属性会显示 undefined、分数会变成 NaN。
-     */
-    ItemAugmenter.augment(items.filter(Boolean));
-
-    /*
-     * 「重铸预测」的预览：build 自己记录了哪些部位按重铸后计算，
-     * 这些部位直接显示重铸后的单值，确保卡片和 build 属性一致。
-     */
-    const reforged = buildRow.reforged || [];
-    for (let i = 0; i < 6; i++) {
-        const item = items[i];
-        if (!item || !reforged[i]) continue;
-        item.alreadyPredictedReforge = true;
-        if (item.main && item.main.reforgedValue != null) {
-            item.main.value = item.main.reforgedValue;
-        }
-    }
-
     renderEquipmentCards(items, heroResponse.baseStats, mods);
 }
 

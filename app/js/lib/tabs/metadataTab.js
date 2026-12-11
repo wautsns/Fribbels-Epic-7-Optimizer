@@ -29,7 +29,9 @@ function postToFrame(payload) {
 }
 
 // 把磁盘上的数据下发给 iframe（iframe 每次收到 init 都会用磁盘内容重建编辑器）
+let sentInit = false;
 function sendInit() {
+    sentInit = true;
     postToFrame({
         source: 'hero-meta-host',
         action: 'init',
@@ -167,6 +169,12 @@ module.exports = {
             if (settingsTab) {
                 settingsTab.checked = true;
             }
+        }
+
+        // 首次显示时补发一次初始数据：iframe 的 ready 重试可能早已结束（例如应用启动很慢、
+        // 用户在很久之后才打开这个 tab），此时需要主动下发，否则编辑器会一直停在“未加载数据”。
+        if (enabled && !sentInit) {
+            sendInit();
         }
     },
 };

@@ -272,6 +272,8 @@ public class ItemsRequestHandler extends RequestHandler implements HttpHandler {
 
             for (final HeroStats build : hero.getBuilds()) {
                 final HeroStats baseStats = baseStatsDb.getBaseStatsByName(hero.getName(), hero.getStars());
+                // 自定义英雄没有基础属性，跳过重算并保留 build 原有数值
+                if (baseStats == null) continue;
                 heroesRequestHandler.addStatsToBuild(hero, baseStats, build);
             }
         }

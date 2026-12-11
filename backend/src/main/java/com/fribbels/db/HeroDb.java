@@ -1,5 +1,6 @@
 package com.fribbels.db;
 
+import com.fribbels.model.BaseStats;
 import com.fribbels.model.Hero;
 import com.fribbels.model.HeroStats;
 import com.fribbels.request.OptimizationRequest;
@@ -53,7 +54,12 @@ public class HeroDb {
         }
         for (int i = 0 ; i < newHeroes.size(); i++) {
             final Hero newHero = newHeroes.get(i);
-            newHero.setSkills(baseStatsDb.getBaseStatsByName(newHero.name).getSkills());
+            // 自定义英雄（herodata.json 里没有对应条目）没有基础属性，不能在这里直接取 skills，
+            // 否则整个 setHeroes 请求会 NPE，前端表现为存档无法恢复
+            final BaseStats baseStats = baseStatsDb.getBaseStatsByName(newHero.name);
+            if (baseStats != null) {
+                newHero.setSkills(baseStats.getSkills());
+            }
 
             sanitizeHero(newHero);
             newHero.setIndex(i + 1);

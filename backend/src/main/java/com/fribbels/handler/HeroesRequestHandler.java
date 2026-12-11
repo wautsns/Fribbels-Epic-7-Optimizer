@@ -315,6 +315,11 @@ public class HeroesRequestHandler extends RequestHandler implements HttpHandler 
 //        }
 
         final HeroStats baseStats = baseStatsDb.getBaseStatsByName(hero.getName(), hero.getStars());
+        // 自定义英雄（herodata.json 缺条目）没有基础属性，无法重算面板；
+        // 直接保留存档里的数值，避免整批 getAllHeroes 请求因 NPE 失败
+        if (baseStats == null) {
+            return;
+        }
 
         // Update artifact
         final ArtifactStats artifactStats = artifactStatsDb.getArtifactStats(hero.getArtifactName(), parseArtifactLevel(hero.getArtifactLevel()));

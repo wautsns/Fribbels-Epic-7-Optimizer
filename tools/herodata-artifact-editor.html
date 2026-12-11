@@ -167,6 +167,13 @@
   var HERO_ATTRS = ['fire', 'ice', 'wind', 'light', 'dark', 'aether'];
   var HIT_TYPES = ['normal', 'crit', 'crushing', 'miss'];
 
+  // 12 星座：存储值仍为英文 key，仅下拉显示中文提示
+  var ZODIAC = [
+    ['ram', '白羊座'], ['bull', '金牛座'], ['twins', '双子座'], ['crab', '巨蟹座'],
+    ['lion', '狮子座'], ['maiden', '处女座'], ['scales', '天秤座'], ['scorpion', '天蝎座'],
+    ['archer', '射手座'], ['goat', '摩羯座'], ['waterbearer', '水瓶座'], ['fish', '双鱼座']
+  ];
+
   var STAT_FIELDS = [
     { key: 'atk', label: 'atk', kind: 'int' },
     { key: 'hp', label: 'hp', kind: 'int' },
@@ -596,6 +603,22 @@
       + '</select></label>';
   }
 
+  function zodiacField(label, path, value) {
+    var v = value == null ? '' : String(value);
+    var opts = [['', '（未设置）']].concat(ZODIAC.map(function (z) {
+      return [z[0], z[0] + '（' + z[1] + '）'];
+    }));
+    var known = ZODIAC.some(function (z) { return z[0] === v; });
+    if (v !== '' && !known) opts.push([v, v]);
+    return '<label class="field"><span>' + esc(label) + '</span>'
+      + '<select data-path="' + esc(path) + '" data-kind="text">'
+      + opts.map(function (o) {
+        return '<option value="' + esc(o[0]) + '"' + (o[0] === v ? ' selected' : '') + '>'
+          + esc(o[1]) + '</option>';
+      }).join('')
+      + '</select></label>';
+  }
+
   function statFields(prefix, obj) {
     obj = obj || {};
     function group(kinds) {
@@ -730,7 +753,7 @@
       + selectField('rarity', 'rarity', item.rarity, [1, 2, 3, 4, 5])
       + selectField('role', 'role', item.role, HERO_ROLES)
       + selectField('attribute', 'attribute', item.attribute, HERO_ATTRS)
-      + inputField('zodiac', 'zodiac', item.zodiac, 'text')
+      + zodiacField('zodiac', 'zodiac', item.zodiac)
       + '</section>'
       + '<section class="card"><h3>6★ 60级 满觉醒</h3>'
       + '<p class="hint">百分比按 % 填写，例如 150 表示 1.5</p>'

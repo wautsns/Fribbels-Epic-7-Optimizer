@@ -76,10 +76,6 @@ window.jQuery = $;
 <input type="radio" name="tabset" id="tab8" >
 <label for="tab8" class="tabLabel" id="tab8label" data-t>Information</label>
 
-<!-- 角色/神器元数据配置（默认隐藏，在设置中开启） -->
-<input type="radio" name="tabset" id="tab11" style="display: none">
-<label for="tab11" class="tabLabel" id="tab11label" style="display: none" data-t>Hero/Artifact Metadata</label>
-
   <!-- Tab 10 -->
 <!--   <input type="radio" name="tabset" id="tab10" style="display: none">
   <label for="tab10" class="tabLabel" style="display: none" data-t>Subprocess Debugger</label>
@@ -1876,16 +1872,6 @@ window.jQuery = $;
         <br><br>
        </div>
 
-       </br>
-       <div><h2 data-t>Hero/Artifact Metadata</h2></div>
-       <div class="toggleRow">
-         <div class="switch">
-           <input id="settingShowMetadataTab" type="checkbox" class="switch-input" />
-           <label for="settingShowMetadataTab" class="switch-label"></label>
-         </div>
-         <div class="switchText" data-t>Show hero/artifact metadata tab</div>
-       </div>
-
        <div>
         <h2 data-t>Custom Dark Mode Colors </h2>
       </div>
@@ -2012,10 +1998,6 @@ window.jQuery = $;
 
       <input type="submit" value="Pull Latest Data" class="gearPreviewButton" id="pullLatestDataSubmit" data-t>
       <input type="submit" value="Check for updates" class="gearPreviewButton" id="checkForUpdatesSubmit" data-t>
-    </div>
-
-    <div id="metadata-section" class="tab-panel">
-      <iframe id="metadata-editor-frame" src="./metadata-editor.html"></iframe>
     </div>
 
   </div>

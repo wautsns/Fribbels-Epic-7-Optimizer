@@ -134,7 +134,6 @@ module.exports = {
             'settingDefaultLockedItems',
             'settingDefaultEquippedItems',
             'settingDefaultKeepCurrent',
-            'settingShowMetadataTab',
         ];
 
         $('#optionsExcludeGearFrom').change(module.exports.saveSettings)
@@ -228,7 +227,6 @@ module.exports = {
             settingDefaultLockedItems: false,
             settingDefaultEquippedItems: false,
             settingDefaultKeepCurrent: false,
-            settingShowMetadataTab: false,
             settingBackgroundColor: '#212529',
             settingTextColorPicker: '#E2E2E2',
             settingAccentColorPicker: '#F84C48',
@@ -291,7 +289,6 @@ module.exports = {
         document.getElementById('settingDefaultLockedItems').checked = settings.settingDefaultLockedItems;
         document.getElementById('settingDefaultEquippedItems').checked = settings.settingDefaultEquippedItems;
         document.getElementById('settingDefaultKeepCurrent').checked = settings.settingDefaultKeepCurrent;
-        document.getElementById('settingShowMetadataTab').checked = settings.settingShowMetadataTab === true;
         defaultOptimizerSettings = {
             settingDefaultUseReforgedStats: isNullUndefined(settings.settingDefaultUseReforgedStats) ? true : settings.settingDefaultUseReforgedStats,
             settingDefaultUseSubstatMods: settings.settingDefaultUseSubstatMods,
@@ -390,11 +387,6 @@ module.exports = {
 
         $('#selectDefaultFolderSubmitOutputText').text(settings.settingDefaultPath || defaultPath);
         Api.setSettings(settings);
-
-        // 角色/神器元数据配置 tab 默认隐藏，按设置显示
-        if (global.MetadataTab) {
-            global.MetadataTab.setVisible(settings.settingShowMetadataTab === true);
-        }
     },
 
     saveSettings: async () => {
@@ -416,7 +408,6 @@ module.exports = {
             settingDefaultLockedItems: document.getElementById('settingDefaultLockedItems').checked,
             settingDefaultEquippedItems: document.getElementById('settingDefaultEquippedItems').checked,
             settingDefaultKeepCurrent: document.getElementById('settingDefaultKeepCurrent').checked,
-            settingShowMetadataTab: document.getElementById('settingShowMetadataTab').checked,
             settingMaxResults: module.exports.clampMaxResults(module.exports.parseNumberValue('settingMaxResults')),
             settingMaxRamGb: parseInt(module.exports.parseNumberValue('settingMaxRamGb') || 6),
             settingPenDefense: parseInt(module.exports.parseNumberValue('settingPenDefense') || 1_500),
@@ -453,9 +444,5 @@ module.exports = {
             settings.settingGpu = false;
         }
         Api.setSettings(settings);
-
-        if (global.MetadataTab) {
-            global.MetadataTab.setVisible(settings.settingShowMetadataTab);
-        }
     },
 }

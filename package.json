@@ -61,7 +61,6 @@
       "dist/",
       "node_modules/",
       "app.html",
-      "metadata-editor.html",
       "css/",
       "assets/",
       "js/",

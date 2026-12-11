@@ -80,6 +80,10 @@ module.exports = {
             contextSeparator: false,
             backend: {
                 loadPath: Files.path(Files.getDataPath() + '/locales/{{lng}}/{{ns}}.json'),
+                // saveMissing 还需要保留（missingKey 事件靠它触发），但 http-backend 默认的
+                // addPath 会向 file:///locales/add/<lng>/<ns> 发 POST，必然 ERR_FILE_NOT_FOUND，
+                // 这里禁用掉，缺失的 key 仍由下面的 missingKey 事件写入本地 JSON
+                addPath: false,
             },
         });
 

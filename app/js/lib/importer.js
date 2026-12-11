@@ -400,7 +400,6 @@ module.exports = {
                     newHero.attribute = newHero.data.attribute;
                     newHero.role = newHero.data.role;
                     newHero.path = heroName;
-                    newHero.stars = hero.stars;
                     newHero.skills = {
                         S1: newHero.data.skills.S1.options,
                         S2: newHero.data.skills.S2.options,

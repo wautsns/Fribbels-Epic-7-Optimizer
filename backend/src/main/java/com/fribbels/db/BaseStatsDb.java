@@ -20,18 +20,17 @@ public class BaseStatsDb {
             return null;
         }
         return BaseStats.builder()
-                .lv60SixStarFullyAwakened(getBaseStatsByName(name, 6))
+                .lv60SixStarFullyAwakened(getHeroStatsByName(name))
                 .skills(baseStatsByName.get(name).getSkills())
                 .build();
     }
 
-    public HeroStats getBaseStatsByName(final String name, final int stars) {
+    public HeroStats getHeroStatsByName(final String name) {
         if (!baseStatsByName.containsKey(name)) {
             return null;
         }
 
         final BaseStats baseStats = baseStatsByName.get(name);
-        // 5★ 基础属性数据已废弃，任何星级统一使用 6★ 满觉醒属性
         final HeroStats heroStats = baseStats.getLv60SixStarFullyAwakened();
 
         final HeroStats response  = HeroStats.builder()

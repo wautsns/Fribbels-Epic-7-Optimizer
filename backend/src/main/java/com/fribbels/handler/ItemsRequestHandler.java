@@ -271,7 +271,7 @@ public class ItemsRequestHandler extends RequestHandler implements HttpHandler {
             builds.removeAll(buildsToRemove);
 
             for (final HeroStats build : hero.getBuilds()) {
-                final HeroStats baseStats = baseStatsDb.getBaseStatsByName(hero.getName(), hero.getStars());
+                final HeroStats baseStats = baseStatsDb.getHeroStatsByName(hero.getName());
                 heroesRequestHandler.addStatsToBuild(hero, baseStats, build);
             }
         }

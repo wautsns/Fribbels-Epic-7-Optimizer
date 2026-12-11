@@ -314,7 +314,7 @@ public class HeroesRequestHandler extends RequestHandler implements HttpHandler 
 //            System.out.println("p");
 //        }
 
-        final HeroStats baseStats = baseStatsDb.getBaseStatsByName(hero.getName(), hero.getStars());
+        final HeroStats baseStats = baseStatsDb.getHeroStatsByName(hero.getName());
 
         // Update artifact
         final ArtifactStats artifactStats = artifactStatsDb.getArtifactStats(hero.getArtifactName(), parseArtifactLevel(hero.getArtifactLevel()));
@@ -359,7 +359,7 @@ public class HeroesRequestHandler extends RequestHandler implements HttpHandler 
     }
 
     private void clearNullBuilds(final Hero hero) {
-        final HeroStats baseStats = baseStatsDb.getBaseStatsByName(hero.getName(), hero.getStars());
+        final HeroStats baseStats = baseStatsDb.getHeroStatsByName(hero.getName());
         final List<HeroStats> builds = hero.getBuilds();
         List<HeroStats> changedBuilds = new ArrayList<>(builds);
         for (int i = 0; i < builds.size(); i++) {
@@ -472,7 +472,7 @@ public class HeroesRequestHandler extends RequestHandler implements HttpHandler 
         final Hero hero = heroDb.getHeroById(request.getId());
         if (hero == null) return "";
 
-        final HeroStats baseStats = baseStatsDb.getBaseStatsByName(hero.getName(), hero.getStars());
+        final HeroStats baseStats = baseStatsDb.getHeroStatsByName(hero.getName());
         if (baseStats == null) return "";
 
         addStatsToHero(hero);

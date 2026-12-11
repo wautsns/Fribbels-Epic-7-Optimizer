@@ -57,7 +57,6 @@ public class Hero {
     public String name;
     private int index;
     private int rarity;
-    private int stars;
     private String attribute;
     private String role;
 
@@ -287,8 +286,6 @@ public class Hero {
         this.artifactLevel = bonusStats.getArtifactLevel();
         this.imprintNumber = bonusStats.getImprintNumber();
         this.eeNumber = bonusStats.getEeNumber();
-
-        this.stars = bonusStats.getStars();
     }
 
     public void setSkillOptions(final SkillOptionsRequest request) {

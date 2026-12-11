@@ -623,7 +623,6 @@ function currentBonusStats(hero) {
         artifactDefense: Number(hero.artifactDefense) || 0,
         imprintNumber: hero.imprintNumber || 'None',
         eeNumber: hero.eeNumber || 'None',
-        stars: Number(hero.stars) || 6,
     };
 }
 

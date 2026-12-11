@@ -480,7 +480,7 @@ public class OptimizationRequestHandler extends RequestHandler implements HttpHa
         }
 
         inProgress = true;
-        final HeroStats base = baseStatsDb.getBaseStatsByName(request.hero.name, request.hero.getStars());
+        final HeroStats base = baseStatsDb.getHeroStatsByName(request.hero.name);
         System.out.println("Started optimization request");
         addCalculatedFields(request);
         // 重铸口径已改为按每件装备的 predictReforge 标记，不再需要全局开关

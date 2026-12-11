@@ -594,7 +594,6 @@ module.exports = {
                         artifactLevel: artifactLevel,
                         imprintNumber: imprintNumber,
                         eeNumber: eeNumber,
-                        stars: 6,
                         ee: ee,
                         heroInfo: heroInfo
                     }

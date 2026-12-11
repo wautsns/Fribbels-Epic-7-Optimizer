@@ -341,7 +341,6 @@ async function createEntryFor(member) {
         attribute: heroInfo.attribute,
         role: heroInfo.role,
         path: heroName,
-        stars: 6,
     };
 
     try {
@@ -431,7 +430,6 @@ function buildBonusStats(member, heroInfo) {
 
         imprintNumber: 'None',
         eeNumber: 'None',
-        stars: 6,
         ee: (heroInfo.ex_equip && heroInfo.ex_equip[0]) || null,
         heroInfo,
     };

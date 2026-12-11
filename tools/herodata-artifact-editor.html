@@ -84,6 +84,9 @@
   .field input:focus,.field select:focus{border-color:var(--accent)}
   .field input.invalid{border-color:var(--invalid); background:#fff5f5}
   .field input[readonly]{background:#f3f4f6; color:var(--muted)}
+  .statCols{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0 16px}
+  .statCols .field > span{min-width:54px}
+  .statCols .field input{min-width:0}
   details{background:var(--panel); border:1px solid var(--border); border-radius:8px; margin-top:12px}
   details > summary{cursor:pointer; padding:8px 12px; font-weight:600; user-select:none}
   details > .body{padding:0 12px 12px}
@@ -595,9 +598,14 @@
 
   function statFields(prefix, obj) {
     obj = obj || {};
-    return STAT_FIELDS.map(function (f) {
-      return inputField(f.label, prefix + '.' + f.key, obj[f.key], f.kind);
-    }).join('');
+    function group(kinds) {
+      return '<div class="statGroup">' + STAT_FIELDS.filter(function (f) {
+        return kinds.indexOf(f.kind) >= 0;
+      }).map(function (f) {
+        return inputField(f.label, prefix + '.' + f.key, obj[f.key], f.kind);
+      }).join('') + '</div>';
+    }
+    return '<div class="statCols">' + group(['int']) + group(['pct']) + '</div>';
   }
 
   function skillFields(name, skill) {

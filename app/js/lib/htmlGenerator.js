@@ -23,7 +23,8 @@ function statToText(stat, baseStats, item, checkboxPrefix, showMaxSpeed) {
     if (Reforge.isReforgeable(item) && stat.modified && (stat.originalType)) {
         value = stat.type.includes('Percent') ? stat.value + "%" : getPercentageEquivalent(stat, baseStats, false);
     } else if (item.alreadyPredictedReforge || !Reforge.isReforgeable(item)) {
-        value = stat.type.includes('Percent') ? stat.reforgedValue + "%" : getPercentageEquivalent(stat, baseStats, false);
+        // alreadyPredictedReforge：卡片按重铸后显示；非可重铸装备的 reforgedValue 等于原值
+        value = stat.type.includes('Percent') ? stat.reforgedValue + "%" : getPercentageEquivalent(stat, baseStats, true);
     } else {
         const unreforgedValue = stat.type.includes('Percent') ? stat.value + "%" : stat.value;
         const reforgedValue = stat.type.includes('Percent') ? stat.reforgedValue + "%" : getPercentageEquivalent(stat, baseStats, true);

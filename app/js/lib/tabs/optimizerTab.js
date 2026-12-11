@@ -918,6 +918,11 @@ module.exports = {
                 }
             }
 
+            // 先补齐重铸数值（main/substat.reforgedValue、reforgedStats）；
+            // 设置 alreadyPredictedReforge 后 Reforge.getReforgeStats 会直接跳过，
+            // 没补过的话副属性会显示 undefined、分数会变成 NaN
+            ItemAugmenter.augment(selectedGear.filter(Boolean));
+
             // 结果行标记为“按重铸算”的部位：卡片直接显示重铸后的单值，
             // 保证卡片和结果行属性一致
             for (var i = 0; i < 6; i++) {

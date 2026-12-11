@@ -87,6 +87,7 @@
   .statCols{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0 16px}
   .statCols .field > span{min-width:54px}
   .statCols .field input{min-width:0}
+  .basicCard .field > span{min-width:74px}
   details{background:var(--panel); border:1px solid var(--border); border-radius:8px; margin-top:12px}
   details > summary{cursor:pointer; padding:8px 12px; font-weight:600; user-select:none}
   details > .body{padding:0 12px 12px}
@@ -747,7 +748,7 @@
     var status = item.calculatedStatus || {};
     return ''
       + '<div class="cols">'
-      + '<section class="card"><h3>基础信息</h3>'
+      + '<section class="card basicCard"><h3>基础信息</h3>'
       + readOnlyField('name (key)', item.name)
       + readOnlyField('code / _id', (item.code || '') + ' / ' + (item._id || ''))
       + selectField('rarity', 'rarity', item.rarity, [1, 2, 3, 4, 5])
@@ -769,7 +770,7 @@
   function renderArtifact(item) {
     var stats = item.stats || {};
     return '<div class="cols">'
-      + '<section class="card"><h3>基础信息</h3>'
+      + '<section class="card basicCard"><h3>基础信息</h3>'
       + readOnlyField('name (key)', item.name)
       + readOnlyField('code', item.code)
       + selectField('rarity', 'rarity', item.rarity, [1, 2, 3, 4, 5])

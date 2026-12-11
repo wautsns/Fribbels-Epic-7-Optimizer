@@ -342,7 +342,6 @@ module.exports = {
                     // const artifactLevel = $('#editArtifactLevel').val();
                     // const imprintNumber = $('#editImprint').val();
                     // const eeNumber = $('#editEe').val()
-                    // const stars = $('#editStars').val()
 
                     var skills = ["S1", "S2", "S3"]
                     const skillOptions = {}

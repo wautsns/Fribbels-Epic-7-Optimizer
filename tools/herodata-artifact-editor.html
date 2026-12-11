@@ -21,7 +21,7 @@
     padding:10px 14px; background:var(--panel); border-bottom:1px solid var(--border);
   }
   header .title{font-weight:700; font-size:14px}
-  header .toolbar{display:flex; gap:8px; align-items:center; margin-left:auto}
+  header .toolbar{display:flex; gap:8px; align-items:center; margin-left:auto; flex-wrap:wrap}
   .btn,button{
     font:inherit; cursor:pointer; border:1px solid var(--border); background:var(--panel);
     color:var(--text); border-radius:6px; padding:5px 10px;
@@ -133,11 +133,13 @@
     <label class="btn">导入 herodata<input type="file" id="fileHero" accept=".json,application/json" hidden></label>
     <label class="btn">导入 artifactdata<input type="file" id="fileArtifact" accept=".json,application/json" hidden></label>
     <label class="btn">导入翻译<input type="file" id="fileTranslation" accept=".json,application/json" multiple hidden></label>
-    <button id="exportBtn" class="primary" disabled>导出</button>
+    <label class="btn">导入 data 文件夹<input type="file" id="folderData" webkitdirectory multiple hidden></label>
+    <button id="bindDirBtn" hidden>选择保存目录</button>
+    <button id="exportBtn" class="primary" disabled>保存</button>
     <button id="resetAllBtn" disabled>放弃全部修改</button>
   </div>
 </header>
-<div id="drop" class="drop">把 herodata.json / artifactdata.json / translation.json 拖到这里，或点上方按钮导入。修改后点「导出」覆盖 data/cache/ 或 data/locales/ 下同名文件，重启应用生效。</div>
+<div id="drop" class="drop">把 data 文件夹（或 3 个 JSON）拖到这里，或点「导入 data 文件夹」一次性加载 cache/herodata.json、cache/artifactdata.json、locales/zh|en/translation.json。绑定保存目录后，「保存」直接覆盖原文件；否则仍下载 JSON。</div>
 <main>
   <aside>
     <div class="typeTabs">
@@ -156,6 +158,7 @@
 <footer>
   <span id="status">未加载数据</span>
   <span id="fileInfo"></span>
+  <span id="dirInfo" class="muted"></span>
 </footer>
 
 <script>
@@ -221,6 +224,9 @@
     editor: document.getElementById('editor'),
     status: document.getElementById('status'),
     fileInfo: document.getElementById('fileInfo'),
+    dirInfo: document.getElementById('dirInfo'),
+    folderData: document.getElementById('folderData'),
+    bindDirBtn: document.getElementById('bindDirBtn'),
     heroCount: document.getElementById('heroCount'),
     artifactCount: document.getElementById('artifactCount'),
     translationCount: document.getElementById('translationCount'),
@@ -336,6 +342,344 @@
   function detectIndent(text) {
     var m = text.match(/^\uFEFF?\{\r?\n([ \t]+)"/);
     return m ? m[1] : '  ';
+  }
+
+  /* ---------- 文件夹导入 / 目录直接保存 ---------- */
+  var DATA_DIR_DB = 'herodata-editor';
+  var DATA_DIR_STORE = 'handles';
+  var dataDirHandle = null;
+
+  function idbOpen() {
+    return new Promise(function (resolve, reject) {
+      var req = indexedDB.open(DATA_DIR_DB, 1);
+      req.onupgradeneeded = function () {
+        var db = req.result;
+        if (!db.objectStoreNames.contains(DATA_DIR_STORE)) db.createObjectStore(DATA_DIR_STORE);
+      };
+      req.onsuccess = function () { resolve(req.result); };
+      req.onerror = function () { reject(req.error); };
+    });
+  }
+
+  async function idbGet(key) {
+    try {
+      var db = await idbOpen();
+      return await new Promise(function (resolve, reject) {
+        var tx = db.transaction(DATA_DIR_STORE, 'readonly');
+        var req = tx.objectStore(DATA_DIR_STORE).get(key);
+        req.onsuccess = function () { resolve(req.result || null); };
+        req.onerror = function () { reject(req.error); };
+      });
+    } catch (e) {
+      return null;
+    }
+  }
+
+  async function idbSet(key, value) {
+    try {
+      var db = await idbOpen();
+      await new Promise(function (resolve, reject) {
+        var tx = db.transaction(DATA_DIR_STORE, 'readwrite');
+        tx.objectStore(DATA_DIR_STORE).put(value, key);
+        tx.oncomplete = function () { resolve(); };
+        tx.onerror = function () { reject(tx.error); };
+      });
+    } catch (e) {
+      // IndexedDB 不可用时只在本次会话内记住目录
+    }
+  }
+
+  function updateDirInfo(message) {
+    if (!els.dirInfo) return;
+    if (message) {
+      els.dirInfo.textContent = message;
+      return;
+    }
+    els.dirInfo.textContent = dataDirHandle
+      ? '保存目录：' + dataDirHandle.name + '（保存直接覆盖原文件）'
+      : (window.showDirectoryPicker ? '未绑定保存目录：保存时会下载 JSON' : '浏览器不支持目录保存：保存时会下载 JSON');
+  }
+
+  function readFileText(file) {
+    return new Promise(function (resolve, reject) {
+      var reader = new FileReader();
+      reader.onload = function () { resolve(String(reader.result || '').replace(/^\uFEFF/, '')); };
+      reader.onerror = function () { reject(reader.error); };
+      reader.readAsText(file, 'utf-8');
+    });
+  }
+
+  function relativePathOf(file) {
+    return String((file && (file.webkitRelativePath || file._relativePath || file.name)) || '')
+      .replace(/\\/g, '/').toLowerCase();
+  }
+
+  // 根据相对路径判断文件属于 hero / artifact / zh / en
+  function classifyDataPath(rel) {
+    var p = '/' + rel.replace(/^\/+/, '');
+    if (/(^|\/)cache\/herodata\.json$/.test(p)) return 'hero';
+    if (/(^|\/)cache\/artifactdata\.json$/.test(p)) return 'artifact';
+    if (/(^|\/)locales\/zh\/translation\.json$/.test(p)) return 'zh';
+    if (/(^|\/)locales\/en\/translation\.json$/.test(p)) return 'en';
+    // 直接拖单个文件时的兜底
+    if (/\/herodata\.json$/.test(p)) return 'hero';
+    if (/\/artifactdata\.json$/.test(p)) return 'artifact';
+    return null;
+  }
+
+  // 把一组 { kind, name, text } 载入编辑器（hero/artifact/zh/en）
+  async function applyFolderSources(sources) {
+    var parsed = sources.map(function (source) {
+      var text = String(source.text || '').replace(/^\uFEFF/, '');
+      try {
+        return { kind: source.kind, name: source.name, json: JSON.parse(text), indent: detectIndent(text) };
+      } catch (ex) {
+        return { kind: source.kind, name: source.name, error: ex.message };
+      }
+    });
+
+    var usable = parsed.filter(function (s) { return !s.error; });
+    var errors = parsed.filter(function (s) { return s.error; });
+
+    if (!usable.length) {
+      window.alert('没有可用的数据文件' + (errors.length ? '：\n' + errors.map(function (s) {
+        return s.name + '：' + s.error;
+      }).join('\n') : ''));
+      return;
+    }
+
+    if (anyDirty() && !window.confirm('当前有未导出的修改，导入文件夹会覆盖对应数据，继续吗？')) return;
+
+    usable.forEach(function (s) {
+      if (s.kind === 'hero' || s.kind === 'artifact') {
+        loadData(s.json, s.kind, s.name, s.indent);
+      } else {
+        loadTranslation(s.json, s.kind, s.name, s.indent);
+      }
+    });
+
+    if (usable.some(function (s) { return s.kind === 'hero'; })) {
+      state.type = 'hero';
+    } else if (usable.some(function (s) { return s.kind === 'artifact'; })) {
+      state.type = 'artifact';
+    } else {
+      state.type = 'translation';
+      state.locale = usable[usable.length - 1].kind;
+    }
+    state.search = '';
+    els.search.value = '';
+    renderAll();
+
+    var loadedText = usable.map(function (s) {
+      if (s.kind === 'zh') return '翻译 zh';
+      if (s.kind === 'en') return '翻译 en';
+      return s.kind;
+    }).join(' / ');
+
+    var missing = [];
+    if (!usable.some(function (s) { return s.kind === 'hero'; })) missing.push('cache/herodata.json');
+    if (!usable.some(function (s) { return s.kind === 'artifact'; })) missing.push('cache/artifactdata.json');
+    if (!usable.some(function (s) { return s.kind === 'zh'; })) missing.push('locales/zh/translation.json');
+    if (!usable.some(function (s) { return s.kind === 'en'; })) missing.push('locales/en/translation.json');
+
+    var msgs = ['已加载：' + loadedText];
+    if (missing.length) msgs.push('未找到：' + missing.join('、'));
+    if (errors.length) msgs.push('解析失败：' + errors.map(function (s) { return s.name; }).join('、'));
+    els.status.textContent = msgs.join(' · ');
+  }
+
+  // 从 <input webkitdirectory> 或拖拽目录得到的 File 列表中读取 4 个文件
+  async function importFolderFiles(files) {
+    var wanted = { hero: null, artifact: null, zh: null, en: null };
+    Array.prototype.forEach.call(files || [], function (f) {
+      var kind = classifyDataPath(relativePathOf(f));
+      if (kind && !wanted[kind]) wanted[kind] = f;
+    });
+
+    var sources = [];
+    for (var kind of ['hero', 'artifact', 'zh', 'en']) {
+      if (!wanted[kind]) continue;
+      try {
+        sources.push({ kind: kind, name: wanted[kind].name, text: await readFileText(wanted[kind]) });
+      } catch (e) {
+        window.alert('读取 ' + wanted[kind].name + ' 失败：' + e.message);
+      }
+    }
+
+    if (!sources.length) {
+      window.alert('没有在所选文件夹里找到 cache/herodata.json、cache/artifactdata.json 或 locales/zh|en/translation.json');
+      return;
+    }
+
+    await applyFolderSources(sources);
+  }
+
+  // 递归展开拖拽进来的目录
+  function readAllEntries(reader) {
+    return new Promise(function (resolve, reject) {
+      reader.readEntries(resolve, reject);
+    });
+  }
+
+  function entryToFile(entry) {
+    return new Promise(function (resolve, reject) {
+      entry.file(resolve, reject);
+    });
+  }
+
+  async function collectDirectoryFiles(entries) {
+    var files = [];
+    async function walk(entry) {
+      if (entry.isFile) {
+        var file = await entryToFile(entry);
+        file._relativePath = entry.fullPath;
+        files.push(file);
+        return;
+      }
+      if (entry.isDirectory) {
+        var reader = entry.createReader();
+        var batch;
+        do {
+          batch = await readAllEntries(reader);
+          for (var i = 0; i < batch.length; i++) await walk(batch[i]);
+        } while (batch.length);
+      }
+    }
+    for (var i = 0; i < entries.length; i++) await walk(entries[i]);
+    return files;
+  }
+
+  // 读取已绑定目录下的 4 个标准文件
+  async function readFromDir(parts) {
+    if (!dataDirHandle) return null;
+    try {
+      var dir = dataDirHandle;
+      for (var i = 0; i < parts.length - 1; i++) dir = await dir.getDirectoryHandle(parts[i]);
+      var fileHandle = await dir.getFileHandle(parts[parts.length - 1]);
+      return await fileHandle.getFile();
+    } catch (e) {
+      return null;
+    }
+  }
+
+  async function loadFromDirHandle() {
+    var specs = [
+      { kind: 'hero', parts: ['cache', 'herodata.json'] },
+      { kind: 'artifact', parts: ['cache', 'artifactdata.json'] },
+      { kind: 'zh', parts: ['locales', 'zh', 'translation.json'] },
+      { kind: 'en', parts: ['locales', 'en', 'translation.json'] },
+    ];
+    var sources = [];
+    for (var i = 0; i < specs.length; i++) {
+      var file = await readFromDir(specs[i].parts);
+      if (!file) continue;
+      try {
+        sources.push({ kind: specs[i].kind, name: file.name, text: await readFileText(file) });
+      } catch (e) {
+        window.alert('读取 ' + file.name + ' 失败：' + e.message);
+      }
+    }
+
+    if (!sources.length) {
+      updateDirInfo('已绑定保存目录，但没有找到 cache/herodata.json 等标准数据文件');
+      return;
+    }
+    await applyFolderSources(sources);
+  }
+
+  function dataDirParts(type, localeId) {
+    if (type === 'hero') return ['cache', 'herodata.json'];
+    if (type === 'artifact') return ['cache', 'artifactdata.json'];
+    return ['locales', localeId || 'zh', 'translation.json'];
+  }
+
+  async function writeDataDir(parts, text) {
+    var dir = dataDirHandle;
+    for (var i = 0; i < parts.length - 1; i++) {
+      dir = await dir.getDirectoryHandle(parts[i], { create: true });
+    }
+    var fileHandle = await dir.getFileHandle(parts[parts.length - 1], { create: true });
+    var writable = await fileHandle.createWritable();
+    await writable.write(text);
+    await writable.close();
+  }
+
+  function markSaved(type, localeId) {
+    if (type === 'hero' || type === 'artifact') {
+      state.original[type] = deepClone(state.data[type]);
+    } else {
+      var t = findLocale(localeId);
+      if (t) t.original = deepClone(t.data);
+    }
+    renderAll();
+  }
+
+  async function trySave(text, type, localeId, fallbackName) {
+    if (!dataDirHandle) {
+      download(fallbackName, text);
+      els.status.textContent = '已下载 ' + fallbackName + '，请手动覆盖到 data 目录';
+      return;
+    }
+
+    var parts = dataDirParts(type, localeId);
+    try {
+      await writeDataDir(parts, text);
+      markSaved(type, localeId);
+      els.status.textContent = '已保存到 data/' + parts.join('/');
+    } catch (e) {
+      var useDownload = window.confirm('写入 data 目录失败：' + (e && e.message ? e.message : e)
+        + '\n\n是否改为下载 JSON？');
+      if (!useDownload) {
+        els.status.textContent = '保存失败：' + (e && e.message ? e.message : e);
+        return;
+      }
+      download(fallbackName, text);
+      els.status.textContent = '已下载 ' + fallbackName + '，请手动覆盖到 data 目录';
+    }
+  }
+
+  async function bindSaveDirectory() {
+    if (!window.showDirectoryPicker) {
+      window.alert('当前浏览器不支持目录保存。请用 Chrome / Edge 打开，或继续使用下载方式。');
+      return;
+    }
+    try {
+      var handle = await window.showDirectoryPicker({ mode: 'readwrite' });
+      dataDirHandle = handle;
+      await idbSet('dataDir', handle);
+      updateDirInfo();
+      renderAll();
+      await loadFromDirHandle();
+    } catch (e) {
+      if (e && e.name === 'AbortError') return;
+      window.alert('选择保存目录失败：' + (e && e.message ? e.message : e)
+        + '\n\n如果是用 file:// 直接打开页面，可能需要在本地服务器下打开（如 http://localhost）才能使用目录保存；也可以继续用「导入 data 文件夹」+ 下载。');
+    }
+  }
+
+  async function restoreSaveDirectory() {
+    if (!window.showDirectoryPicker) {
+      updateDirInfo();
+      return;
+    }
+    var handle = await idbGet('dataDir');
+    if (!handle) {
+      updateDirInfo();
+      return;
+    }
+    try {
+      var perm = await handle.queryPermission({ mode: 'readwrite' });
+      if (perm !== 'granted') {
+        updateDirInfo('之前选择的保存目录需要重新授权，点「选择保存目录」');
+        return;
+      }
+      dataDirHandle = handle;
+      updateDirInfo();
+      await loadFromDirHandle();
+      renderAll();
+    } catch (e) {
+      updateDirInfo();
+    }
   }
 
   function pctShow(v) {
@@ -628,7 +972,7 @@
       + '<span class="muted">覆盖 data/locales/' + esc(t.id) + '/translation.json</span>'
       + '<label class="field"><span>文件名</span><input id="transFileName" value="' + esc(t.file) + '"></label>'
       + '<button id="copyBtn">复制 JSON</button>'
-      + '<button id="transExportBtn" class="primary">下载</button>'
+      + '<button id="transExportBtn" class="primary">' + (dataDirHandle ? '保存' : '下载') + '</button>'
       + '</div></div>'
       + '<div class="transFilters">'
       + '<label><input type="checkbox" id="onlyMissing"' + (state.onlyMissing ? ' checked' : '') + '> 仅显示缺失 / 未翻译</label>'
@@ -759,14 +1103,16 @@
       var t = curLocale();
       els.exportBtn.disabled = !t;
       els.resetAllBtn.disabled = !t;
-      els.exportBtn.textContent = t ? '导出 ' + t.file : '导出';
+      els.exportBtn.textContent = t ? (dataDirHandle ? '保存翻译' : '下载 ' + t.file) : '保存';
       els.fileInfo.textContent = t ? '当前翻译：' + localeLabel(t.id) + ' · ' + t.file : '';
       return;
     }
     var has = !!state.data[state.type];
     els.exportBtn.disabled = !has;
     els.resetAllBtn.disabled = !has;
-    els.exportBtn.textContent = '导出 ' + state.file[state.type];
+    els.exportBtn.textContent = has
+      ? (dataDirHandle ? '保存到 data' : '下载 ' + state.file[state.type])
+      : '保存';
     els.fileInfo.textContent = has ? '当前文件：' + state.file[state.type] : '';
   }
 
@@ -908,16 +1254,16 @@
     return issues;
   }
 
-  function exportLocale() {
+  async function exportLocale() {
     var t = curLocale();
     if (!t) return;
     var issues = validateLocale(t);
     if (issues.length) {
       var msg = '检测到 ' + issues.length + ' 个问题：\n' + issues.slice(0, 8).join('\n')
-        + (issues.length > 8 ? '\n…' : '') + '\n\n仍要导出吗？';
+        + (issues.length > 8 ? '\n…' : '') + '\n\n仍要保存吗？';
       if (!window.confirm(msg)) return;
     }
-    download(t.file || 'translation.json', buildLocaleText(t));
+    await trySave(buildLocaleText(t), 'translation', t.id, t.file || 'translation.json');
   }
 
   function copyLocale(btn) {
@@ -988,9 +1334,9 @@
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 0);
   }
 
-  function exportCurrent() {
+  async function exportCurrent() {
     if (state.type === 'translation') {
-      exportLocale();
+      await exportLocale();
       return;
     }
     var type = state.type;
@@ -998,10 +1344,10 @@
     var issues = validate(type);
     if (issues.length) {
       var msg = '检测到 ' + issues.length + ' 个问题：\n' + issues.slice(0, 8).join('\n')
-        + (issues.length > 8 ? '\n…' : '') + '\n\n仍要导出吗？';
+        + (issues.length > 8 ? '\n…' : '') + '\n\n仍要保存吗？';
       if (!window.confirm(msg)) return;
     }
-    download(state.file[type], buildExportText(type));
+    await trySave(buildExportText(type), type, null, state.file[type]);
   }
 
   function resetAll() {
@@ -1134,6 +1480,12 @@
   els.editor.addEventListener('input', onFieldChange);
   els.editor.addEventListener('change', onFieldChange);
 
+  els.folderData.addEventListener('change', function () {
+    if (this.files && this.files.length) importFolderFiles(this.files);
+    this.value = '';
+  });
+  els.bindDirBtn.addEventListener('click', bindSaveDirectory);
+
   ['dragenter', 'dragover'].forEach(function (ev) {
     document.addEventListener(ev, function (e) {
       e.preventDefault();
@@ -1149,7 +1501,23 @@
   });
   document.addEventListener('drop', function (e) {
     e.preventDefault();
-    var files = e.dataTransfer ? Array.prototype.slice.call(e.dataTransfer.files) : [];
+    var dt = e.dataTransfer;
+    if (!dt) return;
+
+    // 拖入目录：递归收集文件后按 data 目录结构识别
+    var items = dt.items ? Array.prototype.slice.call(dt.items) : [];
+    var entries = items.map(function (item) {
+      return item.webkitGetAsEntry ? item.webkitGetAsEntry() : null;
+    }).filter(Boolean);
+
+    if (entries.some(function (entry) { return entry.isDirectory; })) {
+      collectDirectoryFiles(entries).then(function (files) {
+        if (files.length) importFolderFiles(files);
+      });
+      return;
+    }
+
+    var files = Array.prototype.slice.call(dt.files || []);
     files.filter(function (f) { return /\.json$/i.test(f.name); }).forEach(readFile);
   });
 
@@ -1165,6 +1533,13 @@
     e.returnValue = '';
   });
 
+  // 目录保存能力：支持时显示「选择保存目录」，并尝试恢复上次授权的目录（自动加载数据）
+  if (window.showDirectoryPicker && els.bindDirBtn) {
+    els.bindDirBtn.hidden = false;
+  }
+  updateDirInfo();
+  restoreSaveDirectory();
+
   window.__editor = {
     state: state,
     loadData: loadData,
@@ -1176,7 +1551,16 @@
     detectType: detectType,
     guessLocale: guessLocale,
     findLocale: findLocale,
-    renderAll: renderAll
+    renderAll: renderAll,
+    importFolderFiles: importFolderFiles,
+    trySave: trySave,
+    dirtyKeys: dirtyKeys,
+    localeChangedKeys: localeChangedKeys,
+    setDataDirHandle: function (handle) {
+      dataDirHandle = handle;
+      updateDirInfo();
+      renderAll();
+    }
   };
 })();
 </script>

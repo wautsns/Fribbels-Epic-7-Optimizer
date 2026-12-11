@@ -1179,6 +1179,11 @@
       setPath(item, path, !!el.checked);
     } else if (el.tagName === 'SELECT') {
       setPath(item, path, el.value);
+    } else if (kind === 'text') {
+      var textValue = el.value.trim();
+      el.classList.remove('invalid');
+      if (textValue === '') delPath(item, path);
+      else setPath(item, path, textValue);
     } else {
       var raw = el.value.trim();
       if (raw === '') {

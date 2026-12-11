@@ -30,11 +30,6 @@
   button.primary{background:var(--accent); border-color:var(--accent); color:#fff}
   button.primary:hover{background:#255fd0; border-color:#255fd0}
   button:disabled{opacity:.45; cursor:not-allowed}
-  .drop{
-    padding:8px 14px; font-size:12px; color:var(--muted);
-    background:#fbfcfd; border-bottom:1px solid var(--border);
-  }
-  .drop.over{background:var(--accent-soft); color:var(--accent)}
   main{flex:1; display:flex; min-height:0}
   aside{
     width:300px; min-width:220px; display:flex; flex-direction:column;
@@ -130,16 +125,11 @@
 <header>
   <div class="title">HeroData / ArtifactData 编辑器</div>
   <div class="toolbar">
-    <label class="btn">导入 herodata<input type="file" id="fileHero" accept=".json,application/json" hidden></label>
-    <label class="btn">导入 artifactdata<input type="file" id="fileArtifact" accept=".json,application/json" hidden></label>
-    <label class="btn">导入翻译<input type="file" id="fileTranslation" accept=".json,application/json" multiple hidden></label>
-    <label class="btn">导入 data 文件夹<input type="file" id="folderData" webkitdirectory multiple hidden></label>
     <button id="bindDirBtn" hidden>选择保存目录</button>
-    <button id="exportBtn" class="primary" disabled>保存</button>
+    <button id="exportBtn" class="primary" disabled>保存到 data</button>
     <button id="resetAllBtn" disabled>放弃全部修改</button>
   </div>
 </header>
-<div id="drop" class="drop">把 data 文件夹（或 3 个 JSON）拖到这里，或点「导入 data 文件夹」一次性加载 cache/herodata.json、cache/artifactdata.json、locales/zh|en/translation.json。绑定保存目录后，「保存」直接覆盖原文件；否则仍下载 JSON。</div>
 <main>
   <aside>
     <div class="typeTabs">
@@ -152,7 +142,7 @@
     <div id="list" class="list"></div>
   </aside>
   <section id="editor" class="editor">
-    <div class="empty">尚未导入数据</div>
+    <div class="empty">尚未加载数据<br>点上方「选择保存目录」选择 data 目录</div>
   </section>
 </main>
 <footer>
@@ -170,31 +160,31 @@
   var HIT_TYPES = ['normal', 'crit', 'crushing', 'miss'];
 
   var STAT_FIELDS = [
-    { key: 'atk', label: '攻击 atk', kind: 'int' },
-    { key: 'hp', label: '生命 hp', kind: 'int' },
-    { key: 'def', label: '防御 def', kind: 'int' },
-    { key: 'spd', label: '速度 spd', kind: 'int' },
-    { key: 'chc', label: '暴击率 chc (%)', kind: 'pct' },
-    { key: 'chd', label: '暴击伤害 chd (%)', kind: 'pct' },
-    { key: 'eff', label: '效果命中 eff (%)', kind: 'pct' },
-    { key: 'efr', label: '效果抗性 efr (%)', kind: 'pct' },
-    { key: 'dac', label: '夹攻率 dac (%)', kind: 'pct' },
-    { key: 'cp', label: '战力 cp', kind: 'int' }
+    { key: 'atk', label: 'atk', kind: 'int' },
+    { key: 'hp', label: 'hp', kind: 'int' },
+    { key: 'def', label: 'def', kind: 'int' },
+    { key: 'spd', label: 'spd', kind: 'int' },
+    { key: 'chc', label: 'chc (%)', kind: 'pct' },
+    { key: 'chd', label: 'chd (%)', kind: 'pct' },
+    { key: 'eff', label: 'eff (%)', kind: 'pct' },
+    { key: 'efr', label: 'efr (%)', kind: 'pct' },
+    { key: 'dac', label: 'dac (%)', kind: 'pct' },
+    { key: 'cp', label: 'cp', kind: 'int' }
   ];
 
   var SKILL_NUM_FIELDS = [
-    ['rate', '倍率 rate'],
-    ['pow', '威力 pow'],
-    ['targets', '目标数 targets'],
-    ['selfHpScaling', '自身生命系数'],
-    ['selfAtkScaling', '自身攻击系数'],
-    ['selfDefScaling', '自身防御系数'],
-    ['selfSpdScaling', '自身速度系数'],
-    ['extraSelfHpScaling', '额外生命系数'],
-    ['extraSelfDefScaling', '额外防御系数'],
-    ['extraSelfAtkScaling', '额外攻击系数'],
-    ['cdmgIncrease', '爆伤提升 cdmgIncrease'],
-    ['penetration', '穿透 penetration']
+    ['rate', 'rate'],
+    ['pow', 'pow'],
+    ['targets', 'targets'],
+    ['selfHpScaling', 'selfHpScaling'],
+    ['selfAtkScaling', 'selfAtkScaling'],
+    ['selfDefScaling', 'selfDefScaling'],
+    ['selfSpdScaling', 'selfSpdScaling'],
+    ['extraSelfHpScaling', 'extraSelfHpScaling'],
+    ['extraSelfDefScaling', 'extraSelfDefScaling'],
+    ['extraSelfAtkScaling', 'extraSelfAtkScaling'],
+    ['cdmgIncrease', 'cdmgIncrease'],
+    ['penetration', 'penetration']
   ];
 
   var state = {
@@ -212,12 +202,8 @@
   };
 
   var els = {
-    fileHero: document.getElementById('fileHero'),
-    fileArtifact: document.getElementById('fileArtifact'),
-    fileTranslation: document.getElementById('fileTranslation'),
     exportBtn: document.getElementById('exportBtn'),
     resetAllBtn: document.getElementById('resetAllBtn'),
-    drop: document.getElementById('drop'),
     search: document.getElementById('search'),
     addItemBtn: document.getElementById('addItemBtn'),
     list: document.getElementById('list'),
@@ -225,7 +211,6 @@
     status: document.getElementById('status'),
     fileInfo: document.getElementById('fileInfo'),
     dirInfo: document.getElementById('dirInfo'),
-    folderData: document.getElementById('folderData'),
     bindDirBtn: document.getElementById('bindDirBtn'),
     heroCount: document.getElementById('heroCount'),
     artifactCount: document.getElementById('artifactCount'),
@@ -285,19 +270,6 @@
     return state.translations.some(function (t) { return localeChangedKeys(t).length > 0; });
   }
 
-  function detectType(json) {
-    if (!json || typeof json !== 'object' || Array.isArray(json)) return null;
-    var keys = Object.keys(json);
-    if (!keys.length) return null;
-    var vals = keys.map(function (k) { return json[k]; });
-    if (vals.every(function (v) { return typeof v === 'string'; })) return 'translation';
-    var first = json[keys[0]];
-    if (!first || typeof first !== 'object') return null;
-    if (first.calculatedStatus || first.skills) return 'hero';
-    if (first.stats && ('attack' in first.stats)) return 'artifact';
-    return null;
-  }
-
   function localeLabel(id) {
     if (id === 'zh') return 'zh（中文）';
     if (id === 'en') return 'en（English）';
@@ -330,21 +302,12 @@
     Object.keys(t.data).forEach(function (k) { keys[k] = 1; });
     return Object.keys(keys).filter(function (k) { return t.data[k] !== t.original[k]; });
   }
-  function guessLocale(name, json) {
-    var lower = String(name || '').toLowerCase();
-    if (lower.indexOf('zh') >= 0) return 'zh';
-    if (lower.indexOf('en') >= 0) return 'en';
-    var vals = Object.values(json).slice(0, 300);
-    var cjk = vals.filter(function (v) { return /[\u3400-\u9fff]/.test(v); }).length;
-    if (vals.length && cjk * 100 >= vals.length * 30) return 'zh';
-    return 'en';
-  }
   function detectIndent(text) {
     var m = text.match(/^\uFEFF?\{\r?\n([ \t]+)"/);
     return m ? m[1] : '  ';
   }
 
-  /* ---------- 文件夹导入 / 目录直接保存 ---------- */
+  /* ---------- 目录读写 ---------- */
   var DATA_DIR_DB = 'herodata-editor';
   var DATA_DIR_STORE = 'handles';
   var dataDirHandle = null;
@@ -397,7 +360,7 @@
     }
     els.dirInfo.textContent = dataDirHandle
       ? '保存目录：' + dataDirHandle.name + '（保存直接覆盖原文件）'
-      : (window.showDirectoryPicker ? '未绑定保存目录：保存时会下载 JSON' : '浏览器不支持目录保存：保存时会下载 JSON');
+      : (window.showDirectoryPicker ? '未选择保存目录：点「选择保存目录」加载 data' : '当前浏览器不支持目录读写，请用 Chrome / Edge 打开');
   }
 
   function readFileText(file) {
@@ -407,24 +370,6 @@
       reader.onerror = function () { reject(reader.error); };
       reader.readAsText(file, 'utf-8');
     });
-  }
-
-  function relativePathOf(file) {
-    return String((file && (file.webkitRelativePath || file._relativePath || file.name)) || '')
-      .replace(/\\/g, '/').toLowerCase();
-  }
-
-  // 根据相对路径判断文件属于 hero / artifact / zh / en
-  function classifyDataPath(rel) {
-    var p = '/' + rel.replace(/^\/+/, '');
-    if (/(^|\/)cache\/herodata\.json$/.test(p)) return 'hero';
-    if (/(^|\/)cache\/artifactdata\.json$/.test(p)) return 'artifact';
-    if (/(^|\/)locales\/zh\/translation\.json$/.test(p)) return 'zh';
-    if (/(^|\/)locales\/en\/translation\.json$/.test(p)) return 'en';
-    // 直接拖单个文件时的兜底
-    if (/\/herodata\.json$/.test(p)) return 'hero';
-    if (/\/artifactdata\.json$/.test(p)) return 'artifact';
-    return null;
   }
 
   // 把一组 { kind, name, text } 载入编辑器（hero/artifact/zh/en）
@@ -448,7 +393,7 @@
       return;
     }
 
-    if (anyDirty() && !window.confirm('当前有未导出的修改，导入文件夹会覆盖对应数据，继续吗？')) return;
+    if (anyDirty() && !window.confirm('当前有未保存的修改，从目录重新加载会覆盖对应数据，继续吗？')) return;
 
     usable.forEach(function (s) {
       if (s.kind === 'hero' || s.kind === 'artifact') {
@@ -486,67 +431,6 @@
     if (missing.length) msgs.push('未找到：' + missing.join('、'));
     if (errors.length) msgs.push('解析失败：' + errors.map(function (s) { return s.name; }).join('、'));
     els.status.textContent = msgs.join(' · ');
-  }
-
-  // 从 <input webkitdirectory> 或拖拽目录得到的 File 列表中读取 4 个文件
-  async function importFolderFiles(files) {
-    var wanted = { hero: null, artifact: null, zh: null, en: null };
-    Array.prototype.forEach.call(files || [], function (f) {
-      var kind = classifyDataPath(relativePathOf(f));
-      if (kind && !wanted[kind]) wanted[kind] = f;
-    });
-
-    var sources = [];
-    for (var kind of ['hero', 'artifact', 'zh', 'en']) {
-      if (!wanted[kind]) continue;
-      try {
-        sources.push({ kind: kind, name: wanted[kind].name, text: await readFileText(wanted[kind]) });
-      } catch (e) {
-        window.alert('读取 ' + wanted[kind].name + ' 失败：' + e.message);
-      }
-    }
-
-    if (!sources.length) {
-      window.alert('没有在所选文件夹里找到 cache/herodata.json、cache/artifactdata.json 或 locales/zh|en/translation.json');
-      return;
-    }
-
-    await applyFolderSources(sources);
-  }
-
-  // 递归展开拖拽进来的目录
-  function readAllEntries(reader) {
-    return new Promise(function (resolve, reject) {
-      reader.readEntries(resolve, reject);
-    });
-  }
-
-  function entryToFile(entry) {
-    return new Promise(function (resolve, reject) {
-      entry.file(resolve, reject);
-    });
-  }
-
-  async function collectDirectoryFiles(entries) {
-    var files = [];
-    async function walk(entry) {
-      if (entry.isFile) {
-        var file = await entryToFile(entry);
-        file._relativePath = entry.fullPath;
-        files.push(file);
-        return;
-      }
-      if (entry.isDirectory) {
-        var reader = entry.createReader();
-        var batch;
-        do {
-          batch = await readAllEntries(reader);
-          for (var i = 0; i < batch.length; i++) await walk(batch[i]);
-        } while (batch.length);
-      }
-    }
-    for (var i = 0; i < entries.length; i++) await walk(entries[i]);
-    return files;
   }
 
   // 读取已绑定目录下的 4 个标准文件
@@ -614,10 +498,9 @@
     renderAll();
   }
 
-  async function trySave(text, type, localeId, fallbackName) {
+  async function trySave(text, type, localeId) {
     if (!dataDirHandle) {
-      download(fallbackName, text);
-      els.status.textContent = '已下载 ' + fallbackName + '，请手动覆盖到 data 目录';
+      els.status.textContent = '请先点「选择保存目录」绑定 data 目录';
       return;
     }
 
@@ -627,20 +510,15 @@
       markSaved(type, localeId);
       els.status.textContent = '已保存到 data/' + parts.join('/');
     } catch (e) {
-      var useDownload = window.confirm('写入 data 目录失败：' + (e && e.message ? e.message : e)
-        + '\n\n是否改为下载 JSON？');
-      if (!useDownload) {
-        els.status.textContent = '保存失败：' + (e && e.message ? e.message : e);
-        return;
-      }
-      download(fallbackName, text);
-      els.status.textContent = '已下载 ' + fallbackName + '，请手动覆盖到 data 目录';
+      var message = e && e.message ? e.message : e;
+      els.status.textContent = '保存失败：' + message;
+      window.alert('保存失败：' + message);
     }
   }
 
   async function bindSaveDirectory() {
     if (!window.showDirectoryPicker) {
-      window.alert('当前浏览器不支持目录保存。请用 Chrome / Edge 打开，或继续使用下载方式。');
+      window.alert('当前浏览器不支持目录读写，请用 Chrome / Edge 打开。');
       return;
     }
     try {
@@ -653,7 +531,7 @@
     } catch (e) {
       if (e && e.name === 'AbortError') return;
       window.alert('选择保存目录失败：' + (e && e.message ? e.message : e)
-        + '\n\n如果是用 file:// 直接打开页面，可能需要在本地服务器下打开（如 http://localhost）才能使用目录保存；也可以继续用「导入 data 文件夹」+ 下载。');
+        + '\n\n如果是用 file:// 直接打开页面，可能需要在本地服务器下打开（如 http://localhost）才能使用目录读写。');
     }
   }
 
@@ -729,8 +607,8 @@
     }).join('');
     return '<div class="skillGrid">'
       + nums
-      + '<div class="field wide"><span>命中类型 hitTypes</span><div class="checks">' + hits + '</div></div>'
-      + inputField('备注 note', 'skills.' + name + '.note', skill.note, 'text')
+      + '<div class="field wide"><span>hitTypes</span><div class="checks">' + hits + '</div></div>'
+      + inputField('note', 'skills.' + name + '.note', skill.note, 'text')
       + '</div>';
   }
 
@@ -790,10 +668,9 @@
     if (type === 'translation') return;
     var isHero = type === 'hero';
     var label = isHero ? '英雄' : '神器';
-    var fileName = isHero ? 'herodata.json' : 'artifactdata.json';
     var data = state.data[type];
     if (!data) {
-      window.alert('请先导入 ' + fileName);
+      window.alert('请先点「选择保存目录」加载 data');
       return;
     }
 
@@ -836,12 +713,12 @@
     return ''
       + '<div class="cols">'
       + '<section class="card"><h3>基础信息</h3>'
-      + readOnlyField('名称（作为 key，不可改）', item.name)
+      + readOnlyField('name (key)', item.name)
       + readOnlyField('code / _id', (item.code || '') + ' / ' + (item._id || ''))
-      + selectField('稀有度 rarity', 'rarity', item.rarity, [1, 2, 3, 4, 5])
-      + selectField('职业 role', 'role', item.role, HERO_ROLES)
-      + selectField('属性 attribute', 'attribute', item.attribute, HERO_ATTRS)
-      + inputField('星座 zodiac', 'zodiac', item.zodiac, 'text')
+      + selectField('rarity', 'rarity', item.rarity, [1, 2, 3, 4, 5])
+      + selectField('role', 'role', item.role, HERO_ROLES)
+      + selectField('attribute', 'attribute', item.attribute, HERO_ATTRS)
+      + inputField('zodiac', 'zodiac', item.zodiac, 'text')
       + '</section>'
       + '<section class="card"><h3>5★ 50级 满觉醒</h3>'
       + '<p class="hint">百分比按 % 填写，例如 15 表示 0.15</p>'
@@ -853,25 +730,25 @@
       + '</section>'
       + '</div>'
       + '<p class="hint" style="margin-top:12px">技能的倍率/威力改动会在应用启动时重新生成下拉选项；原始 options 保留不动，需要时在下方「高级 JSON」里维护。</p>'
-      + '<details open><summary>技能 S1</summary><div class="body">' + skillFields('S1', s.S1) + '</div></details>'
-      + '<details><summary>技能 S2</summary><div class="body">' + skillFields('S2', s.S2) + '</div></details>'
-      + '<details><summary>技能 S3</summary><div class="body">' + skillFields('S3', s.S3) + '</div></details>';
+      + '<details open><summary>skills.S1</summary><div class="body">' + skillFields('S1', s.S1) + '</div></details>'
+      + '<details><summary>skills.S2</summary><div class="body">' + skillFields('S2', s.S2) + '</div></details>'
+      + '<details><summary>skills.S3</summary><div class="body">' + skillFields('S3', s.S3) + '</div></details>';
   }
 
   function renderArtifact(item) {
     var stats = item.stats || {};
     return '<div class="cols">'
       + '<section class="card"><h3>基础信息</h3>'
-      + readOnlyField('名称（作为 key，不可改）', item.name)
+      + readOnlyField('name (key)', item.name)
       + readOnlyField('code', item.code)
-      + selectField('稀有度 rarity', 'rarity', item.rarity, [1, 2, 3, 4, 5])
-      + selectField('职业 role', 'role', item.role, HERO_ROLES)
+      + selectField('rarity', 'rarity', item.rarity, [1, 2, 3, 4, 5])
+      + selectField('role', 'role', item.role, HERO_ROLES)
       + '</section>'
       + '<section class="card"><h3>0 级基础属性</h3>'
       + '<p class="hint">应用会按等级自动换算，这里填 0 级值</p>'
-      + inputField('攻击 attack', 'stats.attack', stats.attack, 'int')
-      + inputField('防御 defense', 'stats.defense', stats.defense, 'int')
-      + inputField('生命 health', 'stats.health', stats.health, 'int')
+      + inputField('attack', 'stats.attack', stats.attack, 'int')
+      + inputField('defense', 'stats.defense', stats.defense, 'int')
+      + inputField('health', 'stats.health', stats.health, 'int')
       + '</section>'
       + '</div>';
   }
@@ -884,7 +761,8 @@
     var item = curItem(), key = curKey();
     if (!item) {
       els.editor.innerHTML = '<div class="empty">'
-        + (curData() ? '从左侧选择一个条目，或点「＋ 新增' + (state.type === 'hero' ? '英雄' : '神器') + '」' : '尚未导入数据')
+        + (curData() ? '从左侧选择一个条目，或点「＋ 新增' + (state.type === 'hero' ? '英雄' : '神器') + '」'
+          : '尚未加载数据<br>点上方「选择保存目录」选择 data 目录')
         + '</div>';
       return;
     }
@@ -927,7 +805,7 @@
   function renderTranslation() {
     var t = curLocale();
     if (!t) {
-      els.editor.innerHTML = '<div class="empty">导入 translation.json 开始编辑（可一次导入 zh 与 en 两份）</div>';
+      els.editor.innerHTML = '<div class="empty">尚未加载翻译<br>点上方「选择保存目录」选择 data 目录</div>';
       return;
     }
     var others = state.translations.filter(function (o) { return o.id !== t.id; });
@@ -969,10 +847,9 @@
       + '<div><b>' + esc(localeLabel(t.id)) + '</b> '
       + '<span class="muted">' + Object.keys(t.data).length + ' 条 · 已修改 ' + changed.length + ' 条</span></div>'
       + '<div class="actions">'
-      + '<span class="muted">覆盖 data/locales/' + esc(t.id) + '/translation.json</span>'
-      + '<label class="field"><span>文件名</span><input id="transFileName" value="' + esc(t.file) + '"></label>'
+      + '<span class="muted">保存到 data/locales/' + esc(t.id) + '/translation.json</span>'
       + '<button id="copyBtn">复制 JSON</button>'
-      + '<button id="transExportBtn" class="primary">' + (dataDirHandle ? '保存' : '下载') + '</button>'
+      + '<button id="transExportBtn" class="primary"' + (dataDirHandle ? '' : ' disabled') + '>保存到 data</button>'
       + '</div></div>'
       + '<div class="transFilters">'
       + '<label><input type="checkbox" id="onlyMissing"' + (state.onlyMissing ? ' checked' : '') + '> 仅显示缺失 / 未翻译</label>'
@@ -983,10 +860,6 @@
       + '<table class="transTable"><thead><tr><th>Key</th><th>' + esc(localeLabel(t.id))
       + ' 译文</th><th>参考（其他语言）</th></tr></thead><tbody>' + rows + '</tbody></table>';
 
-    document.getElementById('transFileName').addEventListener('input', function () {
-      t.file = this.value.trim() || 'translation.json';
-      syncToolbar();
-    });
     document.getElementById('transExportBtn').addEventListener('click', exportLocale);
     document.getElementById('copyBtn').addEventListener('click', function () { copyLocale(this); });
     document.getElementById('onlyMissing').addEventListener('change', function () {
@@ -1002,7 +875,7 @@
   function renderLocaleList() {
     els.list.innerHTML = '';
     if (!state.translations.length) {
-      els.list.innerHTML = '<div class="empty">尚未导入翻译文件<br>点上方「导入翻译」</div>';
+      els.list.innerHTML = '<div class="empty">尚未加载翻译<br>点上方「选择保存目录」选择 data 目录</div>';
     } else {
       state.translations.forEach(function (t) {
         var changed = localeChangedKeys(t).length;
@@ -1038,7 +911,7 @@
     var data = curData();
     els.list.innerHTML = '';
     if (!data) {
-      els.list.innerHTML = '<div class="empty">尚未导入</div>';
+      els.list.innerHTML = '<div class="empty">尚未加载数据<br>点上方「选择保存目录」选择 data 目录</div>';
     } else {
       var q = state.search.trim().toLowerCase();
       var keys = Object.keys(data).filter(function (k) {
@@ -1101,18 +974,16 @@
     syncAddButton();
     if (state.type === 'translation') {
       var t = curLocale();
-      els.exportBtn.disabled = !t;
+      els.exportBtn.disabled = !t || !dataDirHandle;
       els.resetAllBtn.disabled = !t;
-      els.exportBtn.textContent = t ? (dataDirHandle ? '保存翻译' : '下载 ' + t.file) : '保存';
+      els.exportBtn.textContent = '保存到 data';
       els.fileInfo.textContent = t ? '当前翻译：' + localeLabel(t.id) + ' · ' + t.file : '';
       return;
     }
     var has = !!state.data[state.type];
-    els.exportBtn.disabled = !has;
+    els.exportBtn.disabled = !has || !dataDirHandle;
     els.resetAllBtn.disabled = !has;
-    els.exportBtn.textContent = has
-      ? (dataDirHandle ? '保存到 data' : '下载 ' + state.file[state.type])
-      : '保存';
+    els.exportBtn.textContent = '保存到 data';
     els.fileInfo.textContent = has ? '当前文件：' + state.file[state.type] : '';
   }
 
@@ -1268,7 +1139,7 @@
         + (issues.length > 8 ? '\n…' : '') + '\n\n仍要保存吗？';
       if (!window.confirm(msg)) return;
     }
-    await trySave(buildLocaleText(t), 'translation', t.id, t.file || 'translation.json');
+    await trySave(buildLocaleText(t), 'translation', t.id);
   }
 
   function copyLocale(btn) {
@@ -1288,7 +1159,7 @@
       document.body.appendChild(ta);
       ta.select();
       try { document.execCommand('copy'); done(); }
-      catch (e) { window.alert('复制失败，请使用「下载」'); }
+      catch (e) { window.alert('复制失败，请重试'); }
       ta.remove();
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1329,16 +1200,6 @@
     return issues;
   }
 
-  function download(name, text) {
-    var blob = new Blob([text], { type: 'application/json;charset=utf-8' });
-    var a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = name;
-    document.body.appendChild(a);
-    a.click();
-    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 0);
-  }
-
   async function exportCurrent() {
     if (state.type === 'translation') {
       await exportLocale();
@@ -1352,7 +1213,7 @@
         + (issues.length > 8 ? '\n…' : '') + '\n\n仍要保存吗？';
       if (!window.confirm(msg)) return;
     }
-    await trySave(buildExportText(type), type, null, state.file[type]);
+    await trySave(buildExportText(type), type, null);
   }
 
   function resetAll() {
@@ -1410,59 +1271,6 @@
     renderAll();
   }
 
-  function readFile(file) {
-    var reader = new FileReader();
-    reader.onload = function () {
-      var text = String(reader.result || '').replace(/^\uFEFF/, '');
-      var json;
-      try {
-        json = JSON.parse(text);
-      } catch (ex) {
-        window.alert('JSON 解析失败：' + ex.message);
-        return;
-      }
-      var type = detectType(json);
-      if (!type) {
-        var lower = file.name.toLowerCase();
-        if (lower.indexOf('artifact') >= 0) type = 'artifact';
-        else if (lower.indexOf('hero') >= 0) type = 'hero';
-        else if (lower.indexOf('translation') >= 0) type = 'translation';
-      }
-      if (!type) {
-        window.alert('无法识别文件类型，请确认是 herodata.json、artifactdata.json 或 translation.json');
-        return;
-      }
-      if (type === 'translation') {
-        var id = guessLocale(file.name, json);
-        var existing = findLocale(id);
-        if (existing && localeChangedKeys(existing).length
-          && !window.confirm(localeLabel(id) + ' 有未导出的修改，导入新文件会覆盖，继续吗？')) {
-          return;
-        }
-        loadTranslation(json, id, file.name, detectIndent(text));
-        return;
-      }
-      if (state.data[type] && dirtyKeys(type).length
-        && !window.confirm('当前 ' + type + ' 数据有未导出的修改，导入新文件会覆盖，继续吗？')) {
-        return;
-      }
-      loadData(json, type, file.name, detectIndent(text));
-    };
-    reader.readAsText(file, 'utf-8');
-  }
-
-  els.fileHero.addEventListener('change', function () {
-    if (this.files && this.files[0]) readFile(this.files[0]);
-    this.value = '';
-  });
-  els.fileArtifact.addEventListener('change', function () {
-    if (this.files && this.files[0]) readFile(this.files[0]);
-    this.value = '';
-  });
-  els.fileTranslation.addEventListener('change', function () {
-    Array.prototype.forEach.call(this.files || [], function (f) { readFile(f); });
-    this.value = '';
-  });
   els.search.addEventListener('input', function () {
     state.search = this.value;
     if (state.type === 'translation') renderTranslation();
@@ -1485,46 +1293,7 @@
   els.editor.addEventListener('input', onFieldChange);
   els.editor.addEventListener('change', onFieldChange);
 
-  els.folderData.addEventListener('change', function () {
-    if (this.files && this.files.length) importFolderFiles(this.files);
-    this.value = '';
-  });
   els.bindDirBtn.addEventListener('click', bindSaveDirectory);
-
-  ['dragenter', 'dragover'].forEach(function (ev) {
-    document.addEventListener(ev, function (e) {
-      e.preventDefault();
-      els.drop.classList.add('over');
-    });
-  });
-  ['dragleave', 'drop'].forEach(function (ev) {
-    document.addEventListener(ev, function (e) {
-      e.preventDefault();
-      if (ev === 'dragleave' && e.target !== els.drop) return;
-      els.drop.classList.remove('over');
-    });
-  });
-  document.addEventListener('drop', function (e) {
-    e.preventDefault();
-    var dt = e.dataTransfer;
-    if (!dt) return;
-
-    // 拖入目录：递归收集文件后按 data 目录结构识别
-    var items = dt.items ? Array.prototype.slice.call(dt.items) : [];
-    var entries = items.map(function (item) {
-      return item.webkitGetAsEntry ? item.webkitGetAsEntry() : null;
-    }).filter(Boolean);
-
-    if (entries.some(function (entry) { return entry.isDirectory; })) {
-      collectDirectoryFiles(entries).then(function (files) {
-        if (files.length) importFolderFiles(files);
-      });
-      return;
-    }
-
-    var files = Array.prototype.slice.call(dt.files || []);
-    files.filter(function (f) { return /\.json$/i.test(f.name); }).forEach(readFile);
-  });
 
   document.addEventListener('keydown', function (e) {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
@@ -1553,11 +1322,9 @@
     buildLocaleText: buildLocaleText,
     validate: validate,
     validateLocale: validateLocale,
-    detectType: detectType,
-    guessLocale: guessLocale,
     findLocale: findLocale,
     renderAll: renderAll,
-    importFolderFiles: importFolderFiles,
+    loadFromDirHandle: loadFromDirHandle,
     trySave: trySave,
     dirtyKeys: dirtyKeys,
     localeChangedKeys: localeChangedKeys,

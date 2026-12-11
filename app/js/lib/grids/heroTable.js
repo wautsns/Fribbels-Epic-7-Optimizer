@@ -775,7 +775,7 @@ function buildGrid(localeText) {
             // 属性、职业、头像各占一列；头像列的名字放在 tooltip 里
             {colId: 'attribute', headerName: i18next.t('elem'), field: 'attribute', width: HERO_ICON_COL_WIDTH, sortable: false, cellRenderer: (params) => renderElement(params.value)},
             {colId: 'role', headerName: i18next.t('class'), field: 'role', width: HERO_ICON_COL_WIDTH, sortable: false, cellRenderer: (params) => renderClass(params.value)},
-            {headerName: i18next.t('icon'), field: 'name', width: HERO_ICON_COL_WIDTH, sortable: false, cellRenderer: (params) => renderIcon(params), tooltipValueGetter: (params) => formatHeroName(params.data)},
+            {headerName: i18next.t('icon'), field: 'name', width: HERO_ICON_COL_WIDTH, sortable: false, cellRenderer: (params) => renderIcon(params), tooltipValueGetter: (params) => i18next.t(params.data.name)},
             // 神器单独一列，只显示图标，名字 + 等级在 tooltip 里
             {colId: ARTIFACT_COL_ID, headerName: i18next.t('Artifact'), width: HERO_ICON_COL_WIDTH, sortable: false, cellRenderer: (params) => renderArtifactIcon(params), tooltipValueGetter: (params) => formatArtifactDisplay(params.data)},
             // {headerName: i18next.t('Stars'), field: 'rarity', width: 50},
@@ -1145,14 +1145,6 @@ function navigateToNextCell(params) {
     default:
       throw 'this will never happen, navigation is always one of the 4 keys above';
   }
-}
-
-
-/** 英雄显示名（5 星带标记），用于「英雄」概览列的悬浮提示 */
-function formatHeroName(hero) {
-    if (!hero) return '';
-    const name = i18next.t(hero.name);
-    return hero.stars == 5 ? name + " - 5 ★" : name;
 }
 
 async function onBuildRowSelected(event) {

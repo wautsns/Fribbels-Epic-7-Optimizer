@@ -20,7 +20,6 @@ public class BaseStatsDb {
             return null;
         }
         return BaseStats.builder()
-                .lv50FiveStarFullyAwakened(getBaseStatsByName(name, 5))
                 .lv60SixStarFullyAwakened(getBaseStatsByName(name, 6))
                 .skills(baseStatsByName.get(name).getSkills())
                 .build();
@@ -32,8 +31,8 @@ public class BaseStatsDb {
         }
 
         final BaseStats baseStats = baseStatsByName.get(name);
-        final HeroStats heroStats = stars == 5 ? baseStats.getLv50FiveStarFullyAwakened()
-                                               : baseStats.getLv60SixStarFullyAwakened();
+        // 5★ 基础属性数据已废弃，任何星级统一使用 6★ 满觉醒属性
+        final HeroStats heroStats = baseStats.getLv60SixStarFullyAwakened();
 
         final HeroStats response  = HeroStats.builder()
                 .atk(heroStats.getAtk())
@@ -64,7 +63,7 @@ public class BaseStatsDb {
                 .name(name)
                 .build();
 
-        SpecialStats.setScBonusStats(response, stars);
+        SpecialStats.setScBonusStats(response);
 
         return response;
     }

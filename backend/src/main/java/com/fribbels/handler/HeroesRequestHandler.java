@@ -514,9 +514,9 @@ public class HeroesRequestHandler extends RequestHandler implements HttpHandler 
         if (request.getId() == null) return "";
 
         final BaseStats baseStats = baseStatsDb.getBaseStatsByName(request.getId());
-        final HeroStats heroStats = baseStats.getLv50FiveStarFullyAwakened();
-
         if (baseStats == null) return "";
+
+        final HeroStats heroStats = baseStats.getLv60SixStarFullyAwakened();
 
         final HeroStatsResponse response = HeroStatsResponse.builder()
                 .heroStats(heroStats)

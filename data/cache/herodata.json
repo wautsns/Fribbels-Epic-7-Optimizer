@@ -8,18 +8,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 789,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17319,
-        "dac": 0.03,
-        "def": 514,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4735,
-        "spd": 117
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 984,
         "chc": 0.15,
@@ -98,18 +86,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 666,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 17228,
-        "dac": 0.03,
-        "def": 575,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4999,
-        "spd": 106
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 830,
         "chc": 0.23,
@@ -180,18 +156,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 484,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 14745,
-        "dac": 0.03,
-        "def": 534,
-        "eff": 0,
-        "efr": 0.3,
-        "hp": 3741,
-        "spd": 103
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 603,
         "chc": 0.15,
@@ -284,18 +248,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 828,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 14130,
-        "dac": 0.03,
-        "def": 398,
-        "eff": 0,
-        "efr": 0,
-        "hp": 3642,
-        "spd": 111
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1081,
         "chc": 0.23,
@@ -375,18 +327,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 833,
-        "chc": 0.19,
-        "chd": 1.5,
-        "cp": 14758,
-        "dac": 0.03,
-        "def": 489,
-        "eff": 0,
-        "efr": 0,
-        "hp": 3128,
-        "spd": 114
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1039,
         "chc": 0.27,
@@ -458,18 +398,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 607,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17499,
-        "dac": 0.03,
-        "def": 511,
-        "eff": 0.25,
-        "efr": 0.12,
-        "hp": 5429,
-        "spd": 101
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 758,
         "chc": 0.15,
@@ -559,18 +487,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 904,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16761,
-        "dac": 0.03,
-        "def": 460,
-        "eff": 0.18,
-        "efr": 0,
-        "hp": 4221,
-        "spd": 114
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1182,
         "chc": 0.15,
@@ -640,18 +556,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 651,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 13832,
-        "dac": 0.03,
-        "def": 483,
-        "eff": 0.12,
-        "efr": 0.06,
-        "hp": 3128,
-        "spd": 107
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 812,
         "chc": 0.15,
@@ -730,18 +634,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 651,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16142,
-        "dac": 0.03,
-        "def": 555,
-        "eff": 0.12,
-        "efr": 0.06,
-        "hp": 3825,
-        "spd": 112
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 812,
         "chc": 0.15,
@@ -820,18 +712,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 762,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 14884,
-        "dac": 0.03,
-        "def": 469,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4171,
-        "spd": 104
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 951,
         "chc": 0.15,
@@ -911,18 +791,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 833,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17828,
-        "dac": 0.03,
-        "def": 542,
-        "eff": 0.06,
-        "efr": 0.18,
-        "hp": 4221,
-        "spd": 115
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1039,
         "chc": 0.15,
@@ -992,18 +860,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 571,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 13996,
-        "dac": 0.03,
-        "def": 541,
-        "eff": 0,
-        "efr": 0,
-        "hp": 3659,
-        "spd": 99
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 712,
         "chc": 0.15,
@@ -1090,19 +946,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 775,
-        "bonusMaxAtkPercent": 50,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17487,
-        "dac": 0.03,
-        "def": 538,
-        "eff": 0,
-        "efr": 0.18,
-        "hp": 4510,
-        "spd": 112
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 966,
         "bonusMaxAtkPercent": 50,
@@ -1180,18 +1023,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 716,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17286,
-        "dac": 0.03,
-        "def": 559,
-        "eff": 0,
-        "efr": 0,
-        "hp": 5446,
-        "spd": 100
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 894,
         "chc": 0.15,
@@ -1272,18 +1103,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 782,
-        "chc": 0.35,
-        "chd": 1.5,
-        "cp": 17773,
-        "dac": 0.03,
-        "def": 497,
-        "eff": 0,
-        "efr": 0,
-        "hp": 5616,
-        "spd": 106
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 975,
         "chc": 0.35,
@@ -1379,18 +1198,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 828,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 14130,
-        "dac": 0.03,
-        "def": 398,
-        "eff": 0,
-        "efr": 0,
-        "hp": 3642,
-        "spd": 111
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1081,
         "chc": 0.23,
@@ -1470,18 +1277,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 769,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 15741,
-        "dac": 0.03,
-        "def": 429,
-        "eff": 0.3,
-        "efr": 0,
-        "hp": 4248,
-        "spd": 109
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1005,
         "chc": 0.15,
@@ -1553,18 +1348,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 716,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17286,
-        "dac": 0.03,
-        "def": 559,
-        "eff": 0,
-        "efr": 0,
-        "hp": 5446,
-        "spd": 100
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 894,
         "chc": 0.15,
@@ -1636,18 +1419,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 556,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 15716,
-        "dac": 0.03,
-        "def": 528,
-        "eff": 0,
-        "efr": 0.18,
-        "hp": 3867,
-        "spd": 117
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 694,
         "chc": 0.15,
@@ -1716,18 +1487,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 779,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 14972,
-        "dac": 0.03,
-        "def": 461,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4570,
-        "spd": 98
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1019,
         "chc": 0.15,
@@ -1799,18 +1558,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 767,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16646,
-        "dac": 0.03,
-        "def": 520,
-        "eff": 0.06,
-        "efr": 0.18,
-        "hp": 3996,
-        "spd": 112
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 957,
         "chc": 0.15,
@@ -1873,18 +1620,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 433,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16574,
-        "dac": 0.03,
-        "def": 556,
-        "eff": 0,
-        "efr": 0.52,
-        "hp": 4721,
-        "spd": 98
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 540,
         "chc": 0.15,
@@ -1964,18 +1699,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 462,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 15120,
-        "dac": 0.03,
-        "def": 598,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4326,
-        "spd": 98
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 576,
         "chc": 0.15,
@@ -2061,18 +1784,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 782,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17465,
-        "dac": 0.03,
-        "def": 497,
-        "eff": 0,
-        "efr": 0,
-        "hp": 5616,
-        "spd": 106
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 975,
         "chc": 0.15,
@@ -2159,18 +1870,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 629,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 15958,
-        "dac": 0.03,
-        "def": 511,
-        "eff": 0.3,
-        "efr": 0,
-        "hp": 3840,
-        "spd": 114
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 785,
         "chc": 0.15,
@@ -2239,18 +1938,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 960,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16768,
-        "dac": 0.03,
-        "def": 551,
-        "eff": 0.18,
-        "efr": 0,
-        "hp": 3642,
-        "spd": 106
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1197,
         "chc": 0.15,
@@ -2342,18 +2029,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 983,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 16165,
-        "dac": 0.03,
-        "def": 421,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4092,
-        "spd": 116
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1283,
         "chc": 0.23,
@@ -2430,18 +2105,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 1056,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17516,
-        "dac": 0.03,
-        "def": 576,
-        "eff": 0.06,
-        "efr": 0,
-        "hp": 3806,
-        "spd": 108
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1316,
         "chc": 0.15,
@@ -2526,18 +2189,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 1047,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 16927,
-        "dac": 0.03,
-        "def": 525,
-        "eff": 0,
-        "efr": 0,
-        "hp": 3385,
-        "spd": 117
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1306,
         "chc": 0.23,
@@ -2611,18 +2262,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 983,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 16165,
-        "dac": 0.03,
-        "def": 421,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4092,
-        "spd": 116
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1283,
         "chc": 0.23,
@@ -2707,18 +2346,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 833,
-        "chc": 0.45,
-        "chd": 1.5,
-        "cp": 18389,
-        "dac": 0.03,
-        "def": 542,
-        "eff": 0.06,
-        "efr": 0.18,
-        "hp": 4221,
-        "spd": 115
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1039,
         "chc": 0.45,
@@ -2805,18 +2432,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 578,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16515,
-        "dac": 0.03,
-        "def": 633,
-        "eff": 0,
-        "efr": 0.06,
-        "hp": 4928,
-        "spd": 91
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 721,
         "chc": 0.15,
@@ -2895,18 +2510,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 607,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 15175,
-        "dac": 0.03,
-        "def": 511,
-        "eff": 0,
-        "efr": 0.12,
-        "hp": 4640,
-        "spd": 95
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 758,
         "chc": 0.15,
@@ -3003,19 +2606,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 921,
-        "bonusMaxAtkPercent": 30,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17105,
-        "dac": 0.03,
-        "def": 497,
-        "eff": 0,
-        "efr": 0,
-        "hp": 5165,
-        "spd": 102
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1208,
         "bonusMaxAtkPercent": 30,
@@ -3095,18 +2685,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 854,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16020,
-        "dac": 0.03,
-        "def": 479,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4850,
-        "spd": 100
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1119,
         "chc": 0.15,
@@ -3186,18 +2764,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 746,
-        "chc": 0.27,
-        "chd": 1.5,
-        "cp": 15201,
-        "dac": 0.03,
-        "def": 401,
-        "eff": 0,
-        "efr": 0,
-        "hp": 3803,
-        "spd": 128
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 930,
         "chc": 0.35,
@@ -3277,18 +2843,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 787,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 15366,
-        "dac": 0.03,
-        "def": 378,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4221,
-        "spd": 126
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1027,
         "chc": 0.15,
@@ -3368,18 +2922,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 824,
-        "chc": 0.27,
-        "chd": 1.6,
-        "cp": 16356,
-        "dac": 0.03,
-        "def": 455,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4382,
-        "spd": 115
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1079,
         "chc": 0.27,
@@ -3449,19 +2991,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 804,
-        "bonusMaxDefPercent": 30,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16999,
-        "dac": 0.03,
-        "def": 472,
-        "eff": 0.18,
-        "efr": 0,
-        "hp": 4542,
-        "spd": 115
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1003,
         "bonusMaxDefPercent": 30,
@@ -3539,18 +3068,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 797,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16999,
-        "dac": 0.03,
-        "def": 492,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4536,
-        "spd": 120
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 993,
         "chc": 0.15,
@@ -3612,18 +3129,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 818,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16295,
-        "dac": 0.03,
-        "def": 491,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4138,
-        "spd": 117
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1021,
         "chc": 0.15,
@@ -3694,18 +3199,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 779,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 14972,
-        "dac": 0.03,
-        "def": 461,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4570,
-        "spd": 98
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1019,
         "chc": 0.15,
@@ -3792,18 +3285,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 960,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16768,
-        "dac": 0.03,
-        "def": 551,
-        "eff": 0.18,
-        "efr": 0,
-        "hp": 3642,
-        "spd": 106
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1197,
         "chc": 0.15,
@@ -3888,18 +3369,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 731,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16225,
-        "dac": 0.03,
-        "def": 495,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4436,
-        "spd": 115
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 912,
         "chc": 0.15,
@@ -3986,18 +3455,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 984,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 16320,
-        "dac": 0.03,
-        "def": 381,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4735,
-        "spd": 113
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1228,
         "chc": 0.23,
@@ -4075,18 +3532,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 1056,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17516,
-        "dac": 0.03,
-        "def": 576,
-        "eff": 0.06,
-        "efr": 0,
-        "hp": 3806,
-        "spd": 108
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1316,
         "chc": 0.15,
@@ -4164,18 +3609,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 675,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 14902,
-        "dac": 0.03,
-        "def": 497,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4902,
-        "spd": 90
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 842,
         "chc": 0.15,
@@ -4257,18 +3690,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 833,
-        "chc": 0.23,
-        "chd": 1.55,
-        "cp": 14541,
-        "dac": 0.03,
-        "def": 418,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4060,
-        "spd": 104
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1039,
         "chc": 0.23,
@@ -4340,19 +3761,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 797,
-        "bonusMaxAtkPercent": 30,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 18019,
-        "dac": 0.03,
-        "def": 492,
-        "eff": 0.3,
-        "efr": 0,
-        "hp": 4536,
-        "spd": 120
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 993,
         "bonusMaxAtkPercent": 30,
@@ -4429,18 +3837,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 658,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17438,
-        "dac": 0.03,
-        "def": 523,
-        "eff": 0.06,
-        "efr": 0,
-        "hp": 5375,
-        "spd": 110
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 821,
         "chc": 0.15,
@@ -4522,18 +3918,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 804,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16999,
-        "dac": 0.03,
-        "def": 472,
-        "eff": 0.18,
-        "efr": 0,
-        "hp": 4542,
-        "spd": 115
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1003,
         "chc": 0.15,
@@ -4619,18 +4003,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 767,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16646,
-        "dac": 0.03,
-        "def": 520,
-        "eff": 0.06,
-        "efr": 0.18,
-        "hp": 3996,
-        "spd": 112
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 957,
         "chc": 0.15,
@@ -4717,18 +4089,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 945,
-        "chc": 0.19,
-        "chd": 1.5,
-        "cp": 16925,
-        "dac": 0.03,
-        "def": 446,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4414,
-        "spd": 119
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1177,
         "chc": 0.27,
@@ -4806,18 +4166,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 476,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 13843,
-        "dac": 0.03,
-        "def": 486,
-        "eff": 0,
-        "efr": 0.18,
-        "hp": 3449,
-        "spd": 112
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 594,
         "chc": 0.15,
@@ -4902,18 +4250,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 629,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 15958,
-        "dac": 0.03,
-        "def": 511,
-        "eff": 0.3,
-        "efr": 0,
-        "hp": 3840,
-        "spd": 114
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 785,
         "chc": 0.15,
@@ -4982,18 +4318,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 709,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 14809,
-        "dac": 0.03,
-        "def": 506,
-        "eff": 0.12,
-        "efr": 0.06,
-        "hp": 3321,
-        "spd": 109
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 885,
         "chc": 0.15,
@@ -5079,18 +4403,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 913,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 15310,
-        "dac": 0.03,
-        "def": 373,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4436,
-        "spd": 111
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1138,
         "chc": 0.23,
@@ -5168,18 +4480,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 498,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16093,
-        "dac": 0.03,
-        "def": 610,
-        "eff": 0,
-        "efr": 0.12,
-        "hp": 4359,
-        "spd": 102
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 621,
         "chc": 0.15,
@@ -5263,18 +4563,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 848,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16735,
-        "dac": 0.03,
-        "def": 429,
-        "eff": 0.3,
-        "efr": 0,
-        "hp": 4414,
-        "spd": 114
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1057,
         "chc": 0.15,
@@ -5362,18 +4650,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 904,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16761,
-        "dac": 0.03,
-        "def": 460,
-        "eff": 0.18,
-        "efr": 0,
-        "hp": 4221,
-        "spd": 114
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1182,
         "chc": 0.15,
@@ -5451,18 +4727,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 622,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17618,
-        "dac": 0.03,
-        "def": 662,
-        "eff": 0,
-        "efr": 0.06,
-        "hp": 5250,
-        "spd": 93
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 776,
         "chc": 0.15,
@@ -5541,18 +4805,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 904,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16761,
-        "dac": 0.03,
-        "def": 460,
-        "eff": 0.18,
-        "efr": 0,
-        "hp": 4221,
-        "spd": 114
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1182,
         "chc": 0.15,
@@ -5633,18 +4885,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 658,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17438,
-        "dac": 0.03,
-        "def": 523,
-        "eff": 0.06,
-        "efr": 0,
-        "hp": 5375,
-        "spd": 110
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 821,
         "chc": 0.15,
@@ -5731,18 +4971,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 862,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16597,
-        "dac": 0.03,
-        "def": 393,
-        "eff": 0.06,
-        "efr": 0,
-        "hp": 4429,
-        "spd": 128
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1075,
         "chc": 0.15,
@@ -5812,18 +5040,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 716,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17286,
-        "dac": 0.03,
-        "def": 559,
-        "eff": 0,
-        "efr": 0,
-        "hp": 5446,
-        "spd": 100
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 894,
         "chc": 0.15,
@@ -5886,18 +5102,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 498,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16072,
-        "dac": 0.03,
-        "def": 625,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4578,
-        "spd": 100
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 621,
         "chc": 0.15,
@@ -5980,18 +5184,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 739,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 14420,
-        "dac": 0.03,
-        "def": 489,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4092,
-        "spd": 95
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 963,
         "chc": 0.23,
@@ -6063,18 +5255,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 797,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16999,
-        "dac": 0.03,
-        "def": 492,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4536,
-        "spd": 120
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 993,
         "chc": 0.15,
@@ -6159,18 +5339,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 921,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17105,
-        "dac": 0.03,
-        "def": 497,
-        "eff": 0,
-        "efr": 0,
-        "hp": 5165,
-        "spd": 102
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1208,
         "chc": 0.15,
@@ -6247,18 +5415,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 709,
-        "chc": 0.19,
-        "chd": 1.5,
-        "cp": 14968,
-        "dac": 0.03,
-        "def": 460,
-        "eff": 0.18,
-        "efr": 0,
-        "hp": 3771,
-        "spd": 110
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 885,
         "chc": 0.27,
@@ -6337,18 +5493,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 850,
-        "chc": 0.25,
-        "chd": 1.5,
-        "cp": 15723,
-        "dac": 0.03,
-        "def": 469,
-        "eff": 0.1,
-        "efr": 0,
-        "hp": 4171,
-        "spd": 104
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1061,
         "chc": 0.25,
@@ -6420,18 +5564,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 936,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 14945,
-        "dac": 0.03,
-        "def": 537,
-        "eff": 0.06,
-        "efr": 0,
-        "hp": 3090,
-        "spd": 101
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1168,
         "chc": 0.15,
@@ -6511,18 +5643,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 833,
-        "chc": 0.19,
-        "chd": 1.5,
-        "cp": 14758,
-        "dac": 0.03,
-        "def": 489,
-        "eff": 0,
-        "efr": 0,
-        "hp": 3128,
-        "spd": 114
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1039,
         "chc": 0.27,
@@ -6602,18 +5722,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 724,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16308,
-        "dac": 0.03,
-        "def": 479,
-        "eff": 0,
-        "efr": 0,
-        "hp": 5283,
-        "spd": 103
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 903,
         "chc": 0.15,
@@ -6693,18 +5801,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 658,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17438,
-        "dac": 0.03,
-        "def": 523,
-        "eff": 0.06,
-        "efr": 0,
-        "hp": 5375,
-        "spd": 110
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 821,
         "chc": 0.15,
@@ -6799,18 +5895,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 744,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 14632,
-        "dac": 0.03,
-        "def": 398,
-        "eff": 0,
-        "efr": 0,
-        "hp": 3771,
-        "spd": 124
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 929,
         "chc": 0.15,
@@ -6890,18 +5974,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 906,
-        "chc": 0.27,
-        "chd": 1.6,
-        "cp": 15214,
-        "dac": 0.03,
-        "def": 506,
-        "eff": 0,
-        "efr": 0,
-        "hp": 3578,
-        "spd": 101
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1187,
         "chc": 0.27,
@@ -6982,18 +6054,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 984,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 16320,
-        "dac": 0.03,
-        "def": 381,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4735,
-        "spd": 113
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1228,
         "chc": 0.23,
@@ -7085,18 +6145,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 778,
-        "chc": 0.19,
-        "chd": 1.5,
-        "cp": 16585,
-        "dac": 0.03,
-        "def": 486,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4221,
-        "spd": 122
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 970,
         "chc": 0.27,
@@ -7174,18 +6222,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 1040,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 16656,
-        "dac": 0.03,
-        "def": 472,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4414,
-        "spd": 105
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1359,
         "chc": 0.23,
@@ -7272,18 +6308,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 906,
-        "chc": 0.57,
-        "chd": 1.6,
-        "cp": 15825,
-        "dac": 0.03,
-        "def": 506,
-        "eff": 0,
-        "efr": 0,
-        "hp": 3578,
-        "spd": 101
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1187,
         "chc": 0.57,
@@ -7353,18 +6377,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 929,
-        "chc": 0.19,
-        "chd": 1.5,
-        "cp": 16134,
-        "dac": 0.03,
-        "def": 506,
-        "eff": 0.18,
-        "efr": 0,
-        "hp": 3771,
-        "spd": 104
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1159,
         "chc": 0.27,
@@ -7457,18 +6469,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 739,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 15666,
-        "dac": 0.03,
-        "def": 489,
-        "eff": 0.25,
-        "efr": 0,
-        "hp": 4467,
-        "spd": 95
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 963,
         "chc": 0.23,
@@ -7540,18 +6540,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 878,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 16545,
-        "dac": 0.03,
-        "def": 503,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4788,
-        "spd": 101
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1144,
         "chc": 0.23,
@@ -7641,18 +6629,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 767,
-        "chc": 0.19,
-        "chd": 1.5,
-        "cp": 16872,
-        "dac": 0.03,
-        "def": 511,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4896,
-        "spd": 109
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 957,
         "chc": 0.27,
@@ -7737,18 +6713,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 869,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 16537,
-        "dac": 0.03,
-        "def": 534,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4639,
-        "spd": 99
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1134,
         "chc": 0.23,
@@ -7840,18 +6804,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 945,
-        "chc": 0.19,
-        "chd": 1.5,
-        "cp": 16925,
-        "dac": 0.03,
-        "def": 446,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4414,
-        "spd": 119
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1177,
         "chc": 0.27,
@@ -7936,18 +6888,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 775,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17455,
-        "dac": 0.03,
-        "def": 530,
-        "eff": 0,
-        "efr": 0,
-        "hp": 5551,
-        "spd": 102
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 966,
         "chc": 0.15,
@@ -8037,18 +6977,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 534,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 15486,
-        "dac": 0.03,
-        "def": 603,
-        "eff": 0,
-        "efr": 0.06,
-        "hp": 4607,
-        "spd": 90
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 667,
         "chc": 0.15,
@@ -8121,18 +7049,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 878,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 14513,
-        "dac": 0.03,
-        "def": 438,
-        "eff": 0,
-        "efr": 0,
-        "hp": 3899,
-        "spd": 101
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1144,
         "chc": 0.23,
@@ -8222,18 +7138,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 825,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 15241,
-        "dac": 0.03,
-        "def": 381,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4060,
-        "spd": 122
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1029,
         "chc": 0.23,
@@ -8313,18 +7217,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 958,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 15571,
-        "dac": 0.03,
-        "def": 455,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4157,
-        "spd": 103
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1252,
         "chc": 0.23,
@@ -8410,18 +7302,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 564,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16085,
-        "dac": 0.03,
-        "def": 480,
-        "eff": 0.36,
-        "efr": 0,
-        "hp": 4709,
-        "spd": 105
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 703,
         "chc": 0.15,
@@ -8509,18 +7389,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 984,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 16320,
-        "dac": 0.03,
-        "def": 381,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4735,
-        "spd": 113
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1228,
         "chc": 0.23,
@@ -8590,18 +7458,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 913,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 15310,
-        "dac": 0.03,
-        "def": 373,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4436,
-        "spd": 111
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1138,
         "chc": 0.23,
@@ -8680,18 +7536,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 904,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16761,
-        "dac": 0.03,
-        "def": 460,
-        "eff": 0.18,
-        "efr": 0,
-        "hp": 4221,
-        "spd": 114
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1182,
         "chc": 0.15,
@@ -8768,18 +7612,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 1013,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 16586,
-        "dac": 0.03,
-        "def": 438,
-        "eff": 0,
-        "efr": 0.5,
-        "hp": 3899,
-        "spd": 101
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1313,
         "chc": 0.23,
@@ -8860,18 +7692,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 1016,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 16394,
-        "dac": 0.03,
-        "def": 469,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4092,
-        "spd": 109
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1327,
         "chc": 0.23,
@@ -8956,18 +7776,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 709,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17516,
-        "dac": 0.03,
-        "def": 494,
-        "eff": 0.18,
-        "efr": 0,
-        "hp": 4896,
-        "spd": 117
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 885,
         "chc": 0.15,
@@ -9037,18 +7845,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 724,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16308,
-        "dac": 0.03,
-        "def": 479,
-        "eff": 0,
-        "efr": 0,
-        "hp": 5283,
-        "spd": 103
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 903,
         "chc": 0.15,
@@ -9136,18 +7932,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 787,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 15366,
-        "dac": 0.03,
-        "def": 378,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4221,
-        "spd": 126
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1027,
         "chc": 0.15,
@@ -9226,18 +8010,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 658,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16303,
-        "dac": 0.03,
-        "def": 535,
-        "eff": 0,
-        "efr": 0.12,
-        "hp": 4991,
-        "spd": 97
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 821,
         "chc": 0.15,
@@ -9316,18 +8088,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 593,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16311,
-        "dac": 0.03,
-        "def": 558,
-        "eff": 0,
-        "efr": 0,
-        "hp": 5469,
-        "spd": 93
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 739,
         "chc": 0.15,
@@ -9408,18 +8168,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 775,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17455,
-        "dac": 0.03,
-        "def": 530,
-        "eff": 0,
-        "efr": 0,
-        "hp": 5551,
-        "spd": 102
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 966,
         "chc": 0.15,
@@ -9506,18 +8254,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 629,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 15958,
-        "dac": 0.03,
-        "def": 511,
-        "eff": 0.3,
-        "efr": 0,
-        "hp": 3840,
-        "spd": 114
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 785,
         "chc": 0.15,
@@ -9579,18 +8315,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 556,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 15716,
-        "dac": 0.03,
-        "def": 528,
-        "eff": 0,
-        "efr": 0.18,
-        "hp": 3867,
-        "spd": 117
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 694,
         "chc": 0.15,
@@ -9672,18 +8396,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 782,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17465,
-        "dac": 0.03,
-        "def": 497,
-        "eff": 0,
-        "efr": 0,
-        "hp": 5616,
-        "spd": 106
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 975,
         "chc": 0.15,
@@ -9757,18 +8469,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 498,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16072,
-        "dac": 0.03,
-        "def": 625,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4578,
-        "spd": 100
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 621,
         "chc": 0.15,
@@ -9866,18 +8566,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 556,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 15716,
-        "dac": 0.03,
-        "def": 528,
-        "eff": 0,
-        "efr": 0.18,
-        "hp": 3867,
-        "spd": 117
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 694,
         "chc": 0.15,
@@ -9962,18 +8650,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 767,
-        "chc": 0.19,
-        "chd": 1.5,
-        "cp": 15985,
-        "dac": 0.03,
-        "def": 477,
-        "eff": 0.18,
-        "efr": 0,
-        "hp": 4028,
-        "spd": 112
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 957,
         "chc": 0.27,
@@ -10044,18 +8720,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 775,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17455,
-        "dac": 0.03,
-        "def": 530,
-        "eff": 0,
-        "efr": 0,
-        "hp": 5551,
-        "spd": 102
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 966,
         "chc": 0.15,
@@ -10141,18 +8805,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 833,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17828,
-        "dac": 0.03,
-        "def": 542,
-        "eff": 0.06,
-        "efr": 0.18,
-        "hp": 4221,
-        "spd": 115
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1039,
         "chc": 0.15,
@@ -10230,18 +8882,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 738,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17687,
-        "dac": 0.03,
-        "def": 508,
-        "eff": 0.21,
-        "efr": 0.18,
-        "hp": 4572,
-        "spd": 112
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 921,
         "chc": 0.15,
@@ -10321,18 +8961,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 767,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16646,
-        "dac": 0.03,
-        "def": 520,
-        "eff": 0.06,
-        "efr": 0.18,
-        "hp": 3996,
-        "spd": 112
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 957,
         "chc": 0.15,
@@ -10411,18 +9039,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 433,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 14137,
-        "dac": 0.03,
-        "def": 569,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4038,
-        "spd": 96
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 540,
         "chc": 0.15,
@@ -10502,19 +9118,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 716,
-        "bonusMaxHpPercent": 10,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17286,
-        "dac": 0.03,
-        "def": 559,
-        "eff": 0,
-        "efr": 0,
-        "hp": 5446,
-        "spd": 100
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 894,
         "bonusMaxHpPercent": 10,
@@ -10595,18 +9198,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 629,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 15958,
-        "dac": 0.03,
-        "def": 511,
-        "eff": 0.3,
-        "efr": 0,
-        "hp": 3840,
-        "spd": 114
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 785,
         "chc": 0.15,
@@ -10676,19 +9267,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 549,
-        "bonusMaxHpPercent": 20,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 15239,
-        "dac": 0.03,
-        "def": 535,
-        "eff": 0,
-        "efr": 0,
-        "hp": 5098,
-        "spd": 91
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 685,
         "bonusMaxHpPercent": 20,
@@ -10762,18 +9340,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 1007,
-        "chc": 0.19,
-        "chd": 1.5,
-        "cp": 17217,
-        "dac": 0.03,
-        "def": 525,
-        "eff": 0.18,
-        "efr": 0,
-        "hp": 3996,
-        "spd": 106
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1255,
         "chc": 0.27,
@@ -10851,18 +9417,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 789,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17319,
-        "dac": 0.03,
-        "def": 514,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4735,
-        "spd": 117
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 984,
         "chc": 0.15,
@@ -10950,18 +9504,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 520,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 15706,
-        "dac": 0.03,
-        "def": 559,
-        "eff": 0,
-        "efr": 0.3,
-        "hp": 3972,
-        "spd": 105
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 649,
         "chc": 0.15,
@@ -11046,18 +9588,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 983,
-        "chc": 0.15,
-        "chd": 2,
-        "cp": 16908,
-        "dac": 0.03,
-        "def": 432,
-        "eff": 0,
-        "efr": 0,
-        "hp": 3964,
-        "spd": 124
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1283,
         "chc": 0.15,
@@ -11144,18 +9674,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 804,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16999,
-        "dac": 0.03,
-        "def": 472,
-        "eff": 0.18,
-        "efr": 0,
-        "hp": 4542,
-        "spd": 115
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1003,
         "chc": 0.15,
@@ -11233,18 +9751,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 433,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 14246,
-        "dac": 0.03,
-        "def": 556,
-        "eff": 0,
-        "efr": 0.12,
-        "hp": 3904,
-        "spd": 98
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 540,
         "chc": 0.15,
@@ -11331,18 +9837,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 848,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 18314,
-        "dac": 0.03,
-        "def": 429,
-        "eff": 0.3,
-        "efr": 0.5,
-        "hp": 4414,
-        "spd": 114
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1057,
         "chc": 0.15,
@@ -11422,18 +9916,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 520,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 15706,
-        "dac": 0.03,
-        "def": 559,
-        "eff": 0,
-        "efr": 0.3,
-        "hp": 3972,
-        "spd": 105
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 649,
         "chc": 0.15,
@@ -11525,18 +10007,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 636,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17444,
-        "dac": 0.03,
-        "def": 585,
-        "eff": 0,
-        "efr": 0,
-        "hp": 5838,
-        "spd": 95
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 794,
         "chc": 0.15,
@@ -11616,18 +10086,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 779,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 14972,
-        "dac": 0.03,
-        "def": 461,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4570,
-        "spd": 98
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1019,
         "chc": 0.15,
@@ -11699,18 +10157,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 984,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 16320,
-        "dac": 0.03,
-        "def": 381,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4735,
-        "spd": 113
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1228,
         "chc": 0.23,
@@ -11795,18 +10241,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 716,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17286,
-        "dac": 0.03,
-        "def": 559,
-        "eff": 0,
-        "efr": 0,
-        "hp": 5446,
-        "spd": 100
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 894,
         "chc": 0.15,
@@ -11900,18 +10334,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 1082,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 16616,
-        "dac": 0.03,
-        "def": 520,
-        "eff": 0,
-        "efr": 0,
-        "hp": 3385,
-        "spd": 112
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1412,
         "chc": 0.23,
@@ -11989,18 +10411,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 833,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17561,
-        "dac": 0.03,
-        "def": 494,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4578,
-        "spd": 124
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1039,
         "chc": 0.15,
@@ -12062,18 +10472,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 738,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 14553,
-        "dac": 0.03,
-        "def": 373,
-        "eff": 0.06,
-        "efr": 0,
-        "hp": 3939,
-        "spd": 122
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 921,
         "chc": 0.15,
@@ -12145,18 +10543,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 833,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17828,
-        "dac": 0.03,
-        "def": 542,
-        "eff": 0.06,
-        "efr": 0.18,
-        "hp": 4221,
-        "spd": 115
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1039,
         "chc": 0.15,
@@ -12248,18 +10634,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 904,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16761,
-        "dac": 0.03,
-        "def": 460,
-        "eff": 0.18,
-        "efr": 0,
-        "hp": 4221,
-        "spd": 114
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1182,
         "chc": 0.15,
@@ -12344,18 +10718,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 564,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16089,
-        "dac": 0.03,
-        "def": 504,
-        "eff": 0.06,
-        "efr": 0,
-        "hp": 4709,
-        "spd": 114
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 703,
         "chc": 0.15,
@@ -12428,18 +10790,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 716,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17286,
-        "dac": 0.03,
-        "def": 559,
-        "eff": 0,
-        "efr": 0,
-        "hp": 5446,
-        "spd": 100
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 894,
         "chc": 0.15,
@@ -12519,18 +10869,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 498,
-        "chc": 0.45,
-        "chd": 1.5,
-        "cp": 16349,
-        "dac": 0.03,
-        "def": 625,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4578,
-        "spd": 100
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 621,
         "chc": 0.45,
@@ -12623,18 +10961,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 1016,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 16394,
-        "dac": 0.03,
-        "def": 469,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4092,
-        "spd": 109
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1327,
         "chc": 0.23,
@@ -12712,18 +11038,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 982,
-        "chc": 0.27,
-        "chd": 1.6,
-        "cp": 16212,
-        "dac": 0.03,
-        "def": 525,
-        "eff": 0,
-        "efr": 0,
-        "hp": 3771,
-        "spd": 103
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1286,
         "chc": 0.27,
@@ -12797,18 +11111,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 884,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17433,
-        "dac": 0.03,
-        "def": 511,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4370,
-        "spd": 120
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1102,
         "chc": 0.15,
@@ -12886,18 +11188,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 658,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16303,
-        "dac": 0.03,
-        "def": 535,
-        "eff": 0,
-        "efr": 0.12,
-        "hp": 4991,
-        "spd": 97
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 821,
         "chc": 0.15,
@@ -12970,18 +11260,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 804,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16999,
-        "dac": 0.03,
-        "def": 472,
-        "eff": 0.18,
-        "efr": 0,
-        "hp": 4542,
-        "spd": 115
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1003,
         "chc": 0.15,
@@ -13050,18 +11328,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 767,
-        "chc": 0.19,
-        "chd": 1.5,
-        "cp": 15985,
-        "dac": 0.03,
-        "def": 477,
-        "eff": 0.18,
-        "efr": 0,
-        "hp": 4028,
-        "spd": 112
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 957,
         "chc": 0.27,
@@ -13149,18 +11415,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 556,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 15716,
-        "dac": 0.03,
-        "def": 528,
-        "eff": 0,
-        "efr": 0.18,
-        "hp": 3867,
-        "spd": 117
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 694,
         "chc": 0.15,
@@ -13229,18 +11483,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 1082,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 16616,
-        "dac": 0.03,
-        "def": 520,
-        "eff": 0,
-        "efr": 0,
-        "hp": 3385,
-        "spd": 112
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1412,
         "chc": 0.23,
@@ -13312,18 +11554,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 884,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17433,
-        "dac": 0.03,
-        "def": 511,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4370,
-        "spd": 120
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1102,
         "chc": 0.15,
@@ -13400,18 +11630,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 857,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 15517,
-        "dac": 0.03,
-        "def": 432,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4271,
-        "spd": 110
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1068,
         "chc": 0.23,
@@ -13489,18 +11707,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 724,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16308,
-        "dac": 0.03,
-        "def": 479,
-        "eff": 0,
-        "efr": 0,
-        "hp": 5283,
-        "spd": 103
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 903,
         "chc": 0.15,
@@ -13587,18 +11793,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 709,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17387,
-        "dac": 0.03,
-        "def": 558,
-        "eff": 0,
-        "efr": 0.12,
-        "hp": 5306,
-        "spd": 99
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 885,
         "chc": 0.15,
@@ -13681,18 +11875,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 704,
-        "chc": 0.27,
-        "chd": 1.6,
-        "cp": 14285,
-        "dac": 0.03,
-        "def": 424,
-        "eff": 0,
-        "efr": 0,
-        "hp": 3867,
-        "spd": 110
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 920,
         "chc": 0.27,
@@ -13764,18 +11946,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 918,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 15406,
-        "dac": 0.03,
-        "def": 494,
-        "eff": 0,
-        "efr": 0,
-        "hp": 3578,
-        "spd": 107
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1199,
         "chc": 0.23,
@@ -13855,18 +12025,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 769,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 14649,
-        "dac": 0.03,
-        "def": 429,
-        "eff": 0.18,
-        "efr": 0,
-        "hp": 3739,
-        "spd": 109
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1005,
         "chc": 0.15,
@@ -13938,18 +12096,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 913,
-        "chc": 0.53,
-        "chd": 1.55,
-        "cp": 16168,
-        "dac": 0.03,
-        "def": 432,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4317,
-        "spd": 106
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1138,
         "chc": 0.53,
@@ -14027,18 +12173,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 789,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17319,
-        "dac": 0.03,
-        "def": 514,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4735,
-        "spd": 117
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 984,
         "chc": 0.15,
@@ -14126,18 +12260,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 958,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 15872,
-        "dac": 0.03,
-        "def": 506,
-        "eff": 0,
-        "efr": 0,
-        "hp": 3674,
-        "spd": 107
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1252,
         "chc": 0.23,
@@ -14236,19 +12358,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 762,
-        "bonusMaxAtkPercent": 75,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 14884,
-        "dac": 0.03,
-        "def": 469,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4171,
-        "spd": 104
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 951,
         "bonusMaxAtkPercent": 75,
@@ -14321,18 +12430,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 833,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17561,
-        "dac": 0.03,
-        "def": 494,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4578,
-        "spd": 124
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1039,
         "chc": 0.15,
@@ -14406,18 +12503,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 775,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17455,
-        "dac": 0.03,
-        "def": 530,
-        "eff": 0,
-        "efr": 0,
-        "hp": 5551,
-        "spd": 102
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 966,
         "chc": 0.15,
@@ -14496,18 +12581,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 607,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 15191,
-        "dac": 0.03,
-        "def": 515,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4780,
-        "spd": 97
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 758,
         "chc": 0.15,
@@ -14588,18 +12661,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 873,
-        "chc": 0.19,
-        "chd": 1.5,
-        "cp": 16390,
-        "dac": 0.03,
-        "def": 412,
-        "eff": 0.12,
-        "efr": 0,
-        "hp": 4285,
-        "spd": 120
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1089,
         "chc": 0.27,
@@ -14691,18 +12752,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 828,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 14130,
-        "dac": 0.03,
-        "def": 398,
-        "eff": 0,
-        "efr": 0,
-        "hp": 3642,
-        "spd": 111
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1081,
         "chc": 0.23,
@@ -14785,18 +12834,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 680,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 14054,
-        "dac": 0.03,
-        "def": 534,
-        "eff": 0,
-        "efr": 0,
-        "hp": 3546,
-        "spd": 97
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 849,
         "chc": 0.15,
@@ -14878,18 +12915,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 775,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17455,
-        "dac": 0.03,
-        "def": 530,
-        "eff": 0,
-        "efr": 0,
-        "hp": 5551,
-        "spd": 102
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 966,
         "chc": 0.15,
@@ -14966,18 +12991,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 549,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 15239,
-        "dac": 0.03,
-        "def": 535,
-        "eff": 0,
-        "efr": 0,
-        "hp": 5098,
-        "spd": 91
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 685,
         "chc": 0.15,
@@ -15066,18 +13079,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 802,
-        "chc": 0.19,
-        "chd": 1.5,
-        "cp": 14771,
-        "dac": 0.03,
-        "def": 418,
-        "eff": 0,
-        "efr": 0,
-        "hp": 3899,
-        "spd": 114
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1000,
         "chc": 0.27,
@@ -15149,18 +13150,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 797,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16999,
-        "dac": 0.03,
-        "def": 492,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4536,
-        "spd": 120
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 993,
         "chc": 0.15,
@@ -15222,18 +13211,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 897,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17074,
-        "dac": 0.03,
-        "def": 505,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4735,
-        "spd": 109
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1119,
         "chc": 0.15,
@@ -15303,18 +13280,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 923,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 16026,
-        "dac": 0.03,
-        "def": 398,
-        "eff": 0.25,
-        "efr": 0,
-        "hp": 4137,
-        "spd": 111
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1199,
         "chc": 0.23,
@@ -15394,18 +13359,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 746,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 15190,
-        "dac": 0.03,
-        "def": 472,
-        "eff": 0,
-        "efr": 0,
-        "hp": 3873,
-        "spd": 115
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 930,
         "chc": 0.15,
@@ -15477,18 +13430,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 897,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17074,
-        "dac": 0.03,
-        "def": 505,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4735,
-        "spd": 109
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1119,
         "chc": 0.15,
@@ -15574,18 +13515,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 828,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 14443,
-        "dac": 0.03,
-        "def": 407,
-        "eff": 0,
-        "efr": 0,
-        "hp": 3546,
-        "spd": 118
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1081,
         "chc": 0.15,
@@ -15657,18 +13586,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 767,
-        "chc": 0.19,
-        "chd": 1.5,
-        "cp": 16872,
-        "dac": 0.03,
-        "def": 511,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4896,
-        "spd": 109
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 957,
         "chc": 0.27,
@@ -15763,18 +13680,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 921,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17105,
-        "dac": 0.03,
-        "def": 497,
-        "eff": 0,
-        "efr": 0,
-        "hp": 5165,
-        "spd": 102
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1208,
         "chc": 0.15,
@@ -15858,18 +13763,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 854,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16020,
-        "dac": 0.03,
-        "def": 479,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4850,
-        "spd": 100
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1119,
         "chc": 0.15,
@@ -15955,18 +13848,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 462,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 15150,
-        "dac": 0.03,
-        "def": 585,
-        "eff": 0,
-        "efr": 0.12,
-        "hp": 4114,
-        "spd": 100
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 576,
         "chc": 0.15,
@@ -16052,18 +13933,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 907,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16163,
-        "dac": 0.03,
-        "def": 461,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4570,
-        "spd": 107
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1179,
         "chc": 0.15,
@@ -16135,18 +14004,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 928,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 16552,
-        "dac": 0.03,
-        "def": 446,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4536,
-        "spd": 112
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1158,
         "chc": 0.23,
@@ -16216,18 +14073,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 556,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 15716,
-        "dac": 0.03,
-        "def": 528,
-        "eff": 0,
-        "efr": 0.18,
-        "hp": 3867,
-        "spd": 117
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 694,
         "chc": 0.15,
@@ -16302,18 +14147,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 984,
-        "chc": 0.23,
-        "chd": 1.55,
-        "cp": 16715,
-        "dac": 0.03,
-        "def": 446,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4607,
-        "spd": 109
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1228,
         "chc": 0.23,
@@ -16385,18 +14218,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 878,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 14513,
-        "dac": 0.03,
-        "def": 438,
-        "eff": 0,
-        "efr": 0,
-        "hp": 3899,
-        "spd": 101
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1144,
         "chc": 0.23,
@@ -16468,18 +14289,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 651,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 13832,
-        "dac": 0.03,
-        "def": 483,
-        "eff": 0.12,
-        "efr": 0.06,
-        "hp": 3128,
-        "spd": 107
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 812,
         "chc": 0.15,
@@ -16558,18 +14367,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 852,
-        "chc": 0.19,
-        "chd": 1.5,
-        "cp": 14995,
-        "dac": 0.03,
-        "def": 483,
-        "eff": 0.18,
-        "efr": 0,
-        "hp": 3578,
-        "spd": 101
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1063,
         "chc": 0.27,
@@ -16641,18 +14438,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 984,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 16320,
-        "dac": 0.03,
-        "def": 381,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4735,
-        "spd": 113
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1228,
         "chc": 0.23,
@@ -16724,18 +14509,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 945,
-        "chc": 0.19,
-        "chd": 1.5,
-        "cp": 16925,
-        "dac": 0.03,
-        "def": 446,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4414,
-        "spd": 119
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1177,
         "chc": 0.27,
@@ -16815,18 +14588,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 680,
-        "chc": 0.19,
-        "chd": 1.5,
-        "cp": 13920,
-        "dac": 0.03,
-        "def": 398,
-        "eff": 0.18,
-        "efr": 0,
-        "hp": 3417,
-        "spd": 117
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 848,
         "chc": 0.27,
@@ -16890,18 +14651,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 802,
-        "chc": 0.19,
-        "chd": 1.5,
-        "cp": 14771,
-        "dac": 0.03,
-        "def": 418,
-        "eff": 0,
-        "efr": 0,
-        "hp": 3899,
-        "spd": 114
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1000,
         "chc": 0.27,
@@ -16973,18 +14722,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 1040,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 16656,
-        "dac": 0.03,
-        "def": 472,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4414,
-        "spd": 105
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1359,
         "chc": 0.23,
@@ -17054,18 +14791,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 910,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 15114,
-        "dac": 0.03,
-        "def": 409,
-        "eff": 0,
-        "efr": 0,
-        "hp": 3867,
-        "spd": 113
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1188,
         "chc": 0.23,
@@ -17152,18 +14877,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 1047,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 16927,
-        "dac": 0.03,
-        "def": 525,
-        "eff": 0,
-        "efr": 0,
-        "hp": 3385,
-        "spd": 117
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1306,
         "chc": 0.23,
@@ -17250,18 +14963,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 897,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 16230,
-        "dac": 0.03,
-        "def": 390,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4253,
-        "spd": 125
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1119,
         "chc": 0.23,
@@ -17338,18 +15039,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 775,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17455,
-        "dac": 0.03,
-        "def": 530,
-        "eff": 0,
-        "efr": 0,
-        "hp": 5551,
-        "spd": 102
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 966,
         "chc": 0.15,
@@ -17444,18 +15133,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 767,
-        "chc": 0.19,
-        "chd": 1.5,
-        "cp": 15424,
-        "dac": 0.03,
-        "def": 415,
-        "eff": 0.18,
-        "efr": 0,
-        "hp": 3706,
-        "spd": 123
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 957,
         "chc": 0.27,
@@ -17536,18 +15213,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 854,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16020,
-        "dac": 0.03,
-        "def": 479,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4850,
-        "spd": 100
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1119,
         "chc": 0.15,
@@ -17618,18 +15283,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 534,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 15400,
-        "dac": 0.03,
-        "def": 603,
-        "eff": 0,
-        "efr": 0.06,
-        "hp": 4542,
-        "spd": 90
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 667,
         "chc": 0.15,
@@ -17711,18 +15364,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 687,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 14884,
-        "dac": 0.03,
-        "def": 438,
-        "eff": 0.18,
-        "efr": 0,
-        "hp": 4028,
-        "spd": 110
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 857,
         "chc": 0.15,
@@ -17794,18 +15435,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 983,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 16165,
-        "dac": 0.03,
-        "def": 421,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4092,
-        "spd": 116
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1283,
         "chc": 0.23,
@@ -17899,18 +15528,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 767,
-        "chc": 0.19,
-        "chd": 1.5,
-        "cp": 15985,
-        "dac": 0.03,
-        "def": 477,
-        "eff": 0.18,
-        "efr": 0,
-        "hp": 4028,
-        "spd": 112
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 957,
         "chc": 0.27,
@@ -17996,18 +15613,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 462,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 15120,
-        "dac": 0.03,
-        "def": 598,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4326,
-        "spd": 98
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 576,
         "chc": 0.15,
@@ -18087,18 +15692,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 564,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 15185,
-        "dac": 0.03,
-        "def": 480,
-        "eff": 0.06,
-        "efr": 0,
-        "hp": 4709,
-        "spd": 105
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 703,
         "chc": 0.15,
@@ -18171,18 +15764,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 673,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17459,
-        "dac": 0.03,
-        "def": 607,
-        "eff": 0,
-        "efr": 0.06,
-        "hp": 5101,
-        "spd": 100
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 839,
         "chc": 0.15,
@@ -18269,18 +15850,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 556,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 15716,
-        "dac": 0.03,
-        "def": 528,
-        "eff": 0,
-        "efr": 0.18,
-        "hp": 3867,
-        "spd": 117
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 694,
         "chc": 0.15,
@@ -18357,18 +15926,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 789,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17319,
-        "dac": 0.03,
-        "def": 514,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4735,
-        "spd": 117
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 984,
         "chc": 0.15,
@@ -18454,18 +16011,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 928,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 16552,
-        "dac": 0.03,
-        "def": 446,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4536,
-        "spd": 112
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1158,
         "chc": 0.23,
@@ -18549,18 +16094,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 825,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 15241,
-        "dac": 0.03,
-        "def": 381,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4060,
-        "spd": 122
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1029,
         "chc": 0.23,
@@ -18647,18 +16180,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 673,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17459,
-        "dac": 0.03,
-        "def": 607,
-        "eff": 0,
-        "efr": 0.06,
-        "hp": 5101,
-        "spd": 100
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 839,
         "chc": 0.15,
@@ -18739,18 +16260,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 828,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 14443,
-        "dac": 0.03,
-        "def": 407,
-        "eff": 0,
-        "efr": 0,
-        "hp": 3546,
-        "spd": 118
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1081,
         "chc": 0.15,
@@ -18814,18 +16323,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 762,
-        "chc": 0.65,
-        "chd": 1.5,
-        "cp": 15621,
-        "dac": 0.03,
-        "def": 469,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4171,
-        "spd": 104
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 951,
         "chc": 0.65,
@@ -18897,18 +16394,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 746,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 15897,
-        "dac": 0.03,
-        "def": 455,
-        "eff": 0.18,
-        "efr": 0,
-        "hp": 4285,
-        "spd": 112
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 930,
         "chc": 0.15,
@@ -18987,19 +16472,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 709,
-        "bonusMaxHpPercent": 10,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17516,
-        "dac": 0.03,
-        "def": 494,
-        "eff": 0.18,
-        "efr": 0,
-        "hp": 4896,
-        "spd": 117
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 885,
         "bonusMaxHpPercent": 10,
@@ -19094,18 +16566,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 983,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16567,
-        "dac": 0.03,
-        "def": 432,
-        "eff": 0,
-        "efr": 0,
-        "hp": 3964,
-        "spd": 124
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1283,
         "chc": 0.15,
@@ -19190,18 +16650,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 658,
-        "chc": 0.65,
-        "chd": 1.5,
-        "cp": 18120,
-        "dac": 0.03,
-        "def": 523,
-        "eff": 0.06,
-        "efr": 0,
-        "hp": 5375,
-        "spd": 110
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 821,
         "chc": 0.65,
@@ -19294,18 +16742,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 897,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17074,
-        "dac": 0.03,
-        "def": 505,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4735,
-        "spd": 109
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1119,
         "chc": 0.15,
@@ -19392,18 +16828,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 769,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 14649,
-        "dac": 0.03,
-        "def": 429,
-        "eff": 0.18,
-        "efr": 0,
-        "hp": 3739,
-        "spd": 109
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1005,
         "chc": 0.15,
@@ -19475,18 +16899,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 789,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17319,
-        "dac": 0.03,
-        "def": 514,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4735,
-        "spd": 117
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 984,
         "chc": 0.15,
@@ -19567,18 +16979,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 666,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 15860,
-        "dac": 0.03,
-        "def": 592,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4079,
-        "spd": 103
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 830,
         "chc": 0.15,
@@ -19656,18 +17056,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 897,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17074,
-        "dac": 0.03,
-        "def": 505,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4735,
-        "spd": 109
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1119,
         "chc": 0.15,
@@ -19754,18 +17142,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 921,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17105,
-        "dac": 0.03,
-        "def": 497,
-        "eff": 0,
-        "efr": 0,
-        "hp": 5165,
-        "spd": 102
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1208,
         "chc": 0.15,
@@ -19850,18 +17226,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 709,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17516,
-        "dac": 0.03,
-        "def": 494,
-        "eff": 0.18,
-        "efr": 0,
-        "hp": 4896,
-        "spd": 117
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 885,
         "chc": 0.15,
@@ -19923,18 +17287,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 878,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 15965,
-        "dac": 0.03,
-        "def": 438,
-        "eff": 0,
-        "efr": 0.5,
-        "hp": 3899,
-        "spd": 101
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1144,
         "chc": 0.23,
@@ -20008,18 +17360,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 484,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 14745,
-        "dac": 0.03,
-        "def": 534,
-        "eff": 0,
-        "efr": 0.3,
-        "hp": 3741,
-        "spd": 103
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 603,
         "chc": 0.15,
@@ -20098,18 +17438,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 797,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16999,
-        "dac": 0.03,
-        "def": 492,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4536,
-        "spd": 120
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 993,
         "chc": 0.15,
@@ -20186,18 +17514,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 447,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 13894,
-        "dac": 0.03,
-        "def": 533,
-        "eff": 0.06,
-        "efr": 0,
-        "hp": 3771,
-        "spd": 102
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 558,
         "chc": 0.15,
@@ -20284,18 +17600,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 1082,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 16616,
-        "dac": 0.03,
-        "def": 520,
-        "eff": 0,
-        "efr": 0,
-        "hp": 3385,
-        "spd": 112
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1412,
         "chc": 0.23,
@@ -20382,18 +17686,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 1056,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17516,
-        "dac": 0.03,
-        "def": 576,
-        "eff": 0.06,
-        "efr": 0,
-        "hp": 3806,
-        "spd": 108
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1316,
         "chc": 0.15,
@@ -20478,18 +17770,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 897,
-        "chc": 0.45,
-        "chd": 1.5,
-        "cp": 17620,
-        "dac": 0.03,
-        "def": 505,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4735,
-        "spd": 109
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1119,
         "chc": 0.45,
@@ -20577,18 +17857,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 433,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 15627,
-        "dac": 0.03,
-        "def": 569,
-        "eff": 0,
-        "efr": 0.25,
-        "hp": 4368,
-        "spd": 101
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 540,
         "chc": 0.15,
@@ -20668,18 +17936,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 520,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 15706,
-        "dac": 0.03,
-        "def": 559,
-        "eff": 0,
-        "efr": 0.3,
-        "hp": 3972,
-        "spd": 105
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 649,
         "chc": 0.15,
@@ -20749,18 +18005,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 1040,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 16656,
-        "dac": 0.03,
-        "def": 472,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4414,
-        "spd": 105
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1359,
         "chc": 0.23,
@@ -20838,18 +18082,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 680,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 15602,
-        "dac": 0.03,
-        "def": 534,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4187,
-        "spd": 107
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 849,
         "chc": 0.15,
@@ -20931,18 +18163,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 658,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17636,
-        "dac": 0.03,
-        "def": 523,
-        "eff": 0.06,
-        "efr": 0,
-        "hp": 5411,
-        "spd": 112
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 821,
         "chc": 0.15,
@@ -21015,18 +18235,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 775,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17455,
-        "dac": 0.03,
-        "def": 530,
-        "eff": 0,
-        "efr": 0,
-        "hp": 5551,
-        "spd": 102
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 966,
         "chc": 0.15,
@@ -21112,18 +18320,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 968,
-        "chc": 0.15,
-        "chd": 1.55,
-        "cp": 16221,
-        "dac": 0.03,
-        "def": 409,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4124,
-        "spd": 121
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1208,
         "chc": 0.15,
@@ -21201,18 +18397,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 762,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 14884,
-        "dac": 0.03,
-        "def": 469,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4171,
-        "spd": 104
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 951,
         "chc": 0.15,
@@ -21284,18 +18468,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 1082,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 16616,
-        "dac": 0.03,
-        "def": 520,
-        "eff": 0,
-        "efr": 0,
-        "hp": 3385,
-        "spd": 112
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1412,
         "chc": 0.23,
@@ -21380,18 +18552,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 906,
-        "chc": 0.27,
-        "chd": 1.6,
-        "cp": 15214,
-        "dac": 0.03,
-        "def": 506,
-        "eff": 0,
-        "efr": 0,
-        "hp": 3578,
-        "spd": 101
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1187,
         "chc": 0.27,
@@ -21470,18 +18630,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 896,
-        "chc": 0.19,
-        "chd": 1.5,
-        "cp": 17027,
-        "dac": 0.03,
-        "def": 418,
-        "eff": 0.25,
-        "efr": 0,
-        "hp": 4610,
-        "spd": 114
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1117,
         "chc": 0.27,
@@ -21553,18 +18701,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 968,
-        "chc": 0.15,
-        "chd": 1.55,
-        "cp": 16221,
-        "dac": 0.03,
-        "def": 409,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4124,
-        "spd": 121
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1208,
         "chc": 0.15,
@@ -21648,18 +18784,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 778,
-        "chc": 0.19,
-        "chd": 1.5,
-        "cp": 12452,
-        "dac": 0.03,
-        "def": 449,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4726,
-        "spd": 106
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 919,
         "chc": 0.15,
@@ -21735,18 +18859,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 1040,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 17043,
-        "dac": 0.03,
-        "def": 525,
-        "eff": 0,
-        "efr": 0,
-        "hp": 3899,
-        "spd": 110
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1359,
         "chc": 0.23,
@@ -21831,18 +18943,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 709,
-        "chc": 0.19,
-        "chd": 1.5,
-        "cp": 14482,
-        "dac": 0.03,
-        "def": 404,
-        "eff": 0.18,
-        "efr": 0,
-        "hp": 3513,
-        "spd": 120
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 885,
         "chc": 0.27,
@@ -21916,18 +19016,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 958,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 15046,
-        "dac": 0.03,
-        "def": 489,
-        "eff": 0,
-        "efr": 0,
-        "hp": 3128,
-        "spd": 109
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1252,
         "chc": 0.23,
@@ -22007,18 +19095,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 853,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16780,
-        "dac": 0.03,
-        "def": 520,
-        "eff": 0,
-        "efr": 0,
-        "hp": 5032,
-        "spd": 100
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1112,
         "chc": 0.15,
@@ -22104,18 +19180,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 433,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 14246,
-        "dac": 0.03,
-        "def": 556,
-        "eff": 0,
-        "efr": 0.12,
-        "hp": 3904,
-        "spd": 98
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 540,
         "chc": 0.15,
@@ -22195,18 +19259,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 520,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 14749,
-        "dac": 0.03,
-        "def": 508,
-        "eff": 0,
-        "efr": 0.18,
-        "hp": 3642,
-        "spd": 114
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 649,
         "chc": 0.15,
@@ -22277,18 +19329,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 767,
-        "chc": 0.19,
-        "chd": 1.5,
-        "cp": 16872,
-        "dac": 0.03,
-        "def": 511,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4896,
-        "spd": 109
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 957,
         "chc": 0.27,
@@ -22382,18 +19422,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 802,
-        "chc": 0.19,
-        "chd": 1.5,
-        "cp": 14771,
-        "dac": 0.03,
-        "def": 418,
-        "eff": 0,
-        "efr": 0,
-        "hp": 3899,
-        "spd": 114
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1000,
         "chc": 0.27,
@@ -22467,18 +19495,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 833,
-        "chc": 0.19,
-        "chd": 1.5,
-        "cp": 17128,
-        "dac": 0.03,
-        "def": 497,
-        "eff": 0.18,
-        "efr": 0,
-        "hp": 4253,
-        "spd": 115
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1039,
         "chc": 0.27,
@@ -22563,18 +19579,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 659,
-        "chc": 0.19,
-        "chd": 1.5,
-        "cp": 15751,
-        "dac": 0.03,
-        "def": 452,
-        "eff": 0.25,
-        "efr": 0,
-        "hp": 4078,
-        "spd": 117
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 822,
         "chc": 0.27,
@@ -22646,18 +19650,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 833,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 14244,
-        "dac": 0.03,
-        "def": 364,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4171,
-        "spd": 108
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1039,
         "chc": 0.23,
@@ -22737,18 +19729,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 804,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16999,
-        "dac": 0.03,
-        "def": 472,
-        "eff": 0.18,
-        "efr": 0,
-        "hp": 4542,
-        "spd": 115
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1003,
         "chc": 0.15,
@@ -22826,18 +19806,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 869,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 16537,
-        "dac": 0.03,
-        "def": 534,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4639,
-        "spd": 99
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1134,
         "chc": 0.23,
@@ -22909,18 +19877,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 704,
-        "chc": 0.27,
-        "chd": 1.6,
-        "cp": 14285,
-        "dac": 0.03,
-        "def": 424,
-        "eff": 0,
-        "efr": 0,
-        "hp": 3867,
-        "spd": 110
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 920,
         "chc": 0.27,
@@ -22993,18 +19949,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 857,
-        "chc": 0.19,
-        "chd": 1.5,
-        "cp": 15155,
-        "dac": 0.03,
-        "def": 415,
-        "eff": 0,
-        "efr": 0,
-        "hp": 3771,
-        "spd": 119
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1068,
         "chc": 0.27,
@@ -23082,18 +20026,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 833,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17561,
-        "dac": 0.03,
-        "def": 494,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4578,
-        "spd": 124
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1039,
         "chc": 0.15,
@@ -23165,18 +20097,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 636,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17444,
-        "dac": 0.03,
-        "def": 585,
-        "eff": 0,
-        "efr": 0,
-        "hp": 5838,
-        "spd": 95
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 794,
         "chc": 0.15,
@@ -23257,18 +20177,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 520,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 15706,
-        "dac": 0.03,
-        "def": 559,
-        "eff": 0,
-        "efr": 0.3,
-        "hp": 3972,
-        "spd": 105
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 649,
         "chc": 0.15,
@@ -23353,18 +20261,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 824,
-        "chc": 0.27,
-        "chd": 1.6,
-        "cp": 16356,
-        "dac": 0.03,
-        "def": 455,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4382,
-        "spd": 115
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1079,
         "chc": 0.27,
@@ -23458,18 +20354,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 687,
-        "chc": 0.27,
-        "chd": 1.5,
-        "cp": 14257,
-        "dac": 0.03,
-        "def": 390,
-        "eff": 0,
-        "efr": 0,
-        "hp": 3610,
-        "spd": 125
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 857,
         "chc": 0.35,
@@ -23545,18 +20429,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 709,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 15539,
-        "dac": 0.03,
-        "def": 497,
-        "eff": 0.06,
-        "efr": 0.18,
-        "hp": 3739,
-        "spd": 110
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 885,
         "chc": 0.15,
@@ -23628,18 +20500,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 983,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16567,
-        "dac": 0.03,
-        "def": 432,
-        "eff": 0,
-        "efr": 0,
-        "hp": 3964,
-        "spd": 124
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1283,
         "chc": 0.15,
@@ -23727,18 +20587,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 778,
-        "chc": 0.19,
-        "chd": 1.5,
-        "cp": 15662,
-        "dac": 0.03,
-        "def": 449,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4726,
-        "spd": 106
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 970,
         "chc": 0.27,
@@ -23813,18 +20661,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 738,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16154,
-        "dac": 0.03,
-        "def": 508,
-        "eff": 0.06,
-        "efr": 0.18,
-        "hp": 3867,
-        "spd": 112
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 921,
         "chc": 0.15,
@@ -23904,18 +20740,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 862,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16597,
-        "dac": 0.03,
-        "def": 393,
-        "eff": 0.06,
-        "efr": 0,
-        "hp": 4429,
-        "spd": 128
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1075,
         "chc": 0.15,
@@ -23985,18 +20809,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 833,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 14244,
-        "dac": 0.03,
-        "def": 364,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4171,
-        "spd": 108
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1039,
         "chc": 0.23,
@@ -24076,18 +20888,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 513,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 15694,
-        "dac": 0.03,
-        "def": 580,
-        "eff": 0.06,
-        "efr": 0,
-        "hp": 4253,
-        "spd": 106
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 640,
         "chc": 0.15,
@@ -24164,18 +20964,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 878,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 14513,
-        "dac": 0.03,
-        "def": 438,
-        "eff": 0,
-        "efr": 0,
-        "hp": 3899,
-        "spd": 101
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1144,
         "chc": 0.23,
@@ -24255,18 +21043,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 904,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16761,
-        "dac": 0.03,
-        "def": 460,
-        "eff": 0.18,
-        "efr": 0,
-        "hp": 4221,
-        "spd": 114
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1182,
         "chc": 0.15,
@@ -24343,18 +21119,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 960,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16768,
-        "dac": 0.03,
-        "def": 551,
-        "eff": 0.18,
-        "efr": 0,
-        "hp": 3642,
-        "spd": 106
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1197,
         "chc": 0.15,
@@ -24432,18 +21196,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 854,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16020,
-        "dac": 0.03,
-        "def": 479,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4850,
-        "spd": 100
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1119,
         "chc": 0.15,
@@ -24525,18 +21277,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 549,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 15239,
-        "dac": 0.03,
-        "def": 535,
-        "eff": 0,
-        "efr": 0,
-        "hp": 5098,
-        "spd": 91
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 685,
         "chc": 0.15,
@@ -24617,18 +21357,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 828,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 14130,
-        "dac": 0.03,
-        "def": 398,
-        "eff": 0,
-        "efr": 0,
-        "hp": 3642,
-        "spd": 111
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1081,
         "chc": 0.23,
@@ -24707,19 +21435,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 960,
-        "bonusMaxAtkPercent": 30,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16768,
-        "dac": 0.03,
-        "def": 551,
-        "eff": 0.18,
-        "efr": 0,
-        "hp": 3642,
-        "spd": 106
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1197,
         "bonusMaxAtkPercent": 30,
@@ -24798,18 +21513,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 897,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 16276,
-        "dac": 0.03,
-        "def": 390,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4285,
-        "spd": 125
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1119,
         "chc": 0.23,
@@ -24883,18 +21586,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 607,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 15175,
-        "dac": 0.03,
-        "def": 511,
-        "eff": 0,
-        "efr": 0.12,
-        "hp": 4640,
-        "spd": 95
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 758,
         "chc": 0.15,
@@ -24977,18 +21668,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 775,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17455,
-        "dac": 0.03,
-        "def": 530,
-        "eff": 0,
-        "efr": 0,
-        "hp": 5551,
-        "spd": 102
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 966,
         "chc": 0.15,
@@ -25065,18 +21744,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 556,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 15716,
-        "dac": 0.03,
-        "def": 528,
-        "eff": 0,
-        "efr": 0.18,
-        "hp": 3867,
-        "spd": 117
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 694,
         "chc": 0.15,
@@ -25175,18 +21842,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 921,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17105,
-        "dac": 0.03,
-        "def": 497,
-        "eff": 0,
-        "efr": 0,
-        "hp": 5165,
-        "spd": 102
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1208,
         "chc": 0.15,
@@ -25264,18 +21919,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 983,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 16165,
-        "dac": 0.03,
-        "def": 421,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4092,
-        "spd": 116
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1283,
         "chc": 0.23,
@@ -25347,18 +21990,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 778,
-        "chc": 0.19,
-        "chd": 1.5,
-        "cp": 16585,
-        "dac": 0.03,
-        "def": 486,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4221,
-        "spd": 122
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 970,
         "chc": 0.27,
@@ -25421,18 +22052,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 1056,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17516,
-        "dac": 0.03,
-        "def": 576,
-        "eff": 0.06,
-        "efr": 0,
-        "hp": 3806,
-        "spd": 108
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1316,
         "chc": 0.15,
@@ -25511,18 +22130,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 680,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 14181,
-        "dac": 0.03,
-        "def": 494,
-        "eff": 0.12,
-        "efr": 0.06,
-        "hp": 3224,
-        "spd": 106
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 848,
         "chc": 0.15,
@@ -25609,18 +22216,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 932,
-        "chc": 0.19,
-        "chd": 1.5,
-        "cp": 16840,
-        "dac": 0.03,
-        "def": 537,
-        "eff": 0,
-        "efr": 0,
-        "hp": 3825,
-        "spd": 114
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1161,
         "chc": 0.27,
@@ -25707,18 +22302,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 833,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 14244,
-        "dac": 0.03,
-        "def": 364,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4171,
-        "spd": 108
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1039,
         "chc": 0.23,
@@ -25792,18 +22375,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 804,
-        "chc": 0.27,
-        "chd": 1.5,
-        "cp": 16280,
-        "dac": 0.03,
-        "def": 412,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4028,
-        "spd": 132
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1003,
         "chc": 0.35,
@@ -25888,18 +22459,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 828,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 15696,
-        "dac": 0.03,
-        "def": 398,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4302,
-        "spd": 120
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1081,
         "chc": 0.23,
@@ -25973,18 +22532,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 762,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 14884,
-        "dac": 0.03,
-        "def": 469,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4171,
-        "spd": 104
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 951,
         "chc": 0.15,
@@ -26056,18 +22603,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 659,
-        "chc": 0.19,
-        "chd": 1.5,
-        "cp": 14516,
-        "dac": 0.03,
-        "def": 452,
-        "eff": 0,
-        "efr": 0,
-        "hp": 3739,
-        "spd": 117
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 822,
         "chc": 0.27,
@@ -26139,18 +22674,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 897,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17074,
-        "dac": 0.03,
-        "def": 505,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4735,
-        "spd": 109
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1119,
         "chc": 0.15,
@@ -26228,18 +22751,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 476,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 14786,
-        "dac": 0.03,
-        "def": 556,
-        "eff": 0.06,
-        "efr": 0,
-        "hp": 4028,
-        "spd": 104
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 594,
         "chc": 0.15,
@@ -26327,18 +22838,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 853,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16414,
-        "dac": 0.03,
-        "def": 387,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4478,
-        "spd": 129
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1112,
         "chc": 0.15,
@@ -26418,18 +22917,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 804,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16999,
-        "dac": 0.03,
-        "def": 472,
-        "eff": 0.18,
-        "efr": 0,
-        "hp": 4542,
-        "spd": 115
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1003,
         "chc": 0.15,
@@ -26499,18 +22986,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 833,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 15684,
-        "dac": 0.03,
-        "def": 446,
-        "eff": 0.18,
-        "efr": 0,
-        "hp": 3996,
-        "spd": 111
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1088,
         "chc": 0.15,
@@ -26596,18 +23071,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 498,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16093,
-        "dac": 0.03,
-        "def": 610,
-        "eff": 0,
-        "efr": 0.12,
-        "hp": 4359,
-        "spd": 102
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 621,
         "chc": 0.15,
@@ -26699,18 +23162,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 804,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16999,
-        "dac": 0.03,
-        "def": 472,
-        "eff": 0.18,
-        "efr": 0,
-        "hp": 4542,
-        "spd": 115
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1003,
         "chc": 0.15,
@@ -26788,18 +23239,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 889,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 15797,
-        "dac": 0.03,
-        "def": 528,
-        "eff": 0.18,
-        "efr": 0,
-        "hp": 3449,
-        "spd": 105
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1109,
         "chc": 0.15,
@@ -26892,18 +23331,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 828,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 14130,
-        "dac": 0.03,
-        "def": 398,
-        "eff": 0,
-        "efr": 0,
-        "hp": 3642,
-        "spd": 111
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1081,
         "chc": 0.23,
@@ -26977,18 +23404,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 658,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16303,
-        "dac": 0.03,
-        "def": 535,
-        "eff": 0,
-        "efr": 0.12,
-        "hp": 4991,
-        "spd": 97
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 821,
         "chc": 0.15,
@@ -27067,18 +23482,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 1082,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 16616,
-        "dac": 0.03,
-        "def": 520,
-        "eff": 0,
-        "efr": 0,
-        "hp": 3385,
-        "spd": 112
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1412,
         "chc": 0.23,
@@ -27158,18 +23561,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 498,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16093,
-        "dac": 0.03,
-        "def": 610,
-        "eff": 0,
-        "efr": 0.12,
-        "hp": 4359,
-        "spd": 102
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 621,
         "chc": 0.15,
@@ -27275,18 +23666,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 797,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16999,
-        "dac": 0.03,
-        "def": 492,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4536,
-        "spd": 120
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 993,
         "chc": 0.15,
@@ -27356,18 +23735,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 833,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17828,
-        "dac": 0.03,
-        "def": 542,
-        "eff": 0.06,
-        "efr": 0.18,
-        "hp": 4221,
-        "spd": 115
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1039,
         "chc": 0.15,
@@ -27446,18 +23813,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 789,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17319,
-        "dac": 0.03,
-        "def": 514,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4735,
-        "spd": 117
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 984,
         "chc": 0.15,
@@ -27529,18 +23884,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 1016,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 16394,
-        "dac": 0.03,
-        "def": 469,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4092,
-        "spd": 109
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1327,
         "chc": 0.23,
@@ -27617,18 +23960,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 923,
-        "chc": 0.33,
-        "chd": 1.5,
-        "cp": 15128,
-        "dac": 0.03,
-        "def": 398,
-        "eff": 0,
-        "efr": 0,
-        "hp": 3642,
-        "spd": 116
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1199,
         "chc": 0.33,
@@ -27710,18 +24041,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 556,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 15716,
-        "dac": 0.03,
-        "def": 528,
-        "eff": 0,
-        "efr": 0.18,
-        "hp": 3867,
-        "spd": 117
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 694,
         "chc": 0.15,
@@ -27804,18 +24123,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 845,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16549,
-        "dac": 0.03,
-        "def": 418,
-        "eff": 0,
-        "efr": 0,
-        "hp": 5010,
-        "spd": 115
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1054,
         "chc": 0.15,
@@ -27893,18 +24200,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 857,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 15517,
-        "dac": 0.03,
-        "def": 432,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4271,
-        "spd": 110
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1068,
         "chc": 0.23,
@@ -27976,18 +24271,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 797,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16999,
-        "dac": 0.03,
-        "def": 492,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4536,
-        "spd": 120
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 993,
         "chc": 0.15,
@@ -28049,18 +24332,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 976,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16391,
-        "dac": 0.03,
-        "def": 551,
-        "eff": 0.06,
-        "efr": 0,
-        "hp": 3601,
-        "spd": 106
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1218,
         "chc": 0.15,
@@ -28131,18 +24402,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 904,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16761,
-        "dac": 0.03,
-        "def": 460,
-        "eff": 0.18,
-        "efr": 0,
-        "hp": 4221,
-        "spd": 114
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1182,
         "chc": 0.15,
@@ -28227,19 +24486,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 853,
-        "bonusMaxAtkPercent": 30,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16780,
-        "dac": 0.03,
-        "def": 520,
-        "eff": 0,
-        "efr": 0,
-        "hp": 5032,
-        "spd": 100
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1112,
         "bonusMaxAtkPercent": 30,
@@ -28332,18 +24578,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 828,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 15784,
-        "dac": 0.03,
-        "def": 398,
-        "eff": 0.2,
-        "efr": 0,
-        "hp": 4137,
-        "spd": 116
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1081,
         "chc": 0.23,
@@ -28423,18 +24657,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 976,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16391,
-        "dac": 0.03,
-        "def": 551,
-        "eff": 0.06,
-        "efr": 0,
-        "hp": 3601,
-        "spd": 106
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1218,
         "chc": 0.15,
@@ -28527,18 +24749,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 984,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 16320,
-        "dac": 0.03,
-        "def": 381,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4735,
-        "spd": 113
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1228,
         "chc": 0.23,
@@ -28609,18 +24819,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 984,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 16320,
-        "dac": 0.03,
-        "def": 381,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4735,
-        "spd": 113
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1228,
         "chc": 0.23,
@@ -28705,18 +24903,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 549,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16425,
-        "dac": 0.03,
-        "def": 535,
-        "eff": 0.25,
-        "efr": 0,
-        "hp": 5098,
-        "spd": 97
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 685,
         "chc": 0.15,
@@ -28797,18 +24983,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 713,
-        "chc": 0.19,
-        "chd": 1.5,
-        "cp": 15828,
-        "dac": 0.03,
-        "def": 491,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4607,
-        "spd": 107
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 889,
         "chc": 0.27,
@@ -28894,18 +25068,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 945,
-        "chc": 0.19,
-        "chd": 1.5,
-        "cp": 16925,
-        "dac": 0.03,
-        "def": 446,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4414,
-        "spd": 119
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1177,
         "chc": 0.27,
@@ -28975,18 +25137,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 513,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 15694,
-        "dac": 0.03,
-        "def": 580,
-        "eff": 0.06,
-        "efr": 0,
-        "hp": 4253,
-        "spd": 106
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 640,
         "chc": 0.15,
@@ -29071,18 +25221,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 852,
-        "chc": 0.19,
-        "chd": 1.5,
-        "cp": 16679,
-        "dac": 0.03,
-        "def": 483,
-        "eff": 0.18,
-        "efr": 0,
-        "hp": 4225,
-        "spd": 111
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1063,
         "chc": 0.27,
@@ -29154,18 +25292,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 833,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17561,
-        "dac": 0.03,
-        "def": 494,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4578,
-        "spd": 124
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1039,
         "chc": 0.15,
@@ -29237,18 +25363,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 462,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 15120,
-        "dac": 0.03,
-        "def": 598,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4326,
-        "spd": 98
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 576,
         "chc": 0.15,
@@ -29319,18 +25433,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 520,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 15706,
-        "dac": 0.03,
-        "def": 559,
-        "eff": 0,
-        "efr": 0.3,
-        "hp": 3972,
-        "spd": 105
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 649,
         "chc": 0.15,
@@ -29415,18 +25517,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 984,
-        "chc": 0.23,
-        "chd": 1.55,
-        "cp": 16715,
-        "dac": 0.03,
-        "def": 446,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4607,
-        "spd": 109
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1228,
         "chc": 0.23,
@@ -29513,18 +25603,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 910,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 15469,
-        "dac": 0.03,
-        "def": 418,
-        "eff": 0,
-        "efr": 0,
-        "hp": 3739,
-        "spd": 121
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1188,
         "chc": 0.15,
@@ -29596,18 +25674,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 960,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16768,
-        "dac": 0.03,
-        "def": 551,
-        "eff": 0.18,
-        "efr": 0,
-        "hp": 3642,
-        "spd": 106
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1197,
         "chc": 0.15,
@@ -29685,18 +25751,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 534,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16923,
-        "dac": 0.03,
-        "def": 603,
-        "eff": 0.35,
-        "efr": 0.06,
-        "hp": 4607,
-        "spd": 95
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 667,
         "chc": 0.15,
@@ -29776,18 +25830,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 520,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 14749,
-        "dac": 0.03,
-        "def": 508,
-        "eff": 0,
-        "efr": 0.18,
-        "hp": 3642,
-        "spd": 114
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 649,
         "chc": 0.15,
@@ -29865,18 +25907,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 945,
-        "chc": 0.19,
-        "chd": 1.5,
-        "cp": 16925,
-        "dac": 0.03,
-        "def": 446,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4414,
-        "spd": 119
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1177,
         "chc": 0.27,
@@ -29956,18 +25986,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 833,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17828,
-        "dac": 0.03,
-        "def": 542,
-        "eff": 0.06,
-        "efr": 0.18,
-        "hp": 4221,
-        "spd": 115
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1039,
         "chc": 0.15,
@@ -30053,18 +26071,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 433,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 14246,
-        "dac": 0.03,
-        "def": 556,
-        "eff": 0,
-        "efr": 0.12,
-        "hp": 3904,
-        "spd": 98
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 540,
         "chc": 0.15,
@@ -30151,18 +26157,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 984,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 16320,
-        "dac": 0.03,
-        "def": 381,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4735,
-        "spd": 113
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1228,
         "chc": 0.23,
@@ -30249,18 +26243,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 960,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16768,
-        "dac": 0.03,
-        "def": 551,
-        "eff": 0.18,
-        "efr": 0,
-        "hp": 3642,
-        "spd": 106
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1197,
         "chc": 0.15,
@@ -30345,18 +26327,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 928,
-        "chc": 0.19,
-        "chd": 1.5,
-        "cp": 16236,
-        "dac": 0.03,
-        "def": 429,
-        "eff": 0,
-        "efr": 0,
-        "hp": 3996,
-        "spd": 122
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1158,
         "chc": 0.27,
@@ -30435,18 +26405,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 775,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17455,
-        "dac": 0.03,
-        "def": 530,
-        "eff": 0,
-        "efr": 0,
-        "hp": 5551,
-        "spd": 102
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 966,
         "chc": 0.15,
@@ -30529,18 +26487,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 984,
-        "chc": 0.23,
-        "chd": 1.55,
-        "cp": 16715,
-        "dac": 0.03,
-        "def": 446,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4607,
-        "spd": 109
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1228,
         "chc": 0.23,
@@ -30627,18 +26573,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 897,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17074,
-        "dac": 0.03,
-        "def": 505,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4735,
-        "spd": 109
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1119,
         "chc": 0.15,
@@ -30707,18 +26641,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 767,
-        "chc": 0.49,
-        "chd": 1.5,
-        "cp": 17339,
-        "dac": 0.03,
-        "def": 511,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4896,
-        "spd": 109
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 957,
         "chc": 0.57,
@@ -30805,18 +26727,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 892,
-        "chc": 0.23,
-        "chd": 1.55,
-        "cp": 15162,
-        "dac": 0.03,
-        "def": 398,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4137,
-        "spd": 111
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1159,
         "chc": 0.23,
@@ -30896,19 +26806,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 804,
-        "bonusMaxAtkPercent": 50,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16999,
-        "dac": 0.03,
-        "def": 472,
-        "eff": 0.18,
-        "efr": 0,
-        "hp": 4542,
-        "spd": 115
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1003,
         "bonusMaxAtkPercent": 50,
@@ -30986,18 +26883,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 809,
-        "chc": 0.19,
-        "chd": 1.5,
-        "cp": 15374,
-        "dac": 0.03,
-        "def": 401,
-        "eff": 0.12,
-        "efr": 0,
-        "hp": 4060,
-        "spd": 117
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1010,
         "chc": 0.27,
@@ -31076,18 +26961,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 897,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 15204,
-        "dac": 0.03,
-        "def": 525,
-        "eff": 0.06,
-        "efr": 0,
-        "hp": 3397,
-        "spd": 103
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1119,
         "chc": 0.15,
@@ -31159,18 +27032,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 833,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 14244,
-        "dac": 0.03,
-        "def": 364,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4171,
-        "spd": 108
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1039,
         "chc": 0.23,
@@ -31251,18 +27112,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 848,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16735,
-        "dac": 0.03,
-        "def": 429,
-        "eff": 0.3,
-        "efr": 0,
-        "hp": 4414,
-        "spd": 114
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1057,
         "chc": 0.15,
@@ -31324,18 +27173,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 1040,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 17043,
-        "dac": 0.03,
-        "def": 525,
-        "eff": 0,
-        "efr": 0,
-        "hp": 3899,
-        "spd": 110
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1359,
         "chc": 0.23,
@@ -31412,18 +27249,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 848,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16735,
-        "dac": 0.03,
-        "def": 429,
-        "eff": 0.3,
-        "efr": 0,
-        "hp": 4414,
-        "spd": 114
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1057,
         "chc": 0.15,
@@ -31501,18 +27326,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 833,
-        "chc": 0.19,
-        "chd": 1.5,
-        "cp": 17128,
-        "dac": 0.03,
-        "def": 497,
-        "eff": 0.18,
-        "efr": 0,
-        "hp": 4253,
-        "spd": 115
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1039,
         "chc": 0.27,
@@ -31600,18 +27413,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 878,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 14513,
-        "dac": 0.03,
-        "def": 438,
-        "eff": 0,
-        "efr": 0,
-        "hp": 3899,
-        "spd": 101
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1144,
         "chc": 0.23,
@@ -31683,18 +27484,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 724,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 14673,
-        "dac": 0.03,
-        "def": 404,
-        "eff": 0.3,
-        "efr": 0,
-        "hp": 3899,
-        "spd": 109
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 903,
         "chc": 0.15,
@@ -31774,18 +27563,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 767,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 15700,
-        "dac": 0.03,
-        "def": 525,
-        "eff": 0.12,
-        "efr": 0.06,
-        "hp": 3481,
-        "spd": 111
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 957,
         "chc": 0.15,
@@ -31876,18 +27653,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 762,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 14884,
-        "dac": 0.03,
-        "def": 469,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4171,
-        "spd": 104
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 951,
         "chc": 0.15,
@@ -31959,18 +27724,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 675,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 14902,
-        "dac": 0.03,
-        "def": 497,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4902,
-        "spd": 90
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 842,
         "chc": 0.15,
@@ -32044,18 +27797,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 809,
-        "chc": 0.19,
-        "chd": 1.5,
-        "cp": 15374,
-        "dac": 0.03,
-        "def": 401,
-        "eff": 0.12,
-        "efr": 0,
-        "hp": 4060,
-        "spd": 117
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1010,
         "chc": 0.27,
@@ -32133,18 +27874,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 1040,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 17043,
-        "dac": 0.03,
-        "def": 525,
-        "eff": 0,
-        "efr": 0,
-        "hp": 3899,
-        "spd": 110
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1359,
         "chc": 0.23,
@@ -32229,18 +27958,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 884,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17433,
-        "dac": 0.03,
-        "def": 511,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4370,
-        "spd": 120
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1102,
         "chc": 0.15,
@@ -32310,18 +28027,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 673,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 14352,
-        "dac": 0.03,
-        "def": 477,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4171,
-        "spd": 100
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 839,
         "chc": 0.15,
@@ -32394,18 +28099,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 984,
-        "chc": 0.19,
-        "chd": 1.5,
-        "cp": 16949,
-        "dac": 0.03,
-        "def": 534,
-        "eff": 0,
-        "efr": 0,
-        "hp": 3481,
-        "spd": 119
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1228,
         "chc": 0.27,
@@ -32489,18 +28182,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 983,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 16165,
-        "dac": 0.03,
-        "def": 421,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4092,
-        "spd": 116
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1283,
         "chc": 0.23,
@@ -32569,18 +28250,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 622,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16318,
-        "dac": 0.03,
-        "def": 578,
-        "eff": 0,
-        "efr": 0.06,
-        "hp": 4794,
-        "spd": 98
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 776,
         "chc": 0.15,
@@ -32675,18 +28344,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 984,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 16320,
-        "dac": 0.03,
-        "def": 381,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4735,
-        "spd": 113
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1228,
         "chc": 0.23,
@@ -32771,18 +28428,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 658,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17438,
-        "dac": 0.03,
-        "def": 523,
-        "eff": 0.06,
-        "efr": 0,
-        "hp": 5375,
-        "spd": 110
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 821,
         "chc": 0.15,
@@ -32869,18 +28514,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 607,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16729,
-        "dac": 0.03,
-        "def": 511,
-        "eff": 0,
-        "efr": 0.27,
-        "hp": 5429,
-        "spd": 95
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 758,
         "chc": 0.15,
@@ -32968,18 +28601,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 797,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16999,
-        "dac": 0.03,
-        "def": 492,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4536,
-        "spd": 120
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 993,
         "chc": 0.15,
@@ -33049,18 +28670,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 789,
-        "chc": 0.45,
-        "chd": 1.5,
-        "cp": 17835,
-        "dac": 0.03,
-        "def": 514,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4735,
-        "spd": 117
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 984,
         "chc": 0.45,
@@ -33141,18 +28750,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 828,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 15049,
-        "dac": 0.03,
-        "def": 398,
-        "eff": 0.2,
-        "efr": 0,
-        "hp": 3642,
-        "spd": 116
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1081,
         "chc": 0.23,
@@ -33232,18 +28829,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 910,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 15469,
-        "dac": 0.03,
-        "def": 418,
-        "eff": 0,
-        "efr": 0,
-        "hp": 3739,
-        "spd": 121
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1188,
         "chc": 0.15,
@@ -33321,18 +28906,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 804,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 15440,
-        "dac": 0.03,
-        "def": 511,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4349,
-        "spd": 97
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1049,
         "chc": 0.23,
@@ -33419,18 +28992,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 789,
-        "chc": 0.27,
-        "chd": 1.6,
-        "cp": 15182,
-        "dac": 0.03,
-        "def": 424,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4219,
-        "spd": 110
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1026,
         "chc": 0.27,
@@ -33502,18 +29063,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 983,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 16165,
-        "dac": 0.03,
-        "def": 421,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4092,
-        "spd": 116
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1283,
         "chc": 0.23,
@@ -33601,18 +29150,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 984,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 16320,
-        "dac": 0.03,
-        "def": 381,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4735,
-        "spd": 113
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1228,
         "chc": 0.23,
@@ -33690,18 +29227,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 984,
-        "chc": 0.19,
-        "chd": 1.5,
-        "cp": 16949,
-        "dac": 0.03,
-        "def": 534,
-        "eff": 0,
-        "efr": 0,
-        "hp": 3481,
-        "spd": 119
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1228,
         "chc": 0.27,
@@ -33778,18 +29303,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 769,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 14649,
-        "dac": 0.03,
-        "def": 429,
-        "eff": 0.18,
-        "efr": 0,
-        "hp": 3739,
-        "spd": 109
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1005,
         "chc": 0.15,
@@ -33869,18 +29382,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 746,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 15897,
-        "dac": 0.03,
-        "def": 455,
-        "eff": 0.18,
-        "efr": 0,
-        "hp": 4285,
-        "spd": 112
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 930,
         "chc": 0.15,
@@ -33966,18 +29467,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 818,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16295,
-        "dac": 0.03,
-        "def": 491,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4138,
-        "spd": 117
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1021,
         "chc": 0.15,
@@ -34055,18 +29544,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 778,
-        "chc": 0.19,
-        "chd": 1.5,
-        "cp": 15662,
-        "dac": 0.03,
-        "def": 449,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4726,
-        "spd": 106
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 970,
         "chc": 0.27,
@@ -34154,18 +29631,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 833,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16593,
-        "dac": 0.03,
-        "def": 446,
-        "eff": 0.48,
-        "efr": 0,
-        "hp": 3996,
-        "spd": 111
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1088,
         "chc": 0.15,
@@ -34236,18 +29701,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 778,
-        "chc": 0.19,
-        "chd": 1.5,
-        "cp": 12452,
-        "dac": 0.03,
-        "def": 449,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4726,
-        "spd": 106
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1089,
         "chc": 0.23,
@@ -34302,18 +29755,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 884,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17433,
-        "dac": 0.03,
-        "def": 511,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4370,
-        "spd": 120
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1102,
         "chc": 0.15,
@@ -34383,18 +29824,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 484,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 14745,
-        "dac": 0.03,
-        "def": 534,
-        "eff": 0,
-        "efr": 0.3,
-        "hp": 3741,
-        "spd": 103
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 603,
         "chc": 0.15,
@@ -34472,18 +29901,6 @@
     },
     "attribute": "light",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 564,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 15185,
-        "dac": 0.03,
-        "def": 480,
-        "eff": 0.06,
-        "efr": 0,
-        "hp": 4709,
-        "spd": 105
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 703,
         "chc": 0.15,
@@ -34554,18 +29971,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 498,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16093,
-        "dac": 0.03,
-        "def": 610,
-        "eff": 0,
-        "efr": 0.12,
-        "hp": 4359,
-        "spd": 102
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 621,
         "chc": 0.15,
@@ -34649,18 +30054,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 984,
-        "chc": 0.23,
-        "chd": 1.55,
-        "cp": 16715,
-        "dac": 0.03,
-        "def": 446,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4607,
-        "spd": 109
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1228,
         "chc": 0.23,
@@ -34745,18 +30138,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 716,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17286,
-        "dac": 0.03,
-        "def": 559,
-        "eff": 0,
-        "efr": 0,
-        "hp": 5446,
-        "spd": 100
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 894,
         "chc": 0.15,
@@ -34849,18 +30230,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 928,
-        "chc": 0.23,
-        "chd": 1.5,
-        "cp": 16552,
-        "dac": 0.03,
-        "def": 446,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4536,
-        "spd": 112
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1158,
         "chc": 0.23,
@@ -34937,18 +30306,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 945,
-        "chc": 0.19,
-        "chd": 1.5,
-        "cp": 16925,
-        "dac": 0.03,
-        "def": 446,
-        "eff": 0,
-        "efr": 0,
-        "hp": 4414,
-        "spd": 119
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1177,
         "chc": 0.27,
@@ -35025,18 +30382,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 936,
-        "chc": 0.15,
-        "chd": 1.6,
-        "cp": 16212,
-        "dac": 0.03,
-        "def": 590,
-        "eff": 0.06,
-        "efr": 0,
-        "hp": 3479,
-        "spd": 101
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1168,
         "chc": 0.15,
@@ -35116,18 +30461,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 833,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17828,
-        "dac": 0.03,
-        "def": 542,
-        "eff": 0.06,
-        "efr": 0.18,
-        "hp": 4221,
-        "spd": 115
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1039,
         "chc": 0.15,
@@ -35207,18 +30540,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 929,
-        "chc": 0.19,
-        "chd": 1.5,
-        "cp": 16134,
-        "dac": 0.03,
-        "def": 506,
-        "eff": 0.18,
-        "efr": 0,
-        "hp": 3771,
-        "spd": 104
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1159,
         "chc": 0.27,
@@ -35297,18 +30618,6 @@
     },
     "attribute": "dark",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 1007,
-        "chc": 0.19,
-        "chd": 1.5,
-        "cp": 17217,
-        "dac": 0.03,
-        "def": 525,
-        "eff": 0.18,
-        "efr": 0,
-        "hp": 3996,
-        "spd": 106
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1255,
         "chc": 0.27,
@@ -35388,18 +30697,6 @@
     },
     "attribute": "wind",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 982,
-        "chc": 0.27,
-        "chd": 1.6,
-        "cp": 16212,
-        "dac": 0.03,
-        "def": 525,
-        "eff": 0,
-        "efr": 0,
-        "hp": 3771,
-        "spd": 103
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1286,
         "chc": 0.27,
@@ -35469,18 +30766,6 @@
     },
     "attribute": "ice",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 658,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 17438,
-        "dac": 0.03,
-        "def": 523,
-        "eff": 0.06,
-        "efr": 0,
-        "hp": 5375,
-        "spd": 110
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 821,
         "chc": 0.15,
@@ -35562,18 +30847,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 629,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 15958,
-        "dac": 0.03,
-        "def": 511,
-        "eff": 0.3,
-        "efr": 0,
-        "hp": 3840,
-        "spd": 114
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 785,
         "chc": 0.15,
@@ -35643,18 +30916,6 @@
     },
     "attribute": "fire",
     "calculatedStatus": {
-      "lv50FiveStarFullyAwakened": {
-        "atk": 848,
-        "chc": 0.15,
-        "chd": 1.5,
-        "cp": 16735,
-        "dac": 0.03,
-        "def": 429,
-        "eff": 0.3,
-        "efr": 0,
-        "hp": 4414,
-        "spd": 114
-      },
       "lv60SixStarFullyAwakened": {
         "atk": 1057,
         "chc": 0.15,
@@ -35714,5 +30975,91 @@
       }
     },
     "zodiac": "goat"
+  },
+  "Psyche": {
+    "_id": "psyche",
+    "assets": {
+      "icon": "",
+      "image": "https://static-pubcomm.onstove.com/event/live/epic7/guide/images/hero/c2188_s.png",
+      "thumbnail": "https://static-pubcomm.onstove.com/event/live/epic7/guide/images/hero/c2188_l.png"
+    },
+    "attribute": "aether",
+    "calculatedStatus": {
+      "lv60SixStarFullyAwakened": {
+        "atk": 794,
+        "hp": 7332,
+        "def": 767,
+        "spd": 95,
+        "chc": 0.15,
+        "chd": 1.5,
+        "eff": 0,
+        "efr": 0,
+        "dac": 0.03,
+        "cp": 22291
+      }
+    },
+    "code": "c2188",
+    "ex_equip": [],
+    "name": "Psyche",
+    "rarity": 5,
+    "role": "knight",
+    "self_devotion": {
+      "type": "att_rate",
+      "grades": {
+        "B": 0.06,
+        "A": 0.09,
+        "S": 0.12,
+        "SS": 0.15,
+        "SSS": 0.18
+      }
+    },
+    "skills": {
+      "S1": {
+        "hitTypes": [
+          "normal",
+          "crit",
+          "crushing",
+          "miss"
+        ],
+        "options": [],
+        "rate": 1.2,
+        "pow": 0.9,
+        "targets": 3,
+        "selfHpScaling": 0,
+        "selfAtkScaling": 0,
+        "selfDefScaling": 1.3,
+        "selfSpdScaling": 0,
+        "extraSelfHpScaling": 0,
+        "extraSelfDefScaling": 0,
+        "extraSelfAtkScaling": 0,
+        "cdmgIncrease": 0,
+        "penetration": 0
+      },
+      "S2": {
+        "hitTypes": [
+          "normal",
+          "crit",
+          "crushing",
+          "miss"
+        ],
+        "options": [],
+        "rate": 0.6,
+        "pow": 0.9,
+        "targets": 3,
+        "selfHpScaling": 0,
+        "selfAtkScaling": 0,
+        "selfDefScaling": 0.8,
+        "selfSpdScaling": 0,
+        "extraSelfHpScaling": 0,
+        "extraSelfDefScaling": 0,
+        "extraSelfAtkScaling": 0,
+        "cdmgIncrease": 0,
+        "penetration": 0.7
+      },
+      "S3": {
+        "hitTypes": [],
+        "options": []
+      }
+    }
   }
 }

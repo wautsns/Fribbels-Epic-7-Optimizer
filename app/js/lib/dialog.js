@@ -432,16 +432,6 @@ module.exports = {
                                         ${getEeEnhanceHtml(hero, ee)}
                                     </select>
                                 </div>
-
-                                <div class="horizontalLineWithMoreSpace"></div>
-
-                                <div class="editGearFormRow">
-                                    <div class="editGearStatLabel" data-t>${i18next.t("Stars")}</div>
-
-                                    <select id="editStars" class="editGearStatSelect">
-                                        ${getStarsHtml(hero, heroInfo)}
-                                    </select>
-                                </div>
                             </div>
 
                             <div class="editGearFormVertical"></div>
@@ -571,7 +561,6 @@ module.exports = {
                     const artifactLevel = $('#editArtifactLevel').val();
                     const imprintNumber = $('#editImprint').val();
                     const eeNumber = $('#editEe').val()
-                    const stars = $('#editStars').val()
 
                     const editedHero = {
                         attack: parseInt(document.getElementById('editHeroBonusAttack').value),
@@ -606,7 +595,7 @@ module.exports = {
                         artifactLevel: artifactLevel,
                         imprintNumber: imprintNumber,
                         eeNumber: eeNumber,
-                        stars: stars,
+                        stars: 6,
                         ee: ee,
                         heroInfo: heroInfo
                     }
@@ -1462,14 +1451,6 @@ function getImprintHtml(hero, heroInfo) {
     // <div class="editEeStatLabel">${displayText}</div>
     return html;
 }
-
-function getStarsHtml(hero, heroInfo) {
-    var html = `<option value=6>${i18next.t("6 stars max awaken")}</option>
-                <option value=5 ${hero.stars == 5 ? "selected" : ""}>${i18next.t("5 stars max awaken")}</option>`;
-
-    return html;
-}
-
 
 function getEquippedHtml(item, heroes) {
     var html = `<option value="None">${i18next.t("Nobody")}</option>`;

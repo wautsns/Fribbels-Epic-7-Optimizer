@@ -385,7 +385,6 @@ module.exports = {
 
         const status = heroesByName[name].calculatedStatus;
         return {
-            lv50FiveStarFullyAwakened: baseToStatObj(status.lv50FiveStarFullyAwakened),
             lv60SixStarFullyAwakened: baseToStatObj(status.lv60SixStarFullyAwakened),
             skills: {
                 S1: heroesByName[name].skills.S1.options,
@@ -393,15 +392,6 @@ module.exports = {
                 S3: heroesByName[name].skills.S3.options
             }
         }
-    },
-
-    getBaseStatsByStars: (name, stars) => {
-        const baseStats = module.exports.getBaseStatsByName(name);
-
-        if (stars == 5) {
-            return baseStats.lv50FiveStarFullyAwakened;
-        }
-        return baseStats.lv60SixStarFullyAwakened;
     },
 }
 

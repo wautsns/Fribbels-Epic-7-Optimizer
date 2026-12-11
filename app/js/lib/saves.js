@@ -212,7 +212,6 @@ module.exports = {
 
             const status = euglmomorainData.calculatedStatus;
             var euglmomorainBaseStats = {
-                lv50FiveStarFullyAwakened: baseToStatObj(status.lv50FiveStarFullyAwakened),
                 lv60SixStarFullyAwakened: baseToStatObj(status.lv60SixStarFullyAwakened)
             }
 
@@ -343,29 +342,6 @@ global.euglmomorainData = {
         "dac": 0.05,
         "eff": 0,
         "efr": 0
-      },
-      "lv50FiveStarFullyAwakened": {
-        "cp": 10755,
-        "atk": 433,
-        "hp": 3904,
-        "spd": 94,
-        "def": 556,
-        "chc": 0.15,
-        "chd": 1.5,
-        "dac": 0.05,
-        "eff": 0,
-        "efr": 0,
-        "bonusMaxAtkPercent": 0,
-        "bonusMaxDefPercent": 0,
-        "bonusMaxHpPercent": 0,
-        "overrideAtk": 0,
-        "overrideHp": 4231,
-        "overrideDef": 0,
-        "overrideAdditionalCr": 0,
-        "overrideAdditionalCd": 0,
-        "overrideAdditionalSpd": 0,
-        "overrideAdditionalEff": 0,
-        "overrideAdditionalRes": 0.4
       },
       "lv60SixStarNoAwaken": {
         "cp": 11520,

@@ -720,7 +720,7 @@ async function drawPreview(item) {
 
     } else {
         // baseStats = (await Api.getHeroById(item.equippedById, true)).baseStats;
-        baseStats = HeroData.getBaseStatsByStars(item.equippedByName, true, 6);
+        baseStats = HeroData.getBaseStatsByName(item.equippedByName).lv60SixStarFullyAwakened;
     }
 
     // TODO ADD STAT SELECTOR

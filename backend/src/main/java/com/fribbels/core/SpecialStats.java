@@ -5,7 +5,7 @@ import org.apache.commons.lang3.StringUtils;
 
 public class SpecialStats {
 
-    public static HeroStats setScBonusStats(final HeroStats hero, final int stars) {
+    public static HeroStats setScBonusStats(final HeroStats hero) {
 //        if (StringUtils.equals("Eaton", hero.getName())) {
 //            hero.setBonusMaxHpPercent(20);
 //
@@ -67,10 +67,6 @@ public class SpecialStats {
             if (hero.bonusStats.overrideAdditionalRes != 0) {
                 hero.setRes(hero.getRes() + hero.bonusStats.overrideAdditionalRes);
             }
-        }
-
-        if (stars == 5) {
-            return setScBonusStatsFiveStar(hero);
         }
 
         return setScBonusStatsSixStar(hero);
@@ -184,123 +180,6 @@ public class SpecialStats {
 //
 //        if (StringUtils.equals("Muse Rima", hero.getName())) {
 //            hero.setHp(5120); // 4273 * (1.00 + 0.1) + (60*3 + 80*3)
-//            hero.setEff(hero.getEff() + 25);
-//
-//            return hero;
-//        }
-
-        return hero;
-    }
-
-    public static HeroStats setScBonusStatsFiveStar(final HeroStats hero) {
-
-//        if (StringUtils.equals("Angelic Montmorancy", hero.getName())) {
-//            hero.setRes(hero.getRes() + 40);
-//            hero.setHp(4231); // 3270 * (1.09 + 0.1) + (60*3 + 80*2)
-//
-//            return hero;
-//        }
-
-//        if (StringUtils.equals("Captain Rikoris", hero.getName())) {
-//            hero.setHp(4915); // 3720* (1.03 + 0.2) + (60*3 + 80*2)
-//            hero.setEff(hero.getEff() + 10);
-//            hero.setDef(536); // 443 * (1.06 + 0.15)
-//
-//            return hero;
-//        }
-//
-//        if (StringUtils.equals("Chaos Inquisitor", hero.getName())) {
-//            hero.setHp(4467); // 3752 * (1.0 + 0.1) + (60*3 + 80*2)
-//            hero.setEff(hero.getEff() + 25);
-//
-//            return hero;
-//        }
-//
-//        if (StringUtils.equals("Chaos Sect Axe", hero.getName())) {
-//            hero.setHp(4788); // 3559 * (1.0 + 0.25) + (60*3 + 80*2)
-//            hero.setDef(503); // 438 * (1.0 + 0.15)
-//            hero.setCr(hero.getCr() + 5);
-//
-//            return hero;
-//        }
-//
-//        if (StringUtils.equals("Commander Lorina", hero.getName())) {
-//            hero.setAtk(891); // 677 * (1.12 + 0.02) + (20*3 + 30*2)
-//            hero.setCd(hero.getCd() + 2);
-//
-//            return hero;
-//        }
-//
-//        if (StringUtils.equals("Falconer Kluri", hero.getName())) {
-//            hero.setDef(504); // 480 * (1.0 + 0.05) + 0
-//            hero.setSpd(hero.getSpd() + 9);
-//
-//            return hero;
-//        }
-//
-//        if (StringUtils.equals("Researcher Carrot", hero.getName())) {
-//            hero.setAtk(932); // 655 * (1.09 + 0.15) + (20*3 + 30*2)
-//            hero.setHp(3825); // 2788 * (1.0 + 0.25) + (60*3 + 80*2)
-//            hero.setDef(537); // 489 * (1.0 + 0.1)
-//
-//            return hero;
-//        }
-//
-//        if (StringUtils.equals("Righteous Thief Roozid", hero.getName())) {
-//            hero.setHp(4109); // 3141 * (1.0 + 0.2) + (60*3 + 80*2)
-//            hero.setSpd(hero.getSpd() + 8);
-//
-//            return hero;
-//        }
-//
-//        if (StringUtils.equals("Mercenary Helga", hero.getName())) {
-//            hero.setHp(4717); // 3559 * (1.03 + 0.2) + (60*3 + 80*2)
-//            hero.setAtk(896); // 626 * (1.09 + 0.15) + (20*3 + 30*2)
-//            hero.setEff(hero.getEff() + 25);
-//
-//            return hero;
-//        }
-//
-//        if (StringUtils.equals("Magic Scholar Doris", hero.getName())) {
-//            hero.setSpd(hero.getSpd() + 5);
-//            hero.setHp(4368); // 3302 * (1.12 + 0.1) + (60*3 + 80*2)
-//            hero.setRes(hero.getRes() + 25);
-//
-//            return hero;
-//        }
-//
-//        if (StringUtils.equals("All-Rounder Wanda", hero.getName())) {
-//            hero.setHp(4248); // 3399 * (1.0 + 0.15) + (60*3 + 80*2)
-//            hero.setEff(hero.getEff() + 12);
-//
-//            return hero;
-//        }
-//
-//        if (StringUtils.equals("Doll Maker Pearlhorizon", hero.getName())) {
-//            hero.setHp(4572); // 3527 * (1.0 + 0.2) + (60*3 + 80*2)
-//            hero.setEff(hero.getEff() + 15);
-//
-//            return hero;
-//        }
-//
-//        if (StringUtils.equals("Adventurer Ras", hero.getName())) {
-//            hero.setHp(5429); // 3945 * (1.09 + 0.2) + (60*3 + 80*2)
-//            hero.setSpd(hero.getSpd() + 6);
-//            hero.setEff(hero.getEff() + 25);
-//
-//            return hero;
-//        }
-//
-//        if (StringUtils.equals("Zealot Carmainerose", hero.getName())) {
-//            hero.setHp(3479); // 2595 * (1.06 + 0.15) + (60*3 + 80*2)
-//            hero.setDef(590); // 537 * (1.00 + 0.1)
-//            hero.setCd(hero.getCd() + 10);
-//
-//            return hero;
-//        }
-//
-//        if (StringUtils.equals("Muse Rima", hero.getName())) {
-//            hero.setHp(4078); // 3399 * (1.00 + 0.1) + (60*3 + 80*2)
 //            hero.setEff(hero.getEff() + 25);
 //
 //            return hero;

@@ -1600,7 +1600,8 @@ body.dark-theme input {
   height: 32px;
   display: flex;
   align-items: center;
-  margin-right: auto;
+  /* 不再把筛选组推到窗口右边缘：整排从左往右排，这里只留固定间距 */
+  margin-right: 20px;
 }
 /* 「添加英雄」按钮外观跟装备页的「重铸装备」完全一致（原生 input[type=submit] 默认尺寸），
    所以这里只保留宽度和左右间距，不再压高度 / 行高；旁边的英雄下拉仍是 28px */
@@ -1622,7 +1623,7 @@ body.dark-theme input {
   height: 32px;
   display: flex;
   align-items: center;
-  /* 原来是 25px，三组加起来挤掉了 75px，把「使用重铸后的属性」挤到第二行 */
+  /* 各组之间的固定间距（不再是 25px 那种累加挤压） */
   margin-right: 10px;
 }
 /* .gearTabButton 本身是 42px 高，装在 32px 的英雄筛选排里会上下各溢出 5px，

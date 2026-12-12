@@ -1123,6 +1123,14 @@ async function lockGearFromIcon(id) {
     HeroesGrid.redrawPreview();
 }
 
+/* 神器图标 40px 显示：直接用 80px 烤制副本，由浏览器下采样 */
+function setArtifactImageSource(url) {
+    const image = $('#inputArtifactImage');
+    image.attr('src', url);
+    image.removeAttr('srcset');
+    image.removeAttr('sizes');
+}
+
 async function redrawHeroImage() {
     const name = $( "#inputHeroAdd option:selected" ).attr("label")
     const id = $( "#inputHeroAdd option:selected" ).attr('value')
@@ -1133,8 +1141,9 @@ async function redrawHeroImage() {
 
 
     const data = HeroData.getHeroExtraInfo(name);
-    const image = DataLoader.getHeroImagePath(data.assets.thumbnail);
-    $('#inputHeroImage').attr("src", image);
+    // 横幅由 code 派生：<data>/cachedimages/heroes/{code}_l.png
+    const banner = data ? DataLoader.heroImagePath(data.code, 'l') : null;
+    $('#inputHeroImage').attr("src", banner || Assets.getBlank());
 
 
     const heroResponse = await Api.getHeroById(id);
@@ -1143,22 +1152,16 @@ async function redrawHeroImage() {
     const artifactData = HeroData.getArtifactByName(artifact)
 
     if (artifactData) {
-        // 使用 dataLoader.js 的方法获取神器图片路径
-        const artiUrl = await DataLoader.getArtifactImagePath(artifactData);
-        const artiHighUrl = DataLoader.getHighResImagePath(artiUrl);
-        const artifactImage = $('#inputArtifactImage');
-
-        artifactImage.attr("src", artiUrl);
-        // 预览是 64px（style.css: .inputArtifactImage），高分屏用 96px 副本
-        if (artiHighUrl) {
-            artifactImage.attr("srcset", `${artiUrl} 64w, ${artiHighUrl} 96w`);
-            artifactImage.attr("sizes", "64px");
-        } else {
-            artifactImage.removeAttr("srcset");
-            artifactImage.removeAttr("sizes");
-        }
+        // 使用 dataLoader.js 的方法获取神器图片路径（占位图缺失时回退空白图）
+        const artiUrl = (await DataLoader.getArtifactImagePath(artifactData)) || Assets.getBlank();
+        setArtifactImageSource(artiUrl);
     } else {
-        $('#inputArtifactImage').attr("src", Assets.getBlank());
+        // 未选神器显示「无神器」图标；有名字但查不到数据时显示「未知神器」
+        const isNone = !artifact || artifact === 'None';
+        const src = isNone
+            ? DataLoader.artifactNonePath()
+            : DataLoader.artifactPlaceholderPath();
+        setArtifactImageSource(src || Assets.getBlank());
     }
     const imprintType = data.self_devotion.type;
 

@@ -61,23 +61,28 @@ function findSkill(skill, hero, heroData) {
 //     return findSkill(skill, skillOptions, heroData).type || 0;
 // }
 
+// 技能变体（option）类型：优先读显式字段 damageType，历史数据按名称关键字兜底
+function getOptionDamageType(option) {
+    if (!option) return '';
+    // 显式字段优先：空串表示明确「无类型」，不再按名称回退
+    if (Array.isArray(option.damageTypes)) return option.damageTypes.filter(Boolean)[0] || '';
+    if (typeof option.damageType === 'string') return option.damageType;
+    const name = String(option.name || '');
+    if (name.includes("heal")) return "heal";
+    if (name.includes("barrier")) return "barrier";
+    if (name.includes("crit")) return "crit";
+    if (name.includes("crushing")) return "crushing";
+    if (name.includes("normal")) return "normal";
+    if (name.includes("miss")) return "miss";
+    return "";
+}
+
 function getHitTypeMulti(skill, hero, heroData) {
-    if (!hero.skillOptions[skill].skillEffect) {
-        return 0
-    }
-    if (hero.skillOptions[skill].skillEffect.includes("crit")) {
-        return 0
-    }
-    if (hero.skillOptions[skill].skillEffect.includes("crushing")) {
-        return 1.3 // 130%
-    }
-    if (hero.skillOptions[skill].skillEffect.includes("normal")) {
-        return 1 // 130%
-    }
-    if (hero.skillOptions[skill].skillEffect.includes("miss")) {
-        return 0.75; // 75%
-    }
-    return 0
+    const damageType = getOptionDamageType(findSkill(skill, hero, heroData));
+    if (damageType === "crushing") return 1.3; // 130%
+    if (damageType === "normal") return 1;
+    if (damageType === "miss") return 0.75; // 75%
+    return 0; // 暴击 / 治疗 / 护盾 / 未设置
 }
 
 // function calculateMultis(skill, hero, heroData, skillOptions) {
@@ -157,12 +162,15 @@ module.exports = {
             penetration:               skillNames.map(x => findSkill(x, hero, heroData).penetration || 0),
             atkIncrease:               skillNames.map(x => findSkill(x, hero, heroData).atkIncrease || 0),
             cdmgIncrease:              skillNames.map(x => findSkill(x, hero, heroData).cdmgIncrease || 0),
-            note:                      skillNames.map(x => findSkill(x, hero, heroData).note || ""),
+            cdmgToMax:                 skillNames.map(x => findSkill(x, hero, heroData).cdmgToMax ? 1 : 0),
             rate:                      skillNames.map(x => findSkill(x, hero, heroData).rate || 0),
             pow:                       skillNames.map(x => findSkill(x, hero, heroData).pow || 0),
             targets:                   skillNames.map(x => findSkill(x, hero, heroData).targets || 0),
-            crit:                      skillNames.map(x => findSkill(x, hero, heroData).name.includes("crit") ? 1 : 0),
-            support:                   skillNames.map(x => (findSkill(x, hero, heroData).name.includes("heal") || findSkill(x, hero, heroData).name.includes("barrier")) ? 1 : 0),
+            crit:                      skillNames.map(x => getOptionDamageType(findSkill(x, hero, heroData)) === "crit" ? 1 : 0),
+            support:                   skillNames.map(x => {
+                const damageType = getOptionDamageType(findSkill(x, hero, heroData));
+                return damageType === "heal" || damageType === "barrier" ? 1 : 0;
+            }),
             hitMulti:                  skillNames.map(x => getHitTypeMulti(x, hero, heroData) || 0),
         }
 

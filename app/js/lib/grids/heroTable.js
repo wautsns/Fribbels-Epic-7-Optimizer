@@ -21,7 +21,7 @@ var gradient = lightGradient;
 /* 实例注册表：深色模式 / 一键换装 busy 变化时统一刷新 */
 const instances = new Set();
 
-/* 神器名字 -> 图标地址（cachedimages 里就是处理好的 64px 图，见 artifactImage.js）
+/* 神器名字 -> 图标地址（cachedimages 里是 40px 烤制副本，见 artifactImage.js）
    放在模块级：英雄页 / GVG 两个实例共用一份缓存 */
 const artifactIconPaths = {};
 
@@ -92,7 +92,7 @@ function matchesHeroFilters(hero) {
     }
 
     const elementFilter = heroFilterState.elementFilter;
-    if (elementFilter && !String(hero.attribute || '').toLowerCase().startsWith(elementFilter.toLowerCase())) {
+    if (elementFilter && !normalizeElementName(hero.attribute).startsWith(elementFilter.toLowerCase())) {
         return false;
     }
 
@@ -106,8 +106,6 @@ function matchesHeroFilters(hero) {
      * 都是已有内部函数的薄包装，不改变英雄列表自身行为。
      */
     heroIconSrc: (name) => heroIconSrc(name),
-
-    iconSrcAttributes: (basePath, sizes) => iconSrcAttributes(basePath, sizes),
 
     formatPanelRequirementForRequest: (request) => formatPanelRequirement({optimizationRequest: request}),
 
@@ -142,6 +140,10 @@ function matchesHeroFilters(hero) {
             const response = await Api.getAllHeroes();
             heroes = response.heroes;
         }
+        // 老存档里的自然属性还是旧命名 wind，进表格前统一成 earth
+        heroes.forEach((hero) => {
+            if (hero) hero.attribute = normalizeElementName(hero.attribute);
+        });
         const selectedNode = heroesGrid.gridOptions.api.getSelectedNodes()[0]
 
         currentHeroes = heroes;
@@ -391,13 +393,17 @@ function matchesHeroFilters(hero) {
 
 
 /*
- * 英雄表行高：要装得下 32px 的头像 / 属性 / 职业 / 神器图标。
- * 单元格上下各 1px 透明边框，所以 36 的行高留 2px 余量，图片不会被压扁。
+ * 英雄表行高：要装得下头像（40px，与装备区预览行一致）和 32px 的属性 / 职业 / 神器图标。
+ * 单元格上下各 1px 透明边框，行高留余量，图片不会被压扁。
  * 下面的文本单元格用同样的 line-height 来垂直居中。
  */
-const HERO_ROW_HEIGHT = 36;
+const HERO_ROW_HEIGHT = 44;
 
-/* 头像 / 属性 / 职业 / 神器：图标统一 32px（实际尺寸在 style.css 的 .heroGridIcon），列宽也统一 */
+/* 头像 40px（与装备区一致），属性 / 职业 / 神器保持 32px */
+const HERO_AVATAR_SIZE = 40;
+const HERO_AVATAR_COL_WIDTH = HERO_AVATAR_SIZE + 24;
+
+/* 属性 / 职业 / 神器：图标统一 32px（实际尺寸在 style.css 的 .heroGridIcon），列宽也统一 */
 const HERO_ICON_SIZE = 32;
 /* 32px 图标 + 单元格左右 padding 11px×2 + 边框 2px */
 const HERO_ICON_COL_WIDTH = HERO_ICON_SIZE + 24;
@@ -512,15 +518,20 @@ const PANEL_REQUIREMENT_MIN_WIDTH = 120;
 
 
 function artifactIconSrc(hero) {
-    if (!hero || !hero.artifactName) return Assets.getBlank();
-    return artifactIconPaths[hero.artifactName] || Assets.getBlank();
+    const name = hero && hero.artifactName;
+    // 未选神器 / 'None'：显示固定的「无神器」图标
+    if (!name || name === 'None') {
+        return DataLoader.artifactNonePath() || Assets.getBlank();
+    }
+
+    return artifactIconPaths[name] || Assets.getBlank();
 }
 
 /* 补齐缺失的神器图标路径；返回是否有新增（有的话调用方要刷新这一列） */
 async function loadArtifactIcons(heroes) {
     const names = [...new Set(heroes
         .map((hero) => hero && hero.artifactName)
-        .filter(Boolean))];
+        .filter((name) => name && name !== 'None'))];
     const pending = names.filter((name) => !artifactIconPaths[name]);
     if (!pending.length) return false;
 
@@ -539,40 +550,27 @@ async function loadArtifactIcons(heroes) {
     return true;
 }
 
-/** 英雄头像地址（本地 cachedimages/heroes，落盘的就是处理好的 64px 图） */
+/** 英雄头像地址：界面统一用 80px 烤制副本按 40px 显示（下采样比 40px 原生更细腻） */
 function heroIconSrc(name) {
     const data = HeroData.getHeroExtraInfo(name);
-    const iconUrl = data && data.assets && data.assets.icon;
-    if (!iconUrl) return Assets.getBlank();
+    if (!data) return Assets.getBlank();
 
-    // GitHub 图片转成本地路径，例如
-    // .../data/cachedimages/c1144_s.png -> <data>/cachedimages/heroes/c1144_s.png
-    if (iconUrl.includes('raw.githubusercontent.com')) {
-        const fileName = Path.basename(iconUrl.split('?')[0]);
-        return Path.join(Files.getDataPath(), 'cachedimages', 'heroes', fileName);
-    }
-    return iconUrl;
+    return (
+        DataLoader.heroAvatarPath(data.code, 80) ||
+        DataLoader.heroImagePath(data.code, 's') ||
+        Assets.getBlank()
+    );
 }
 
-/*
- * 图标列的 srcset：主图 64px，高分屏副本 96px（存在才加）。
- * 浏览器按 sizes × 屏幕缩放挑：100% 屏用 64，200%~300% 屏用 96。
- * srcset 里的路径统一用正斜杠，避免反斜杠在 URL 解析里出意外（src 保持原样）。
- */
-function iconSrcAttributes(basePath, sizes) {
-    const high = DataLoader.getHighResImagePath(basePath);
-    if (!high) {
-        return `src="${basePath}"`;
-    }
-
-    const toUrl = (filePath) => String(filePath).replace(/\\/g, '/');
-
-    return `src="${basePath}" srcset="${toUrl(basePath)} 64w, ${toUrl(high)} 96w" sizes="${sizes}"`;
+/** 属性名的历史兼容：早期自然属性的值是 wind，现已统一为 earth */
+function normalizeElementName(attribute) {
+    const value = String(attribute || '').toLowerCase();
+    return value === 'wind' ? 'earth' : value;
 }
 
 /** 属性列图标 */
 function renderElement(element) {
-    const file = Assets.getElementAsset(element) || Assets.getBlank();
+    const file = Assets.getElementAsset(normalizeElementName(element)) || Assets.getBlank();
     return `<img class="heroGridIcon" src="${file}">`;
 }
 
@@ -584,12 +582,12 @@ function renderClass(role) {
 
 /** 头像列图标（英雄名放在这一列的悬浮提示里） */
 function renderIcon(params) {
-    return `<img class="heroGridIcon" ${iconSrcAttributes(heroIconSrc(params.data.name), '32px')}>`;
+    return `<img class="heroGridIcon heroGridAvatarIcon" src="${heroIconSrc(params.data.name)}">`;
 }
 
-/** 神器列：图标（名字 + 等级由 tooltip 负责） */
+/** 神器列：图标（名字 + 等级由 tooltip 负责），与头像列同为 40px */
 function renderArtifactIcon(params) {
-    return `<img class="heroGridIcon" ${iconSrcAttributes(artifactIconSrc(params.data), '32px')}>`;
+    return `<img class="heroGridIcon heroGridArtifactIcon" src="${artifactIconSrc(params.data)}">`;
 }
 
 /**
@@ -775,9 +773,9 @@ function buildGrid(localeText) {
             // 属性、职业、头像各占一列；头像列的名字放在 tooltip 里
             {colId: 'attribute', headerName: i18next.t('elem'), field: 'attribute', width: HERO_ICON_COL_WIDTH, sortable: false, cellRenderer: (params) => renderElement(params.value)},
             {colId: 'role', headerName: i18next.t('class'), field: 'role', width: HERO_ICON_COL_WIDTH, sortable: false, cellRenderer: (params) => renderClass(params.value)},
-            {headerName: i18next.t('icon'), field: 'name', width: HERO_ICON_COL_WIDTH, sortable: false, cellRenderer: (params) => renderIcon(params), tooltipValueGetter: (params) => i18next.t(params.data.name)},
+            {headerName: i18next.t('icon'), field: 'name', width: HERO_AVATAR_COL_WIDTH, sortable: false, cellRenderer: (params) => renderIcon(params), tooltipValueGetter: (params) => i18next.t(params.data.name)},
             // 神器单独一列，只显示图标，名字 + 等级在 tooltip 里
-            {colId: ARTIFACT_COL_ID, headerName: i18next.t('Artifact'), width: HERO_ICON_COL_WIDTH, sortable: false, cellRenderer: (params) => renderArtifactIcon(params), tooltipValueGetter: (params) => formatArtifactDisplay(params.data)},
+            {colId: ARTIFACT_COL_ID, headerName: i18next.t('Artifact'), width: HERO_AVATAR_COL_WIDTH, sortable: false, cellRenderer: (params) => renderArtifactIcon(params), tooltipValueGetter: (params) => formatArtifactDisplay(params.data)},
             {colId: 'sets', headerName: i18next.t('sets'), field: 'equipment', width: 85, sortable: false, cellRenderer: (params) => renderHeroSets(params.data)},
             {headerName: i18next.t('atk'), field: 'atk', width: DIGITS_4},
             {headerName: i18next.t('def'), field: 'def', width: DIGITS_4},

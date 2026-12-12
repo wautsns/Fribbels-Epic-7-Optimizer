@@ -158,9 +158,9 @@ flat2mod -> ddj
         int s3 = 0;
 
         if (multis != null) {
-            s1 = getSkillValue(multis, 0, atk, def, hp, spd, critDamage, pctDmgMultiplier, penSetOn);
-            s2 = getSkillValue(multis, 1, atk, def, hp, spd, critDamage, pctDmgMultiplier, penSetOn);
-            s3 = getSkillValue(multis, 2, atk, def, hp, spd, critDamage, pctDmgMultiplier, penSetOn);
+            s1 = getSkillValue(multis, 0, atk, def, hp, spd, critDamage, pctDmgMultiplier, penSetOn, cdCap);
+            s2 = getSkillValue(multis, 1, atk, def, hp, spd, critDamage, pctDmgMultiplier, penSetOn, cdCap);
+            s3 = getSkillValue(multis, 2, atk, def, hp, spd, critDamage, pctDmgMultiplier, penSetOn, cdCap);
         }
 //        final int s1 = (int)(((atk * multis.getAtkMods()[0] * multis.getRates()[0] + getFlatMod(multis, 0, hp)) * getTypeMultiplier(multis, 0)) * multis.getPows()[0] * multis.getMultis()[0]);
 //        final int s2 = (int)(((atk * multis.getAtkMods()[1] * multis.getRates()[1] + getFlatMod(multis, 1, hp)) * getTypeMultiplier(multis, 1)) * multis.getPows()[1] * multis.getMultis()[1]);
@@ -205,7 +205,8 @@ flat2mod -> ddj
                               final float spd,
                               final float critDamage,
                               final float pctDmgMultiplier,
-                              final float penSetOn) {
+                              final float penSetOn,
+                              final int cdCap) {
         final Integer[] targetsArr = m.getTargets();
         if (Objects.equals(targetsArr[s], null)) {
             return 0;
@@ -218,7 +219,11 @@ flat2mod -> ddj
                         m.getSelfAtkScaling()[s]*atk +
                         m.getSelfDefScaling()[s]*def +
                         m.getSelfSpdScaling()[s]*spd;
-        final float hitTypeMultis = m.getCrit()[s] * (critDamage+m.getCdmgIncrease()[s]) + m.getHitMulti()[s];
+        // 暴伤提升至上限时直接用当前上限（刻印回路 400 / 默认 350），忽略固定增量
+        final float skillCritDamage = m.getCdmgToMax()[s] > 0.5f
+                ? cdCap / 100f
+                : critDamage + m.getCdmgIncrease()[s];
+        final float hitTypeMultis = m.getCrit()[s] * skillCritDamage + m.getHitMulti()[s];
         final float increasedValue = 1 + m.getIncreasedValue()[s];
         final float dmgUpMod = 1 + m.getSelfSpdScaling()[s] * spd;
         final float extraDamage = (

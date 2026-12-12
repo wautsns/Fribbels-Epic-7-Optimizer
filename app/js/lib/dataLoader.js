@@ -9,6 +9,22 @@ global.Path = require('path');
 const ArtifactImage = require('./artifactImage');
 
 const S3_BASE_URL = 'https://e7-optimizer-game-data.s3-accelerate.amazonaws.com';
+
+/* 烤制头像是否存在的结果缓存：key = `${code}@${size}`，value = 路径或 null */
+const heroAvatarCache = new Map();
+
+/* cachedimages/artifacts 下的固定图片（无神器 / 未知神器）：优先用 80px 烤制图，文件存在才返回路径 */
+function existingArtifactFile(fileName) {
+    const dirPath = Path.join(Files.getDataPath(), 'cachedimages', 'artifacts');
+    const bakedPath = Path.join(dirPath, fileName.replace(/\.png$/i, `@${ArtifactImage.ICON_SIZE}.png`));
+    const localPath = Path.join(dirPath, fileName);
+    try {
+        if (fs.existsSync(bakedPath)) return bakedPath;
+        return fs.existsSync(localPath) ? localPath : null;
+    } catch (error) {
+        return null;
+    }
+}
 const ARTIFACT_IMAGE_BASE_URL = 'https://static-pubcomm.onstove.com/event/live/epic7/guide/wearingStatus/images/artifact';
 const TRANSLATION_BASE_URL = 'https://raw.githubusercontent.com/fribbels/Fribbels-Epic-7-Optimizer/refs/heads/main/data/locales';
 
@@ -122,139 +138,65 @@ module.exports = {
 
     // ==================== 英雄图片下载 ====================
 
-    // 获取英雄图片 URL 列表
-    getHeroImageUrls: (heroData) => {
-        const urls = [];
-        if (!heroData || !heroData.assets) return urls;
+    /*
+     * 英雄图片路径：由 code 直接派生（图片由 tools 里的编辑器从 codex 原样拉取）。
+     * kind = 's' -> {code}_s.png（头像），'l' -> {code}_l.png（横幅）；文件不存在返回 null。
+     */
+    heroImagePath: (code, kind) => {
+        const clean = String(code == null ? '' : code).trim();
+        if (!clean) return null;
 
-        const assets = heroData.assets;
-        const assetFields = ['icon', 'thumbnail'];
-
-        for (const field of assetFields) {
-            if (assets[field]) {
-                urls.push(assets[field]);
-            }
-        }
-
-        return urls;
-    },
-
-    // 获取英雄图片路径（优先使用本地缓存，不存在时返回远程 URL）
-    getHeroImagePath: (imageUrl) => {
-        if (!imageUrl) {
-            return imageUrl;
-        }
-
-        const fileName = path.basename(imageUrl.split('?')[0]);
-        if (!fileName || fileName === '.' || fileName === path.sep) {
-            return imageUrl;
-        }
-
+        const fileName = clean + (kind === 's' ? '_s.png' : '_l.png');
         const localPath = Path.join(Files.getDataPath(), 'cachedimages', 'heroes', fileName);
 
-        if (fs.existsSync(localPath)) {
-            return localPath;
+        try {
+            return fs.existsSync(localPath) ? localPath : null;
+        } catch (error) {
+            return null;
         }
-
-        return imageUrl;
     },
 
     /*
-     * 高分辨率副本路径：主尺寸旁边多存一份 @96（见 artifactImage.js）。
-     * 只用于 <img srcset>，文件不存在就返回 null（调用方会退回单张图）。
+     * 烤制头像：原图 {code}_s.png 保留，旁边是 80px 派生图（见 artifactImage.js 的口径）
+     *   80px —— 界面按 40px 显示时直接用它，由浏览器下采样
+     * 文件不存在就返回 null，调用方回退原图；结果缓存，避免每个单元格都碰一次磁盘。
      */
-    getHighResImagePath: (basePath) => {
-        if (!basePath || /^https?:/i.test(basePath)) return null;
+    heroAvatarPath: (code, size) => {
+        const clean = String(code == null ? '' : code).trim();
+        if (!clean) return null;
 
-        const highPath = ArtifactImage.highResPath(basePath);
+        const key = `${clean}@${size}`;
+        if (heroAvatarCache.has(key)) return heroAvatarCache.get(key);
 
+        const filePath = Path.join(Files.getDataPath(), 'cachedimages', 'heroes', `${clean}_s@${size}.png`);
+        let result = null;
         try {
-            return fs.existsSync(highPath) ? highPath : null;
+            result = fs.existsSync(filePath) ? filePath : null;
         } catch (error) {
-            return null;
+            result = null;
         }
-    },
 
-    // 下载英雄图片到 cachedimages/heroes：头像（_s）下载后直接处理成 64 + 96 两套落盘，原图不保留
-    downloadHeroImage: async (imageUrl, relativeFilePath) => {
-        try {
-            let fileName = path.basename(relativeFilePath);
-            const localPath = Path.join(Files.getDataPath(), 'cachedimages', 'heroes', fileName);
-            const isAvatar = fileName.endsWith('_s.png');
-
-            if (fs.existsSync(localPath)) {
-                console.log(`Hero image already exists: ${fileName}`);
-                return localPath;
-            }
-
-            console.log(`Downloading hero image: ${fileName}`);
-
-            const response = await axiosWithMirrors(imageUrl, {
-                timeout: 15000,
-                responseType: 'arraybuffer'
-            });
-
-            const buffer = Buffer.from(response.data);
-
-            if (isAvatar) {
-                // 头像和神器走同一套处理：裁边 + 缩到 64/96 + 轻锐化，落盘的就是最终要显示的图
-                const variants = await ArtifactImage.processVariants(buffer);
-                fs.writeFileSync(localPath, variants.base);
-                fs.writeFileSync(ArtifactImage.highResPath(localPath), variants.high);
-            } else {
-                // _l 之类的大图（横幅）保持原样
-                fs.writeFileSync(localPath, buffer);
-            }
-
-            console.log(`Downloaded hero image to: ${localPath}`);
-            return localPath;
-        } catch (error) {
-            console.error(`Failed to download hero image ${imageUrl}:`, error.message);
-            return null;
-        }
-    },
-
-    // 确保英雄图片已下载
-    ensureHeroAssetsDownloaded: async (heroData) => {
-        if (!heroData || !heroData.assets) return;
-
-        const assets = heroData.assets;
-        const assetFields = ['icon', 'thumbnail'];
-
-        for (const field of assetFields) {
-            if (assets[field]) {
-                try {
-                    const urlParts = assets[field].split('/data/cachedimages/');
-                    if (urlParts.length > 1) {
-                        const relativeFilePath = 'data/cachedimages/' + urlParts[1];
-
-                        const fileName = path.basename(relativeFilePath);
-                        const localPath = Path.join(Files.getDataPath(), 'cachedimages', 'heroes', fileName);
-
-                        if (!fs.existsSync(localPath)) {
-                            await module.exports.downloadHeroImage(assets[field], relativeFilePath);
-                        }
-                    }
-                } catch (error) {
-                    console.error(`Error processing asset ${field}:`, error.message);
-                }
-            }
-        }
+        heroAvatarCache.set(key, result);
+        return result;
     },
 
     // ==================== 神器图片下载 ====================
 
-    // 官方没有这张图时用的占位图（rarity<3 或下载不到/源图全透明）
-    artifactPlaceholderPath: () => Path.join(Files.getDataPath(), 'cachedimages', 'artifacts', 'question_circle.png'),
+    // 未知神器（官方没有这张图 / rarity<3 / 下载失败）用的占位图
+    artifactPlaceholderPath: () => existingArtifactFile('unknown_ico.png'),
+
+    // 未选择神器时展示的图标
+    artifactNonePath: () => existingArtifactFile('none_ico.png'),
 
     // 本次运行里已经确认“下载不到”的神器，避免每次选中都去撞一次 403
     missingArtifactCodes: new Set(),
 
     /*
      * 获取神器图片路径。
-     * 优先级：本地已有 -> 下载 -> 占位图（question_circle.png）。
+     * 优先级：本地 80px 烤制图 -> 本地原图 -> 下载 -> 占位图（unknown_ico.png）。
+     * 界面里神器图标统一按 40px 显示，直接用 80px 那份下采样。
      * 有些神器官方就没图（比如 ef437：CDN 403，或者返回一张全透明占位图），
-     * 这时不能留一个空白/破图，统一用 question_circle。
+     * 这时不能留一个空白/破图，统一用 unknown_ico。
      */
     getArtifactImagePath: async (artifactData) => {
         const artifactCode = artifactData && artifactData.code;
@@ -267,9 +209,16 @@ module.exports = {
         }
 
         const artifactFileName = `${artifactCode}_ico.png`;
-        const localArtifactPath = Path.join(Files.getDataPath(), 'cachedimages', 'artifacts', artifactFileName);
+        const artifactDir = Path.join(Files.getDataPath(), 'cachedimages', 'artifacts');
+        const bakedPath = Path.join(artifactDir, `${artifactCode}_ico@${ArtifactImage.ICON_SIZE}.png`);
+        const localArtifactPath = Path.join(artifactDir, artifactFileName);
 
         try {
+            // 神器图标按 40px 显示：优先用 80px 烤制图，其次原图
+            if (fs.existsSync(bakedPath)) {
+                return bakedPath;
+            }
+
             if (fs.existsSync(localArtifactPath)) {
                 return localArtifactPath;
             }
@@ -282,7 +231,7 @@ module.exports = {
         }
     },
 
-    // 下载神器图片到 cachedimages/artifacts：下载后处理成 64 + 96 两套（裁边 + 轻锐化）再落盘
+    // 下载神器图标到 cachedimages/artifacts：原图落盘，另存一份 80px 烤制图（裁边 + 轻锐化）
     downloadArtifactImage: async (artifactCode) => {
         if (!artifactCode || artifactCode.length <= 2) {
             console.log('Invalid artifact code');
@@ -311,20 +260,22 @@ module.exports = {
                 fs.mkdirSync(dirPath, { recursive: true });
             }
 
-            // 大图只留在内存里，落盘的就是后面各处直接用的处理结果（64px 主图 + 96px 高分屏副本）
-            const variants = await ArtifactImage.processVariants(Buffer.from(response.data));
-            if (variants.blank) {
-                // 官方素材里缺图时给的是全透明占位图，落盘没意义，交给调用方回落 question_circle
+            // 原图保留，另存一份 80px 烤制图（界面按 40px 显示，由浏览器下采样）
+            const source = Buffer.from(response.data);
+            const icon = await ArtifactImage.processIcon(source);
+            if (icon.blank) {
+                // 官方素材里缺图时给的是全透明占位图，落盘没意义，交给调用方回落 unknown_ico
                 console.log(`Artifact image has no content, using placeholder: ${artifactFileName}`);
                 module.exports.missingArtifactCodes.add(artifactCode);
                 return null;
             }
 
-            fs.writeFileSync(localArtifactPath, variants.base);
-            fs.writeFileSync(ArtifactImage.highResPath(localArtifactPath), variants.high);
+            fs.writeFileSync(localArtifactPath, source);
+            const bakedPath = localArtifactPath.replace(/\.png$/i, `@${ArtifactImage.ICON_SIZE}.png`);
+            fs.writeFileSync(bakedPath, icon.baked);
             console.log(`Downloaded artifact image to: ${localArtifactPath}`);
 
-            return localArtifactPath;
+            return bakedPath;
         } catch (error) {
             console.warn(`Failed to download artifact image: ${error.message}`);
             // 403 / 404 基本就是官方没这张图，记下来别再反复请求

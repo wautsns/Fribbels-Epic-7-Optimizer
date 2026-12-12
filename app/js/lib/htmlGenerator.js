@@ -203,34 +203,24 @@ function getHeroImage(item) {
         return Assets.getBlank(); // blank transparent
 
     const data = HeroData.getHeroExtraInfo(heroName);
-    if (!data || !data.assets) {
-        console.log(`getHeroImage: No data for hero ${heroName}`);
+    if (!data) {
         return Assets.getBlank();
     }
 
-    const iconUrl = data.assets.icon;
-    if (!iconUrl) {
-        console.log(`getHeroImage: No icon URL for hero ${heroName}`);
-        return Assets.getBlank();
-    }
-
-    // Convert GitHub URL to local path (hero images live in data/cachedimages/heroes)
-    // e.g., https://raw.githubusercontent.com/fribbels/Fribbels-Epic-7-Optimizer/main/data/cachedimages/c1144_s.png -> data/cachedimages/heroes/c1144_s.png
-    // 头像落盘时就是处理好的 64px 图；96px 副本由 getHeroImageSrcSet() 补进 srcset
-    if (iconUrl && iconUrl.includes('raw.githubusercontent.com')) {
-        const fileName = Path.basename(iconUrl.split('?')[0]);
-        return Path.join(Files.getDataPath(), 'cachedimages', 'heroes', fileName);
-    }
-    return iconUrl;
+    // 头像由 code 派生：优先 80px 烤制副本（按 40px 显示），回退原图 <data>/cachedimages/heroes/{code}_s.png
+    return (
+        DataLoader.heroAvatarPath(data.code, 80) ||
+        DataLoader.heroImagePath(data.code, 's') ||
+        Assets.getBlank()
+    );
 }
 
 /*
- * 装备卡里的英雄头像：显示尺寸 48px（style.css: .itemDisplayEquippedHero）。
- * 64px 主图 + 96px 高分屏副本，100% 屏取 64（缩 1.33 倍）、200% 屏取 96（正好 1:1）。
+ * 装备卡里的英雄头像：显示尺寸 40px（style.css: .itemDisplayEquippedHero，和英雄列表一致）。
+ * 用的是 80px 烤制副本，由浏览器下采样到 40px。
  */
 function getHeroImageAttributes(item) {
     const basePath = getHeroImage(item);
-    const highPath = DataLoader.getHighResImagePath(basePath);
 
     // 同名英雄可以有多条条目：用装备的 equippedById 去匹配英雄条目的 id，取它的优先度。
     // 没匹配到（或索引未就绪）就不显示 #优先度，只显示名字。
@@ -244,14 +234,7 @@ function getHeroImageAttributes(item) {
             : ` title="${name}"`;
     }
 
-    if (!highPath) {
-        return `${heroTitle} src="${basePath}"`;
-    }
-
-    // srcset 里的路径统一用正斜杠，避免反斜杠在 URL 解析里出意外
-    const toUrl = (filePath) => String(filePath).replace(/\\/g, '/');
-
-    return `${heroTitle} src="${basePath}" srcset="${toUrl(basePath)} 64w, ${toUrl(highPath)} 96w" sizes="48px"`;
+    return `${heroTitle} src="${basePath}"`;
 }
 
 module.exports = {

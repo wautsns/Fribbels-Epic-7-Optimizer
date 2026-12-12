@@ -16,6 +16,7 @@ import lombok.ToString;
 public class SkillData {
 
     public String name;
+    public String damageType;
     public Float rate = 0f;
     public Float pow = 0f;
     public Integer targets = 0;
@@ -28,4 +29,6 @@ public class SkillData {
     public Float extraSelfDefScaling = 0f;
     public Float extraSelfAtkScaling = 0f;
     public Float cdmgIncrease = 0f;
+    // 暴伤提升至上限（暴伤上限随刻印回路 350 / 400 变化），为 true 时忽略 cdmgIncrease
+    public Boolean cdmgToMax = false;
     public Float penetration = 0f;}

@@ -38,6 +38,7 @@ public class DamageMultipliers {
     private Float[] penetration               = new Float[]{0f, 0f, 0f};
     private Float[] atkIncrease               = new Float[]{1f, 1f, 1f};
     private Float[] cdmgIncrease              = new Float[]{1f, 1f, 1f};
+    private Float[] cdmgToMax                 = new Float[]{0f, 0f, 0f};
     private Float[] crit                      = new Float[]{1f, 1f, 1f};
     private Float[] damage                    = new Float[]{1f, 1f, 1f};
     private Float[] support                   = new Float[]{1f, 1f, 1f};

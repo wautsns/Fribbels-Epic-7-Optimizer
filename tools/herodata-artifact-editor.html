@@ -8,7 +8,7 @@
   :root{
     --bg:#f5f6f8; --panel:#fff; --border:#d8dde3; --text:#1f2328; --muted:#6b7280;
     --accent:#2f6fed; --accent-soft:#e8f0ff; --dirty:#d9480f; --invalid:#d1242f; --chip:#eef1f5;
-    --label-w:126px;
+    --label-w:84px;
   }
   *{box-sizing:border-box}
   html,body{height:100%}
@@ -30,6 +30,9 @@
   .btn:hover,button:hover{border-color:#b9c2cc; background:#fafbfc}
   button.primary{background:var(--accent); border-color:var(--accent); color:#fff}
   button.primary:hover{background:#255fd0; border-color:#255fd0}
+  button.success{background:#16a34a; border-color:#16a34a; color:#fff}
+  button.success:hover{background:#15803d; border-color:#15803d}
+  button#codexSyncBtn{padding:3px 8px; font-size:12px}
   button:disabled{opacity:.45; cursor:not-allowed}
   main{flex:1; display:flex; min-height:0}
   aside{
@@ -66,17 +69,41 @@
   .head{display:flex; align-items:flex-start; gap:12px; margin-bottom:12px}
   .head h2{margin:0 0 2px; font-size:17px}
   .head .sub{color:var(--muted); font-size:12px}
+  .head .headTitle{display:flex; align-items:center; gap:8px}
+  .head .trBtn{
+    font-size:11px; font-weight:400; padding:1px 6px; border-radius:4px;
+    border:1px solid #cddffe; color:var(--accent); background:#fff;
+  }
+  .head .trBtn:hover{background:var(--accent-soft)}
+  .head .trBtn.missing{
+    color:#fff; background:#e8933a; border-color:#e8933a; font-weight:700;
+  }
+  .head .trBtn.missing:hover{background:#d97f24; border-color:#d97f24}
+  .head .trInput{
+    font:inherit; font-size:15px; font-weight:600; padding:2px 6px; min-width:200px;
+    border:1px solid var(--accent); border-radius:4px; outline:none;
+  }
   .head .headActions{margin-left:auto; display:flex; gap:8px}
-  .cols{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:12px}
-  .card{background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:10px 12px 12px}
+  .cols{display:flex; flex-wrap:wrap; align-items:stretch; gap:12px}
+  .card{background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:10px 12px 12px; flex:0 1 auto}
   .card h3{margin:0 0 8px; font-size:13px; color:#374151}
   .hint{color:var(--muted); font-size:12px; margin:0 0 8px}
   .field{display:flex; flex-direction:row; align-items:center; gap:6px; margin-bottom:7px}
-  .field > span{
+  .field > span:not(.dateWrap){
     font-size:12px; color:#4b5563; flex:none; white-space:nowrap;
     min-width:var(--label-w); text-align:right;
   }
-  .field > span::after{content:':'}
+  .field > span:not(.dateWrap)::after{content:':'}
+  /* 日期输入空值时隐藏浏览器自带的 yyyy/mm/日 占位，改为显示「选择日期」 */
+  .dateWrap{position:relative; display:flex; align-items:center; flex:1; min-width:0}
+  .dateWrap input{width:100%}
+  .dateWrap[data-empty="1"] input:not(:focus){color:transparent}
+  .dateHint{
+    position:absolute; left:8px; top:50%; transform:translateY(-50%);
+    font-style:normal; font-size:12px; color:var(--muted); pointer-events:none;
+  }
+  .dateWrap:not([data-empty="1"]) .dateHint,
+  .dateWrap[data-empty="1"] input:focus ~ .dateHint{display:none}
   .field input,.field select{
     font:inherit; padding:3px 7px; border:1px solid var(--border); border-radius:5px;
     background:#fff; color:var(--text); outline:none; min-width:56px; flex:1;
@@ -84,23 +111,55 @@
   .field input:focus,.field select:focus{border-color:var(--accent)}
   .field input.invalid{border-color:var(--invalid); background:#fff5f5}
   .field input[readonly]{background:#f3f4f6; color:var(--muted)}
-  .statCols{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0 16px}
-  .statCols .field > span{min-width:54px}
-  .statCols .field input{min-width:0}
-  .basicCard .field > span{min-width:74px}
-  details{background:var(--panel); border:1px solid var(--border); border-radius:8px; margin-top:12px}
-  details > summary{cursor:pointer; padding:8px 12px; font-weight:600; user-select:none}
-  details > .body{padding:0 12px 12px}
-  .skillGrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:0 12px}
-  .skillGrid .field.wide{grid-column:1/-1}
-  .checks{display:flex; flex-wrap:wrap; gap:10px; padding-top:2px}
-  .checks label{display:flex; align-items:center; gap:4px; font-size:12px; color:#374151}
-  .adv textarea{
-    width:100%; height:260px; font:12px/1.5 Consolas,"Courier New",monospace;
-    border:1px solid var(--border); border-radius:6px; padding:8px; resize:vertical;
+  .field input:disabled{background:#f3f4f6; color:var(--muted)}
+  .statCols{display:grid; grid-template-columns:max-content max-content; justify-content:start; gap:0 12px}
+  .statGroup{
+    display:grid; grid-template-columns:max-content 76px;
+    align-items:center; column-gap:6px; row-gap:6px;
   }
-  .row{display:flex; align-items:center; gap:10px; margin-top:8px}
-  .err{color:var(--invalid); font-size:12px; white-space:pre-wrap}
+  .statGroup .field{display:contents}
+  .statGroup .field > span{min-width:0}
+  .statCols .field input{width:100%; min-width:0; max-width:none}
+  .basicCard .field > span{min-width:36px}
+  .basicCard .field input,.basicCard .field select{max-width:200px}
+  /* 神器的基础属性：标签收紧到和基础信息一致的 36px，避免右侧对齐撑出大左边距 */
+  .statCard .field > span{min-width:36px}
+  .eeCard .field > span{min-width:48px}
+  /* 卡片宽度按内容自适应，扩展信息由脚本对齐到基础信息的实际宽度 */
+  .basicCard,.eeCard{flex:0 0 auto}
+  .skillGrid{display:flex; flex-wrap:wrap; gap:6px 18px}
+  .skillGrid .field{margin:0; flex:none}
+  .skillGrid .field > span,.skillTop .field > span{min-width:0}
+  .skillGrid .field input{flex:none; width:64px; min-width:0}
+  .skillOpts{display:flex; flex-wrap:wrap; gap:6px 14px; margin-bottom:9px}
+  .skillOpts .optTypeLbl{font-size:12px; font-weight:600; color:#4b5563}
+  .optTypeRow{align-items:center; gap:6px 12px; padding:6px 9px; background:#f8fafc; border:1px solid #e5e7eb; border-radius:6px}
+  .optTypeRow .optTypeLbl{font-size:12px; font-weight:600; color:#374151}
+  .optTypeSep{color:#cbd5e1; font-weight:400}
+  .skillOpts label{display:flex; align-items:center; gap:4px; font-size:12px; color:#374151}
+  .skillTop{display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:7px}
+  .skillTop .field{margin:0; flex:none}
+  .skillTop .field > input{flex:none; width:170px}
+  .skillCard{margin-top:12px}
+  .skillCardHead{display:flex; align-items:center; gap:12px; margin-bottom:8px}
+  .skillCardHead h3{margin:0}
+  .skillCardHead .optCount{font-size:12px; font-weight:600; color:#4b5563}
+  .skillCardHead .addOptBtn{margin-left:auto; font-size:12px; padding:2px 10px}
+  .skillOption{
+    position:relative;
+    border:1px solid var(--border); border-radius:6px;
+    padding:8px 10px 2px; margin-bottom:8px; background:#fcfdff;
+  }
+  .skillOption .skillTop{margin-bottom:6px}
+  .skillOption .delOptBtn{
+    position:absolute; top:6px; right:8px;
+    font-size:12px; padding:2px 8px; color:var(--invalid); border-color:#f3c6c6;
+  }
+  .checks{display:flex; flex-wrap:wrap; gap:10px; padding-top:2px}
+  .field input[type="checkbox"]{
+    flex:none; width:auto; min-width:0; padding:0; border:0; border-radius:0; background:transparent;
+  }
+  .checks label{display:flex; align-items:center; gap:4px; font-size:12px; color:#374151}
   footer{
     display:flex; align-items:center; gap:16px; padding:6px 14px;
     background:var(--panel); border-top:1px solid var(--border); font-size:12px; color:var(--muted);
@@ -126,14 +185,50 @@
   }
   .transTable td input:focus{border-color:var(--accent); background:#fff}
   .transTable td.ref{color:var(--muted); font-size:12px; width:33%; word-break:break-all}
-  .badge{display:inline-block; margin-left:6px; padding:0 5px; border-radius:8px; background:#ffe8cc; color:#b35c00; font-size:10px}
   .muted{color:var(--muted)}
+  /* 标题区的图片位：点击导入原图，缺图显示内联 SVG 占位 */
+  .headImgs{display:flex; gap:10px; flex:none; align-items:flex-end}
+  .imgWrap{display:flex; flex-direction:column; align-items:center; gap:2px; width:56px}
+  .imgWrap.wide{width:128px}
+  .imgSlot{
+    width:56px; height:56px; padding:0; display:flex; align-items:center; justify-content:center;
+    background:#f7f8fb; border:1px solid var(--border); border-radius:6px; overflow:hidden;
+  }
+  .imgSlot.wide{width:128px; height:56px}
+  .imgSlot:hover{border-color:var(--accent); background:#fff}
+  .imgSlot img{width:100%; height:100%; object-fit:contain; display:block}
+  .imgSlot:disabled{opacity:.55; cursor:not-allowed}
+  .imgWrap.missing .imgSlot{border-style:dashed; border-color:#e0b489; background:#fff8ec}
+  .imgCap{font-size:11px; color:var(--muted); white-space:nowrap; line-height:1.2}
+  .imgWrap.missing .imgCap{color:#b35c00}
+  .listFilter{display:flex; align-items:center; gap:5px; margin:0 10px 6px; font-size:12px; color:#4b5563}
+  .listFilter input[type="checkbox"]{flex:none; margin:0}
+  .listFilter.disabled{opacity:.5}
+  .list .item .meta .miss{color:#b35c00; margin-right:4px}
+  .dirChip{
+    font-size:12px; color:#374151; border:1px solid var(--border); border-radius:10px;
+    padding:1px 8px; background:#f7f8fb; max-width:220px; overflow:hidden;
+    text-overflow:ellipsis; white-space:nowrap;
+  }
+  .dirChip.missing{color:#b35c00; border-color:#ffe0b3; background:#fff8ec}
+  #toasts{position:fixed; top:14px; right:14px; z-index:9999; display:flex; flex-direction:column; gap:8px; pointer-events:none}
+  #toasts .toast{
+    max-width:340px; padding:8px 12px; border-radius:6px; font-size:12px; line-height:1.5;
+    color:#fff; background:#374151; box-shadow:0 6px 18px rgba(15,23,42,.18);
+    opacity:0; transform:translateY(-6px); transition:opacity .16s ease, transform .16s ease;
+  }
+  #toasts .toast.show{opacity:1; transform:none}
+  #toasts .toast.ok{background:#15803d}
+  #toasts .toast.err{background:#b91c1c}
 </style>
 </head>
 <body>
+<div id="toasts"></div>
 <header>
   <div class="title">HeroData / ArtifactData 编辑器</div>
   <div class="toolbar">
+    <span id="activeDir" class="dirChip" title="当前生效的保存目录（文件会直接覆盖这里）">未绑定目录</span>
+    <button id="reauthorizeBtn" hidden>重新授权</button>
     <button id="bindDirBtn" hidden>选择保存目录</button>
     <button id="exportBtn" class="primary" disabled>保存到 data</button>
     <button id="resetAllBtn" disabled>放弃全部修改</button>
@@ -164,9 +259,53 @@
 (function () {
   'use strict';
 
-  var HERO_ROLES = ['warrior', 'knight', 'manauser', 'assassin', 'mage', 'ranger'];
-  var HERO_ATTRS = ['fire', 'ice', 'wind', 'light', 'dark', 'aether'];
-  var HIT_TYPES = ['normal', 'crit', 'crushing', 'miss'];
+  var HERO_ROLES = [
+    ['warrior', '战士'],
+    ['knight', '骑士'],
+    ['assassin', '潜行者'],
+    ['ranger', '射手'],
+    ['mage', '魔导士'],
+    ['manauser', '精灵师']
+  ];
+  var HERO_ATTRS = [
+    ['fire', '火焰'],
+    ['ice', '寒气'],
+    ['earth', '自然'],
+    ['light', '光明'],
+    ['dark', '黑暗'],
+    ['aether', '以太']
+  ];
+  // 专属装备（ex_equip）属性：存储值固定英文；基础值在游戏内每种属性固定，选择属性即自动写入
+  // 现有数据里 7 种属性的基础值完全一致，无需手工填写
+  var EE_STATS = [
+    ['att_rate', '攻击%', 0.07],
+    ['max_hp_rate', '生命%', 0.07],
+    ['def_rate', '防御%', 0.07],
+    ['speed', '速度', 5],
+    ['cri', '暴率%', 0.06],
+    ['acc', '命中%', 0.08],
+    ['res', '抗性%', 0.08]
+  ];
+  function eeBaseValue(type) {
+    for (var i = 0; i < EE_STATS.length; i++) {
+      if (EE_STATS[i][0] === type) return EE_STATS[i][2];
+    }
+    return 0;
+  }
+
+  // 自身刻印（self_devotion）属性：各档位数值由「属性 + 星级」决定，编辑器只需选择属性
+  var SD_STATS = [
+    ['att_rate', '攻击%'],
+    ['max_hp_rate', '生命%'],
+    ['def_rate', '防御%'],
+    ['cri', '暴率%'],
+    ['acc', '命中%'],
+    ['res', '抗性%'],
+    ['coop', '夹攻%'],
+    ['att', '攻击'],
+    ['max_hp', '生命'],
+    ['def', '防御']
+  ];
 
   // 12 星座：存储值仍为英文 key，仅下拉显示中文提示
   var ZODIAC = [
@@ -176,31 +315,36 @@
   ];
 
   var STAT_FIELDS = [
-    { key: 'atk', label: 'atk', kind: 'int' },
-    { key: 'hp', label: 'hp', kind: 'int' },
-    { key: 'def', label: 'def', kind: 'int' },
-    { key: 'spd', label: 'spd', kind: 'int' },
-    { key: 'chc', label: 'chc (%)', kind: 'pct' },
-    { key: 'chd', label: 'chd (%)', kind: 'pct' },
-    { key: 'eff', label: 'eff (%)', kind: 'pct' },
-    { key: 'efr', label: 'efr (%)', kind: 'pct' },
-    { key: 'dac', label: 'dac (%)', kind: 'pct' },
-    { key: 'cp', label: 'cp', kind: 'int' }
+    { key: 'atk', label: '攻击', kind: 'int' },
+    { key: 'hp', label: '生命', kind: 'int' },
+    { key: 'def', label: '防御', kind: 'int' },
+    { key: 'spd', label: '速度', kind: 'int' },
+    { key: 'chc', label: '暴击 (%)', kind: 'pct' },
+    { key: 'chd', label: '暴伤 (%)', kind: 'pct' },
+    { key: 'eff', label: '命中 (%)', kind: 'pct' },
+    { key: 'efr', label: '抗性 (%)', kind: 'pct' },
+    { key: 'dac', label: '夹攻 (%)', kind: 'pct' },
+    { key: 'cp', label: '战力', kind: 'int' }
   ];
 
-  var SKILL_NUM_FIELDS = [
+  // rate / pow 为约定俗成的缩写，保留英文
+  var SKILL_BASE_FIELDS = [
     ['rate', 'rate'],
     ['pow', 'pow'],
-    ['targets', 'targets'],
-    ['selfHpScaling', 'selfHpScaling'],
-    ['selfAtkScaling', 'selfAtkScaling'],
-    ['selfDefScaling', 'selfDefScaling'],
-    ['selfSpdScaling', 'selfSpdScaling'],
-    ['extraSelfHpScaling', 'extraSelfHpScaling'],
-    ['extraSelfDefScaling', 'extraSelfDefScaling'],
-    ['extraSelfAtkScaling', 'extraSelfAtkScaling'],
-    ['cdmgIncrease', 'cdmgIncrease'],
-    ['penetration', 'penetration']
+    ['targets', '目标数']
+  ];
+
+  // 不常用字段：默认折叠，勾选后才显示输入框
+  var SKILL_OPT_FIELDS = [
+    ['penetration', '穿透'],
+    ['cdmgIncrease', '暴伤增加'],
+    ['selfHpScaling', '自身生命加成'],
+    ['selfAtkScaling', '自身攻击加成'],
+    ['selfDefScaling', '自身防御加成'],
+    ['selfSpdScaling', '自身速度加成'],
+    ['extraSelfHpScaling', '额外自身生命'],
+    ['extraSelfDefScaling', '额外自身防御'],
+    ['extraSelfAtkScaling', '额外自身攻击']
   ];
 
   var state = {
@@ -214,7 +358,8 @@
     translations: [],
     locale: null,
     onlyMissing: false,
-    showOtherMissing: false
+    showOtherMissing: false,
+    imageSkin: ''
   };
 
   var els = {
@@ -227,6 +372,8 @@
     status: document.getElementById('status'),
     fileInfo: document.getElementById('fileInfo'),
     dirInfo: document.getElementById('dirInfo'),
+    activeDir: document.getElementById('activeDir'),
+    reauthorizeBtn: document.getElementById('reauthorizeBtn'),
     bindDirBtn: document.getElementById('bindDirBtn'),
     heroCount: document.getElementById('heroCount'),
     artifactCount: document.getElementById('artifactCount'),
@@ -240,6 +387,23 @@
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
+  // 右上角轻提示：kind = 'ok' | 'err' | ''（中性）
+  function showToast(text, kind) {
+    var host = document.getElementById('toasts');
+    if (!host) return;
+    var el = document.createElement('div');
+    el.className = 'toast' + (kind ? ' ' + kind : '');
+    el.textContent = text;
+    host.appendChild(el);
+    requestAnimationFrame(function () { el.classList.add('show'); });
+    setTimeout(function () {
+      el.classList.remove('show');
+      setTimeout(function () {
+        if (el.parentNode) el.parentNode.removeChild(el);
+      }, 200);
+    }, 2800);
+  }
+
   function getPath(obj, path) {
     return path.split('.').reduce(function (o, k) { return o == null ? undefined : o[k]; }, obj);
   }
@@ -290,6 +454,23 @@
     if (id === 'zh') return 'zh（中文）';
     if (id === 'en') return 'en（English）';
     return id;
+  }
+  // 标题区快捷翻译按钮的短标签
+  function localeShort(id) {
+    if (id === 'zh') return '中';
+    if (id === 'ja') return '日';
+    if (id === 'ko') return '韩';
+    return String(id).toUpperCase();
+  }
+  // 可编辑翻译的语言：英文即原文（key），无需翻译，故排除
+  function translationLocales() {
+    return state.translations.filter(function (t) { return t.id !== 'en'; });
+  }
+  // 该语言对当前条目是否缺少翻译（未填 / 空串）
+  // 译文与原文相同不算缺失：联动 / 塔罗类条目的官方译名本来就和英文一致（如 3F）
+  function localeMissing(t, key) {
+    var v = t.data[key];
+    return typeof v !== 'string' || v === '';
   }
   function findLocale(id) {
     for (var i = 0; i < state.translations.length; i++) {
@@ -369,6 +550,17 @@
   }
 
   function updateDirInfo(message) {
+    if (els.activeDir) {
+      if (dataDirHandle) {
+        els.activeDir.textContent = '目录：' + dataDirHandle.name;
+        els.activeDir.title = '当前生效的保存目录（' + dataDirHandle.name + '），保存会直接覆盖其中的文件';
+        els.activeDir.classList.remove('missing');
+      } else {
+        els.activeDir.textContent = '未绑定目录';
+        els.activeDir.title = '尚未绑定保存目录，点「选择保存目录」选择 data 文件夹';
+        els.activeDir.classList.add('missing');
+      }
+    }
     if (!els.dirInfo) return;
     if (message) {
       els.dirInfo.textContent = message;
@@ -484,6 +676,7 @@
       updateDirInfo('已绑定保存目录，但没有找到 cache/herodata.json 等标准数据文件');
       return;
     }
+    await refreshImageIndex();
     await applyFolderSources(sources);
   }
 
@@ -504,6 +697,659 @@
     await writable.close();
   }
 
+  /* ---------- 图片（cachedimages）：目录清单、预览、原图导入 ---------- */
+  var IMG_PLACEHOLDER_SVG = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">'
+    + '<rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="#b9c2cc" stroke-width="1.6"/>'
+    + '<circle cx="8.5" cy="10" r="1.8" fill="#b9c2cc"/>'
+    + '<path d="M4 17l5-5 4 4 3-3 4 4" fill="none" stroke="#b9c2cc" stroke-width="1.6"/>'
+    + '</svg>';
+
+  // 目录文件名清单：null = 未加载（不做缺图判断），{} = 目录里没有任何文件
+  var imageIndex = { heroes: null, artifacts: null };
+  var imageUrls = [];
+
+  function imageDirName(type) {
+    return type === 'artifact' ? 'artifacts' : 'heroes';
+  }
+
+  function releaseImageUrls() {
+    imageUrls.forEach(function (url) {
+      try { URL.revokeObjectURL(url); } catch (e) { /* 忽略 */ }
+    });
+    imageUrls = [];
+  }
+
+  async function listDirNames(parts) {
+    if (!dataDirHandle) return null;
+    try {
+      var dir = dataDirHandle;
+      for (var i = 0; i < parts.length; i++) dir = await dir.getDirectoryHandle(parts[i]);
+      var names = {};
+      for await (var entry of dir.values()) {
+        if (entry.kind !== 'file') continue;
+        // 编辑器只认原图：@80 这类烤制副本不参与缺图判断与覆盖确认
+        if (/@\d+\.png$/i.test(entry.name)) continue;
+        names[entry.name] = true;
+      }
+      return names;
+    } catch (e) {
+      return {}; // 目录不存在视为没有图片
+    }
+  }
+
+  async function refreshImageIndex() {
+    if (!dataDirHandle) {
+      imageIndex.heroes = null;
+      imageIndex.artifacts = null;
+      return;
+    }
+    imageIndex.heroes = await listDirNames(['cachedimages', 'heroes']);
+    imageIndex.artifacts = await listDirNames(['cachedimages', 'artifacts']);
+  }
+
+  // 条目对应的图片文件名：由 code 推导，与 app 侧本地缓存命名一致
+  // skinVariant 为空表示基础形象；皮肤图片命名为 {code}_{variant}_s/_l.png
+  function imageSpecs(type, item, skinVariant) {
+    var code = String((item && item.code) || '').trim();
+    if (!code) return [];
+    if (skinVariant) code += '_' + skinVariant;
+    if (type === 'artifact') {
+      return [{ kind: 'ico', label: '图标', file: code + '_ico.png' }];
+    }
+    return [
+      { kind: 's', label: '头像', file: code + '_s.png' },
+      // 横幅是横向长图（204×89 这类），槽位也用宽扁的
+      { kind: 'l', label: '横幅', file: code + '_l.png', wide: true }
+    ];
+  }
+
+  // 当前正在预览的皮肤（只影响图片位与导入目标，不写入 JSON）
+  function activeSkinVariant(item) {
+    var variants = item && Array.isArray(item.skins) ? item.skins : [];
+    return variants.indexOf(state.imageSkin) >= 0 ? state.imageSkin : '';
+  }
+
+  function imageState(type, spec) {
+    var idx = type === 'artifact' ? imageIndex.artifacts : imageIndex.heroes;
+    if (!idx) return { known: false, exists: false };
+    return { known: true, exists: !!idx[spec.file] };
+  }
+
+  // 缺图标签：只做检测，不写盘
+  function missingImageTags(type, item) {
+    var specs = imageSpecs(type, item);
+    if (!specs.length) return ['无 code'];
+    var idx = type === 'artifact' ? imageIndex.artifacts : imageIndex.heroes;
+    if (!idx) return [];
+    // 低星神器固定用占位图，不参与检测
+    if (type === 'artifact' && Number((item || {}).rarity) < 3) return [];
+    var tags = [];
+    specs.forEach(function (spec) {
+      var st = imageState(type, spec);
+      if (!st.exists) tags.push('缺' + spec.label);
+    });
+    if (type === 'hero' && Array.isArray(item.skins) && item.skins.length) {
+      var missingSkin = item.skins.some(function (variant) {
+        var prefix = String(item.code || '').trim() + '_' + variant;
+        return !idx[prefix + '_s.png'] || !idx[prefix + '_l.png'];
+      });
+      if (missingSkin) tags.push('缺皮肤图');
+    }
+    return tags;
+  }
+
+  function pickImageFile() {
+    return new Promise(function (resolve) {
+      var input = document.createElement('input');
+      input.type = 'file';
+      input.accept = 'image/*';
+      var done = false;
+      function finish(file) {
+        if (done) return;
+        done = true;
+        resolve(file || null);
+      }
+      input.addEventListener('change', function () { finish(input.files && input.files[0]); });
+      input.addEventListener('cancel', function () { finish(null); });
+      input.click();
+    });
+  }
+
+  // 标题区图片位：头像/横幅/图标；缺图显示内联占位
+  function imageSlotsHtml(item) {
+    var type = state.type;
+    var skin = type === 'hero' ? activeSkinVariant(item) : '';
+    var specs = imageSpecs(type, item, skin);
+    var disabledReason = '';
+    if (!specs.length) disabledReason = '先填 code';
+    else if (type === 'artifact' && Number((item || {}).rarity) < 3) disabledReason = '低星占位';
+
+    if (disabledReason) {
+      return '<div class="headImgs"><div class="imgWrap">'
+        + '<button type="button" class="imgSlot" disabled title="' + esc(disabledReason) + '">'
+        + IMG_PLACEHOLDER_SVG + '</button>'
+        + '<span class="imgCap">' + esc(disabledReason) + '</span>'
+        + '</div></div>';
+    }
+
+    return '<div class="headImgs">' + specs.map(function (spec) {
+      var st = imageState(type, spec);
+      // 正常状态不显示「头像 / 横幅」文案，只在缺图时提示
+      var cap = st.known && !st.exists ? '缺' : '';
+      return '<div class="imgWrap' + (st.known && !st.exists ? ' missing' : '') + (spec.wide ? ' wide' : '') + '">'
+        + '<button type="button" class="imgSlot' + (spec.wide ? ' wide' : '') + '" data-img="' + spec.kind + '"'
+        + ' data-file="' + esc(spec.file) + '"'
+        + ' data-dir="cachedimages/' + imageDirName(type) + '"'
+        + ' title="' + esc(spec.file + '（点击导入原图）') + '">' + IMG_PLACEHOLDER_SVG + '</button>'
+        + (cap ? '<span class="imgCap">' + esc(cap) + '</span>' : '')
+        + '</div>';
+    }).join('') + '</div>';
+  }
+
+  // 把图片位替换成绑定目录里的真实文件（本地读取，不联网）
+  async function hydrateImageSlots() {
+    if (!dataDirHandle) return;
+    var slots = Array.prototype.slice.call(els.editor.querySelectorAll('.imgSlot[data-file]'));
+    for (var i = 0; i < slots.length; i++) {
+      var slot = slots[i];
+      var file = slot.getAttribute('data-file');
+      var dirSpec = slot.getAttribute('data-dir');
+      if (!file || !dirSpec) continue;
+      try {
+        var dir = dataDirHandle;
+        var parts = dirSpec.split('/');
+        for (var p = 0; p < parts.length; p++) dir = await dir.getDirectoryHandle(parts[p]);
+        var handle = await dir.getFileHandle(file);
+        var blob = await handle.getFile();
+        if (!document.contains(slot)) return; // 期间编辑器已被重绘
+        var url = URL.createObjectURL(blob);
+        imageUrls.push(url);
+        slot.innerHTML = '<img alt="" src="' + url + '">';
+      } catch (e) {
+        // 文件不存在：保留占位
+      }
+    }
+  }
+
+  async function importImage(kind) {
+    var type = state.type;
+    var item = curItem();
+    if (!item) return;
+    if (!dataDirHandle) {
+      window.alert('请先点「选择保存目录」绑定 data 目录');
+      return;
+    }
+    var code = String(item.code || '').trim();
+    if (!code) {
+      window.alert('请先填写 code，图片按 code 命名');
+      return;
+    }
+
+    var dirName = imageDirName(type);
+    var specs = imageSpecs(type, item, type === 'hero' ? activeSkinVariant(item) : '');
+    var spec = specs.filter(function (s) { return s.kind === kind; })[0];
+    if (!spec) return;
+    var fileName = spec.file;
+    var fileParts = ['cachedimages', dirName, fileName];
+
+    if (!(type === 'artifact' ? imageIndex.artifacts : imageIndex.heroes)) await refreshImageIndex();
+    var idx = type === 'artifact' ? imageIndex.artifacts : imageIndex.heroes;
+    if (idx && idx[fileName] && !window.confirm('已存在 ' + fileName + '，覆盖吗？')) return;
+
+    var file = await pickImageFile();
+    if (!file) return;
+
+    els.status.textContent = '正在写入 ' + fileName + '…';
+    try {
+      // 头像：原图落盘 + 补 40/80 烤制副本；神器图标：原图 + 补 40 副本；横幅直接用原图
+      if (type === 'hero' && spec.kind === 's') {
+        await writeHeroImageWithBakes(fileName, file);
+      } else if (type === 'artifact') {
+        await writeArtifactImageWithBake(fileName, file);
+      } else {
+        await writeDataDir(fileParts, file);
+      }
+    } catch (e) {
+      showToast('写入失败：' + (e && e.message ? e.message : e), 'err');
+      els.status.textContent = '图片写入失败';
+      return;
+    }
+
+    await refreshImageIndex();
+    renderList();
+    renderEditor();
+    syncToolbar();
+    updateStatus();
+    els.status.textContent = '已写入 cachedimages/' + dirName + '/' + fileName;
+  }
+
+  /* ---------- codex 图片源（只针对当前角色，串行 + 限速，避免被源站限流） ---------- */
+  var CODEX_BASE = 'https://e7codex.com';
+  /* 两次请求之间的最小间隔（毫秒）：源站没有公开配额，宁可慢一点 */
+  var CODEX_INTERVAL = 300;
+
+  var codexChain = Promise.resolve();
+  var codexLastAt = 0;
+  var codexUnits = null;
+  var codexByName = null;
+  var codexByCode = null;
+
+  // 全局串行：所有 codex 请求排队，间隔不足 CODEX_INTERVAL 就等待
+  function codexFetch(url) {
+    var task = codexChain.then(function () {
+      var wait = Math.max(0, CODEX_INTERVAL - (Date.now() - codexLastAt));
+      return new Promise(function (resolve) { setTimeout(resolve, wait); }).then(function () {
+        codexLastAt = Date.now();
+        return fetch(url, { cache: 'no-store' });
+      });
+    });
+    codexChain = task.then(function () {}, function () {});
+    return task;
+  }
+
+  function normalizeName(value) {
+    return String(value == null ? '' : value).trim().toLowerCase();
+  }
+
+  // units.json 一次拉取后缓存；同时建立「code -> 基础单位」索引（拉取一律以 code 为准）
+  async function loadCodexIndex() {
+    if (codexUnits) return codexUnits;
+    var res = await codexFetch(CODEX_BASE + '/data/units.json');
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    var json = await res.json();
+    var list = Array.isArray(json) ? json : Object.values(json || {});
+    codexByName = {};
+    codexByCode = {};
+    list.forEach(function (unit) {
+      if (!unit || String(unit.variant || '')) return; // 只索引基础单位
+      var name = normalizeName(unit.hero_name || unit.name);
+      if (name && !codexByName[name]) codexByName[name] = unit;
+      var code = String(unit.base_id || '');
+      if (code && !codexByCode[code]) codexByCode[code] = unit;
+    });
+    codexUnits = list;
+    return list;
+  }
+
+  /*
+   * 取某个 code 在 codex 里的全部单位（基础 + 皮肤）。
+   * 完全按 code 匹配，不参考英雄名：code 对不上 codex 就视为没有素材。
+   */
+  function codexUnitsByCode(code) {
+    var clean = String(code == null ? '' : code).trim();
+    if (!clean || !codexByCode[clean]) return null;
+    var all = codexUnits.filter(function (unit) {
+      return String(unit.base_id || '') === clean;
+    });
+    var variants = {};
+    all.forEach(function (unit) {
+      var variant = String(unit.variant || '');
+      if (/^s\d+$/i.test(variant)) variants[variant] = true;
+    });
+    return { base: codexByCode[clean], all: all, variants: Object.keys(variants).sort() };
+  }
+
+  // 从 artworks 里挑出指定后缀的图片地址；文件名通常是 face_{base}_{suffix}.png，
+  // 皮肤的形态（plant 等）会多一段 variant，差分立绘带 _sd01 这类后缀
+  function codexArtworkUrl(unit, suffix) {
+    var arts = Array.isArray(unit && unit.artworks) ? unit.artworks : [];
+    var tail = '_' + suffix + '.png';
+    var ids = [
+      String((unit && unit.base_id) || '').trim(),
+      String((unit && unit.id) || '').trim()
+    ];
+    var i, k, path, name;
+    // 精确匹配：先按 base_id（c2186），再按 id（部分条目图片按 c2186_1 命名）
+    for (k = 0; k < ids.length; k++) {
+      if (!ids[k]) continue;
+      var exact = 'face_' + ids[k] + tail;
+      for (i = 0; i < arts.length; i++) {
+        path = String(arts[i] || '');
+        if (path.split('/').pop() === exact) return CODEX_BASE + '/' + path.replace(/^\/+/, '');
+      }
+    }
+    // 兜底：排除 _sd 差分立绘，名字越短越优先（避免 plant / su 这类额外形态抢先）
+    var candidates = [];
+    for (i = 0; i < arts.length; i++) {
+      path = String(arts[i] || '');
+      name = path.split('/').pop();
+      if (name.slice(-tail.length) !== tail || /_sd\d+/i.test(name)) continue;
+      candidates.push({ path: path, len: name.length });
+    }
+    candidates.sort(function (a, b) { return a.len - b.len; });
+    return candidates.length ? CODEX_BASE + '/' + candidates[0].path.replace(/^\/+/, '') : null;
+  }
+
+  // 老数据里头像旁边可能有 @96 副本，原图直出后不再需要，能删就删（不存在就忽略）
+  async function removeCachedHeroFile(fileName) {
+    try {
+      var dir = dataDirHandle;
+      var parts = ['cachedimages', 'heroes'];
+      for (var i = 0; i < parts.length; i++) dir = await dir.getDirectoryHandle(parts[i]);
+      await dir.removeEntry(fileName);
+    } catch (e) {
+      // 文件不存在或无权限，忽略
+    }
+  }
+
+  /* ---------- 头像烤制：原图保留，旁边再落 40px / 80px 两份锐化副本 ---------- */
+  // 和 app/js/lib/artifactImage.js 同一套口径：裁透明边 → 连续折半缩 → unsharp(0.7 / 半径 1)
+  var AVATAR_BAKE_SIZES = [80];
+  var AVATAR_SHARPEN = 0.7;
+  /* 高光软上限：超过 235 的亮度压进 235~255，避免锐化把高光截断成一片白 */
+  var AVATAR_HIGHLIGHT_KNEE = 235;
+  /* 神器图标按 40px 显示：烤 80px 一份供浏览器下采样 */
+  var ARTIFACT_BAKE_SIZES = [80];
+
+  function bakeCanvas(width, height) {
+    var canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    return canvas;
+  }
+
+  function canvasFromImage(image, width, height) {
+    var canvas = bakeCanvas(width, height);
+    var ctx = canvas.getContext('2d');
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(image, 0, 0, width, height);
+    return canvas;
+  }
+
+  // 按 alpha 裁成以内容为中心的正方形（全透明时原样返回）
+  function cropCanvasToContent(canvas) {
+    var ctx = canvas.getContext('2d');
+    var { width, height } = canvas;
+    var data = ctx.getImageData(0, 0, width, height).data;
+    var minX = width, minY = height, maxX = -1, maxY = -1;
+
+    for (var y = 0; y < height; y++) {
+      for (var x = 0; x < width; x++) {
+        if (data[(y * width + x) * 4 + 3] < 16) continue;
+        if (x < minX) minX = x;
+        if (x > maxX) maxX = x;
+        if (y < minY) minY = y;
+        if (y > maxY) maxY = y;
+      }
+    }
+    if (maxX < 0) return canvas;
+
+    var contentWidth = maxX - minX + 1;
+    var contentHeight = maxY - minY + 1;
+    var side = Math.min(Math.max(contentWidth, contentHeight), width, height);
+    var cropX = Math.max(0, Math.min(width - side, Math.round(minX + contentWidth / 2 - side / 2)));
+    var cropY = Math.max(0, Math.min(height - side, Math.round(minY + contentHeight / 2 - side / 2)));
+
+    var out = bakeCanvas(side, side);
+    out.getContext('2d').drawImage(canvas, cropX, cropY, side, side, 0, 0, side, side);
+    return out;
+  }
+
+  // 连续折半缩小到目标尺寸
+  function downscaleCanvas(canvas, target) {
+    var current = canvas;
+    while (current.width / 2 >= target) {
+      current = canvasFromImage(current, Math.round(current.width / 2), Math.round(current.height / 2));
+    }
+    return canvasFromImage(current, target, target);
+  }
+
+  // unsharp mask：原图 + amount × (原图 - 3×3 高斯模糊)；跳过半透明像素
+  function unsharpCanvas(canvas) {
+    var ctx = canvas.getContext('2d');
+    var size = canvas.width;
+    var source = ctx.getImageData(0, 0, size, size);
+    var pixels = source.data;
+    var blurred = ctx.createImageData(size, size);
+    var target = blurred.data;
+    var weights = [1, 2, 1, 2, 4, 2, 1, 2, 1];
+
+    for (var y = 0; y < size; y++) {
+      for (var x = 0; x < size; x++) {
+        var sum = [0, 0, 0];
+        var weightSum = 0;
+        for (var ky = -1; ky <= 1; ky++) {
+          for (var kx = -1; kx <= 1; kx++) {
+            var sy = Math.min(size - 1, Math.max(0, y + ky));
+            var sx = Math.min(size - 1, Math.max(0, x + kx));
+            var weight = weights[(ky + 1) * 3 + (kx + 1)];
+            var offset = (sy * size + sx) * 4;
+            sum[0] += pixels[offset] * weight;
+            sum[1] += pixels[offset + 1] * weight;
+            sum[2] += pixels[offset + 2] * weight;
+            weightSum += weight;
+          }
+        }
+        var out = (y * size + x) * 4;
+        target[out] = Math.round(sum[0] / weightSum);
+        target[out + 1] = Math.round(sum[1] / weightSum);
+        target[out + 2] = Math.round(sum[2] / weightSum);
+        target[out + 3] = pixels[out + 3];
+      }
+    }
+
+    for (var i = 0; i < pixels.length; i += 4) {
+      if (pixels[i + 3] < 96) continue;
+      for (var c = 0; c < 3; c++) {
+        var value = pixels[i + c];
+        var mixed = Math.max(0, value + AVATAR_SHARPEN * (value - target[i + c]));
+        if (mixed > AVATAR_HIGHLIGHT_KNEE) {
+          mixed = AVATAR_HIGHLIGHT_KNEE + (255 - AVATAR_HIGHLIGHT_KNEE)
+            * (1 - Math.exp(-(mixed - AVATAR_HIGHLIGHT_KNEE) / (255 - AVATAR_HIGHLIGHT_KNEE)));
+        }
+        pixels[i + c] = Math.round(mixed);
+      }
+    }
+
+    ctx.putImageData(source, 0, 0);
+    return canvas;
+  }
+
+  // blob → 1x / 2x 烤制 blob（与落盘文件名由调用方决定）
+  async function bakeAvatarBlobs(blob, sizes) {
+    var image = await createImageBitmap(blob);
+    var cropped = cropCanvasToContent(canvasFromImage(image, image.width, image.height));
+    var blobs = [];
+
+    for (var i = 0; i < sizes.length; i++) {
+      var canvas = unsharpCanvas(downscaleCanvas(cropped, sizes[i]));
+      blobs.push(await new Promise(function (resolve) {
+        canvas.toBlob(function (out) { resolve(out); }, 'image/png');
+      }));
+    }
+
+    return blobs;
+  }
+
+  // 头像落盘时顺带烤 80px 一份（界面按 40px 显示）；横幅原样写
+  async function writeHeroImageWithBakes(fileName, blob) {
+    await writeDataDir(['cachedimages', 'heroes', fileName], blob);
+    if (!/_s\.png$/i.test(fileName)) return;
+
+    var blobs = await bakeAvatarBlobs(blob, AVATAR_BAKE_SIZES);
+    for (var i = 0; i < AVATAR_BAKE_SIZES.length; i++) {
+      var bakedName = fileName.replace(/_s\.png$/i, '_s@' + AVATAR_BAKE_SIZES[i] + '.png');
+      await writeDataDir(['cachedimages', 'heroes', bakedName], blobs[i]);
+    }
+    // 老数据的 @96 高分副本不再使用
+    await removeCachedHeroFile(fileName.replace(/\.png$/i, '@96.png'));
+  }
+
+  // 图片落盘时顺带烤 80px 一份（界面按 40px 显示），原图保留
+  async function writeArtifactImageWithBake(fileName, blob) {
+    await writeDataDir(['cachedimages', 'artifacts', fileName], blob);
+    var blobs = await bakeAvatarBlobs(blob, ARTIFACT_BAKE_SIZES);
+    for (var i = 0; i < ARTIFACT_BAKE_SIZES.length; i++) {
+      var bakedName = fileName.replace(/\.png$/i, '@' + ARTIFACT_BAKE_SIZES[i] + '.png');
+      await writeDataDir(['cachedimages', 'artifacts', bakedName], blobs[i]);
+    }
+  }
+
+  // 头像/横幅写入：原图先落盘，头像再补烤制副本
+  async function codexSaveImage(url, fileName) {    var res = await codexFetch(url);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    var blob = await res.blob();
+    await writeHeroImageWithBakes(fileName, blob);
+  }
+
+  // 某个 code 需要拉取的文件列表（基础 + 皮肤，头像与横幅）
+  function codexJobsFor(code, found) {
+    var jobs = [];
+    function push(unit, prefix) {
+      [['s', prefix + '_s.png'], ['l', prefix + '_l.png']].forEach(function (pair) {
+        var url = codexArtworkUrl(unit, pair[0]);
+        if (url) jobs.push({ url: url, file: pair[1] });
+      });
+    }
+    push(found.base, code);
+    found.variants.forEach(function (variant) {
+      var unit = found.all.filter(function (u) { return String(u.variant) === variant; })[0];
+      if (unit) push(unit, code + '_' + variant);
+    });
+    return jobs;
+  }
+
+  /*
+   * 单角色同步：按 code 拉取基础与全部皮肤的头像 / 横幅，原图直接落盘并覆盖同名文件。
+   * 成功后把皮肤 variant 写回 item.skins。
+   */
+  async function syncHeroImagesFromCodex(key) {
+    var item = curItem();
+    if (state.type !== 'hero' || !item || key == null) return;
+    if (!dataDirHandle) {
+      showToast('请先点「选择保存目录」绑定 data 目录', 'err');
+      return;
+    }
+    var code = String(item.code || '').trim();
+    if (!code) {
+      showToast('请先填写 code，图片按 code 命名', 'err');
+      return;
+    }
+
+    els.status.textContent = '读取 codex 索引（units.json，约 1MB，仅一次）…';
+    try {
+      await loadCodexIndex();
+    } catch (e) {
+      showToast('读取 codex 索引失败：' + (e && e.message ? e.message : e), 'err');
+      els.status.textContent = 'codex 索引读取失败';
+      return;
+    }
+
+    var found = codexUnitsByCode(code);
+    if (!found) {
+      showToast('codex 里没有 code ' + code, 'err');
+      els.status.textContent = 'codex 未找到该 code';
+      return;
+    }
+
+    if (found.variants.length) item.skins = found.variants.slice();
+    else delete item.skins;
+    // 老数据没有上线日期时用 codex 的 released 补齐；已有值不覆盖，避免冲掉手改
+    if (!item.released && found.base.released) item.released = String(found.base.released);
+
+    var jobs = codexJobsFor(code, found);
+    if (!jobs.length) {
+      showToast('codex 没有返回可用的头像 / 横幅素材', 'err');
+      els.status.textContent = 'codex 未返回素材';
+      return;
+    }
+
+    var added = 0, failed = [];
+    for (var i = 0; i < jobs.length; i++) {
+      els.status.textContent = 'codex ' + (i + 1) + '/' + jobs.length + '：' + jobs[i].file + '…';
+      try {
+        await codexSaveImage(jobs[i].url, jobs[i].file);
+        added++;
+      } catch (e) {
+        failed.push(jobs[i].file);
+      }
+    }
+
+    await refreshImageIndex();
+    renderList();
+    renderEditor();
+    syncToolbar();
+    updateStatus();
+    els.status.textContent = 'codex 拉取完成：' + added + ' / ' + jobs.length + ' 张'
+      + (found.variants.length ? '（皮肤 ' + found.variants.join(' / ') + '）' : '（无皮肤）');
+    showToast('codex 拉取完成：' + added + ' / ' + jobs.length + ' 张'
+      + (failed.length ? '，失败 ' + failed.length : ''), failed.length ? 'err' : 'ok');
+    if (failed.length) showToast('失败：' + failed.slice(0, 3).join('、') + (failed.length > 3 ? '…' : ''), 'err');
+  }
+
+  /*
+   * 全量拉取：遍历英雄数据里所有 code，拉基础与皮肤的头像 / 横幅，覆盖 cachedimages/heroes。
+   * 全程串行 + 固定间隔，避免触发源站限流。
+   */
+  async function pullAllHeroImages() {
+    if (!dataDirHandle) {
+      showToast('请先点「选择保存目录」绑定 data 目录', 'err');
+      return;
+    }
+    var data = state.data.hero;
+    if (!data) {
+      showToast('尚未加载英雄数据', 'err');
+      return;
+    }
+
+    var targets = [];
+    Object.keys(data).forEach(function (name) {
+      var code = String((data[name] || {}).code || '').trim();
+      if (code) targets.push({ name: name, code: code });
+    });
+    if (!targets.length) {
+      showToast('没有可拉取的 code', 'err');
+      return;
+    }
+    if (!window.confirm('将按 code 拉取 ' + targets.length + ' 个角色的头像 / 横幅（含皮肤），'
+      + '并覆盖 cachedimages/heroes 下的同名文件。\n请求串行限速，耗时较长，是否继续？')) {
+      return;
+    }
+
+    els.status.textContent = '读取 codex 索引…';
+    try {
+      await loadCodexIndex();
+    } catch (e) {
+      showToast('读取 codex 索引失败：' + (e && e.message ? e.message : e), 'err');
+      els.status.textContent = 'codex 索引读取失败';
+      return;
+    }
+
+    var saved = 0, missed = 0, failed = [];
+    for (var i = 0; i < targets.length; i++) {
+      var target = targets[i];
+      var found = codexUnitsByCode(target.code);
+      if (!found) {
+        missed++;
+        continue;
+      }
+      if (found.variants.length) data[target.name].skins = found.variants.slice();
+      if (!data[target.name].released && found.base.released) data[target.name].released = String(found.base.released);
+      var jobs = codexJobsFor(target.code, found);
+      for (var j = 0; j < jobs.length; j++) {
+        els.status.textContent = 'codex ' + (i + 1) + '/' + targets.length + ' · '
+          + target.code + ' · ' + jobs[j].file;
+        try {
+          await codexSaveImage(jobs[j].url, jobs[j].file);
+          saved++;
+        } catch (e2) {
+          failed.push(jobs[j].file);
+        }
+      }
+    }
+
+    await refreshImageIndex();
+    renderList();
+    renderEditor();
+    syncToolbar();
+    updateStatus();
+    els.status.textContent = '全量拉取完成：写入 ' + saved + ' 张，无匹配 code ' + missed + ' 个，失败 ' + failed.length + ' 张';
+    showToast('全量拉取完成：写入 ' + saved + ' 张，无匹配 ' + missed + ' 个，失败 ' + failed.length + ' 张',
+      failed.length ? 'err' : 'ok');
+    if (failed.length) showToast('失败示例：' + failed.slice(0, 3).join('、') + (failed.length > 3 ? '…' : ''), 'err');
+  }
+
   function markSaved(type, localeId) {
     if (type === 'hero' || type === 'artifact') {
       state.original[type] = deepClone(state.data[type]);
@@ -516,19 +1362,27 @@
 
   async function trySave(text, type, localeId) {
     if (!dataDirHandle) {
-      els.status.textContent = '请先点「选择保存目录」绑定 data 目录';
+      els.status.textContent = '未绑定 data 目录：请先点「选择保存目录」';
+      window.alert('请先点「选择保存目录」绑定 data 目录后再保存。');
       return;
     }
 
     var parts = dataDirParts(type, localeId);
+    var btn = els.exportBtn;
+    if (btn) btn.textContent = '保存中…';
     try {
       await writeDataDir(parts, text);
       markSaved(type, localeId);
       els.status.textContent = '已保存到 data/' + parts.join('/');
+      if (btn) {
+        btn.textContent = '已保存 ✓';
+        setTimeout(function () { syncToolbar(); }, 1200);
+      }
     } catch (e) {
       var message = e && e.message ? e.message : e;
       els.status.textContent = '保存失败：' + message;
       window.alert('保存失败：' + message);
+      syncToolbar();
     }
   }
 
@@ -541,6 +1395,7 @@
       var handle = await window.showDirectoryPicker({ mode: 'readwrite' });
       dataDirHandle = handle;
       await idbSet('dataDir', handle);
+      if (els.reauthorizeBtn) els.reauthorizeBtn.hidden = true;
       updateDirInfo();
       renderAll();
       await loadFromDirHandle();
@@ -564,7 +1419,11 @@
     try {
       var perm = await handle.queryPermission({ mode: 'readwrite' });
       if (perm !== 'granted') {
-        updateDirInfo('之前选择的保存目录需要重新授权，点「选择保存目录」');
+        // 记住上次的目录，允许一键重新授权（浏览器重启后权限可能变回 prompt）
+        dataDirHandle = handle;
+        updateDirInfo('保存目录「' + handle.name + '」需要重新授权，点「重新授权」继续');
+        if (els.reauthorizeBtn) els.reauthorizeBtn.hidden = false;
+        renderAll();
         return;
       }
       dataDirHandle = handle;
@@ -573,6 +1432,25 @@
       renderAll();
     } catch (e) {
       updateDirInfo();
+    }
+  }
+
+  // 浏览器重启后权限会退回 prompt，这里在用户点击（手势）时重新申请，无需重选目录
+  async function reauthorizeDirectory() {
+    if (!dataDirHandle) return;
+    try {
+      var perm = await dataDirHandle.requestPermission({ mode: 'readwrite' });
+      if (perm !== 'granted') {
+        updateDirInfo('未获得目录读写权限，可点「选择保存目录」重新选择');
+        return;
+      }
+      if (els.reauthorizeBtn) els.reauthorizeBtn.hidden = true;
+      await idbSet('dataDir', dataDirHandle);
+      updateDirInfo();
+      await loadFromDirHandle();
+      renderAll();
+    } catch (e) {
+      window.alert('重新授权失败：' + (e && e.message ? e.message : e));
     }
   }
 
@@ -593,22 +1471,26 @@
       + '<input type="text" value="' + esc(value) + '" readonly></label>';
   }
   function selectField(label, path, value, options) {
+    // options 既支持纯值，也支持 [值, 显示文本] 形式
     var opts = options.slice();
-    if (value != null && opts.indexOf(value) < 0) opts.push(value);
+    var values = opts.map(function (o) { return Array.isArray(o) ? o[0] : o; });
+    if (value != null && values.indexOf(value) < 0) opts.push(value);
     return '<label class="field"><span>' + esc(label) + '</span>'
       + '<select data-path="' + esc(path) + '" data-kind="text">'
       + opts.map(function (o) {
-        return '<option value="' + esc(o) + '"' + (String(o) === String(value) ? ' selected' : '') + '>'
-          + esc(o === '' ? '（通用）' : o) + '</option>';
+        var v = Array.isArray(o) ? o[0] : o;
+        var text = Array.isArray(o) ? o[1] : o;
+        return '<option value="' + esc(v) + '"' + (String(v) === String(value) ? ' selected' : '') + '>'
+          + esc(text === '' ? '（通用）' : text) + '</option>';
       }).join('')
       + '</select></label>';
   }
 
   function zodiacField(label, path, value) {
     var v = value == null ? '' : String(value);
-    var opts = [['', '（未设置）']].concat(ZODIAC.map(function (z) {
-      return [z[0], z[0] + '（' + z[1] + '）'];
-    }));
+    var opts = ZODIAC.map(function (z) {
+      return [z[0], z[1]];
+    });
     var known = ZODIAC.some(function (z) { return z[0] === v; });
     if (v !== '' && !known) opts.push([v, v]);
     return '<label class="field"><span>' + esc(label) + '</span>'
@@ -632,35 +1514,234 @@
     return '<div class="statCols">' + group(['int']) + group(['pct']) + '</div>';
   }
 
-  function skillFields(name, skill) {
-    skill = skill || {};
-    var nums = SKILL_NUM_FIELDS.map(function (f) {
-      return inputField(f[1], 'skills.' + name + '.' + f[0], skill[f[0]], f[0] === 'targets' ? 'int' : 'num');
-    }).join('');
-    var hits = HIT_TYPES.map(function (t) {
-      var checked = (skill.hitTypes || []).indexOf(t) >= 0;
-      return '<label><input type="checkbox" data-path="skills.' + name + '.hitTypes" data-kind="hit" data-val="' + t + '"'
-        + (checked ? ' checked' : '') + '> ' + t + '</label>';
-    }).join('');
-    return '<div class="skillGrid">'
-      + nums
-      + '<div class="field wide"><span>hitTypes</span><div class="checks">' + hits + '</div></div>'
-      + inputField('note', 'skills.' + name + '.note', skill.note, 'text')
+  // 专属装备：ex_equip 为数组，项目内只使用第一项的 stat
+  function eeStat(item) {
+    var arr = item && Array.isArray(item.ex_equip) ? item.ex_equip : [];
+    return arr[0] && arr[0].stat ? arr[0].stat : null;
+  }
+
+  // 皮肤预览切换：只决定标题区图片位读/写哪一套图，不写入 JSON
+  function skinPreviewSelect(item) {
+    var variants = Array.isArray(item.skins) ? item.skins : [];
+    var current = activeSkinVariant(item);
+    var opts = [['', '基础']].concat(variants.map(function (v) {
+      return [v, v];
+    }));
+    return '<label class="field"><span>皮肤预览</span>'
+      + '<select data-kind="imageSkin"' + (variants.length ? '' : ' disabled')
+      + ' title="切换标题区显示/导入的皮肤图片">'
+      + opts.map(function (o) {
+        return '<option value="' + esc(o[0]) + '"' + (o[0] === current ? ' selected' : '') + '>'
+          + esc(o[1]) + '</option>';
+      }).join('')
+      + '</select>'
+      + '<button type="button" class="primary" id="codexSyncBtn" title="从 e7codex.com 拉取当前角色的头像 / 横幅 / 皮肤（覆盖同名文件）">更新</button>'
+      + '</label>';
+  }
+
+  function eeCard(item) {
+    var stat = eeStat(item) || {};
+    var type = stat.type == null ? '' : String(stat.type);
+    var opts = [['', '（无）']].concat(EE_STATS);
+    if (type && !EE_STATS.some(function (s) { return s[0] === type; })) opts.push([type, type]);
+
+    // 上线日期：存储格式 YYYY-MM-DD，直接对应 codex units.json 的 released 字段
+    var released = item.released == null ? '' : String(item.released);
+    var dateField = '<label class="field"><span>上线日期</span>'
+      + '<span class="dateWrap"' + (released ? '' : ' data-empty="1"') + '>'
+      + '<input type="date" data-path="released" data-kind="text"'
+      + ' value="' + esc(released) + '">'
+      + '<em class="dateHint">选择日期</em></span>'
+      + '</label>';
+
+    var select = '<label class="field"><span>专属装备</span>'
+      + '<select data-kind="eeType">'
+      + opts.map(function (o) {
+        return '<option value="' + esc(o[0]) + '"' + (o[0] === type ? ' selected' : '') + '>'
+          + esc(o[1]) + '</option>';
+      }).join('')
+      + '</select></label>';
+
+    return '<section class="card eeCard"><h3>扩展信息</h3>'
+      + dateField + sdSelect(item) + select + skinPreviewSelect(item) + '</section>';
+  }
+
+  // 自身刻印：数值由属性 + 星级决定，下拉里只选属性
+  function sdSelect(item) {
+    var sd = (item && item.self_devotion) || {};
+    var type = sd.type == null ? '' : String(sd.type);
+    var opts = SD_STATS.slice();
+    if (type && !SD_STATS.some(function (s) { return s[0] === type; })) opts.push([type, type]);
+
+    return '<label class="field"><span>自身刻印</span>'
+      + '<select data-kind="sdType">'
+      + opts.map(function (o) {
+        return '<option value="' + esc(o[0]) + '"' + (o[0] === type ? ' selected' : '') + '>'
+          + esc(o[1]) + '</option>';
+      }).join('')
+      + '</select></label>';
+  }
+
+  // 从现有英雄数据统计「属性|星级 → 各档位数值」，同一组合取出现次数最多的一组作为标准值
+  function sdGradeTable() {
+    var data = state.data.hero || {};
+    var groups = {};
+    Object.keys(data).forEach(function (k) {
+      var it = data[k] || {};
+      var sd = it.self_devotion;
+      if (!sd || sd.type == null || !sd.grades) return;
+      var key = sd.type + '|' + it.rarity;
+      var sig = JSON.stringify(sd.grades);
+      if (!groups[key]) groups[key] = {};
+      groups[key][sig] = (groups[key][sig] || 0) + 1;
+    });
+    var table = {};
+    Object.keys(groups).forEach(function (key) {
+      var g = groups[key], best = null, bestCount = -1;
+      Object.keys(g).forEach(function (sig) {
+        if (g[sig] > bestCount) { bestCount = g[sig]; best = sig; }
+      });
+      table[key] = JSON.parse(best);
+    });
+    return table;
+  }
+
+  // 找不到对应组合时返回 null，由调用方保留原值
+  function sdGradesFor(type, rarity) {
+    if (type == null || rarity == null) return null;
+    var table = sdGradeTable();
+    var grades = table[type + '|' + rarity];
+    return grades ? deepClone(grades) : null;
+  }
+
+  // 星级变化后按新的「属性 + 星级」重算档位数值
+  function syncSdGrades(item) {
+    var sd = item && item.self_devotion;
+    if (!sd || sd.type == null) return;
+    var grades = sdGradesFor(sd.type, item.rarity);
+    if (grades) sd.grades = grades;
+  }
+
+  // 不常用字段是否已有值（有值即视为勾选并显示）
+  function hasSkillOpt(skill, key) {
+    return skill[key] != null && skill[key] !== '';
+  }
+
+  function optField(label, path, value, visible) {
+    return '<label class="field optField" data-opt="' + esc(path) + '"' + (visible ? '' : ' style="display:none"') + '>'
+      + '<span>' + esc(label) + '</span>'
+      + '<input type="text" inputmode="decimal" data-path="' + esc(path) + '" data-kind="num"'
+      + ' value="' + esc(value == null ? '' : value) + '"></label>';
+  }
+
+  // 技能 options 变体的类型：命中类型（暴击/闪避/白字/强击）+ 辅助类型（治疗/护盾）
+  // 显式存 options[i].damageTypes（多选），替代应用里按 option 名称关键字判断的做法
+  // 伤害类可多选命中类型，治疗/护盾为互斥的辅助类型
+  var DAMAGE_TYPES = [
+    ['crit', '暴击'],
+    ['miss', '闪避'],
+    ['normal', '白字'],
+    ['crushing', '强击'],
+    ['heal', '治疗'],
+    ['barrier', '护盾']
+  ];
+  var SUPPORT_DAMAGE_TYPES = ['heal', 'barrier'];
+
+  // 历史数据没有 damageTypes 时，按 option 名称的关键字推断
+  function inferDamageType(name) {
+    var n = String(name == null ? '' : name);
+    if (n.indexOf('heal') >= 0) return 'heal';
+    if (n.indexOf('barrier') >= 0) return 'barrier';
+    if (n.indexOf('crit') >= 0) return 'crit';
+    if (n.indexOf('crushing') >= 0) return 'crushing';
+    if (n.indexOf('normal') >= 0) return 'normal';
+    if (n.indexOf('miss') >= 0) return 'miss';
+    return '';
+  }
+
+  // 读取 option 的类型列表：damageTypes > 旧字段 damageType > 名称推断
+  function optionDamageTypes(opt) {
+    opt = opt || {};
+    if (Array.isArray(opt.damageTypes)) {
+      return opt.damageTypes.filter(function (t) { return !!t; });
+    }
+    if (typeof opt.damageType === 'string') {
+      return opt.damageType ? [opt.damageType] : [];
+    }
+    var inferred = inferDamageType(opt.name);
+    return inferred ? [inferred] : [];
+  }
+
+  var HIT_DAMAGE_TYPES = ['crit', 'normal', 'crushing', 'miss'];
+
+  function damageTypeChecks(prefix, opt) {
+    var selected = optionDamageTypes(opt);
+    function box(t) {
+      return '<label><input type="checkbox" data-kind="optType" data-opt="' + esc(prefix) + '"'
+        + ' data-val="' + esc(t[0]) + '"' + (selected.indexOf(t[0]) >= 0 ? ' checked' : '') + '> '
+        + esc(t[1]) + '</label>';
+    }
+    return '<div class="skillOpts optTypeRow">'
+      + '<span class="optTypeLbl">命中类型</span>'
+      + DAMAGE_TYPES.filter(function (t) { return HIT_DAMAGE_TYPES.indexOf(t[0]) >= 0; }).map(box).join('')
+      + '<span class="optTypeSep">|</span>'
+      + '<span class="optTypeLbl">辅助类型</span>'
+      + DAMAGE_TYPES.filter(function (t) { return SUPPORT_DAMAGE_TYPES.indexOf(t[0]) >= 0; }).map(box).join('')
       + '</div>';
   }
 
+  // 技能形态：字段为 rate/pow/目标数 + 勾选的不常用字段
+  function optionFields(name, index, opt) {
+    opt = opt || {};
+    var prefix = 'skills.' + name + '.options.' + index + '.';
+
+    var toggles = SKILL_OPT_FIELDS.map(function (f) {
+      var html = '<label><input type="checkbox" data-kind="toggle" data-toggle="' + esc(prefix + f[0]) + '"'
+        + (hasSkillOpt(opt, f[0]) ? ' checked' : '') + '> ' + esc(f[1]) + '</label>';
+      // 暴伤提升至上限紧跟在「暴伤增加」勾选右侧
+      if (f[0] === 'cdmgIncrease') {
+        html += '<label><input type="checkbox" data-kind="flag" data-toggle="'
+          + esc(prefix + 'cdmgToMax') + '"' + (opt.cdmgToMax ? ' checked' : '') + '> 暴伤提升至上限</label>';
+      }
+      return html;
+    }).join('');
+
+    var nums = SKILL_BASE_FIELDS.map(function (f) {
+      return inputField(f[1], prefix + f[0], opt[f[0]], f[0] === 'targets' ? 'int' : 'num');
+    }).join('') + SKILL_OPT_FIELDS.map(function (f) {
+      return optField(f[1], prefix + f[0], opt[f[0]], hasSkillOpt(opt, f[0]));
+    }).join('');
+
+    return '<div class="skillOption">'
+      + '<div class="skillTop">'
+      + inputField('名称', prefix + 'name', opt.name, 'text')
+      + '<button type="button" class="delOptBtn" data-skill="' + esc(name) + '" data-index="' + index + '">删除</button>'
+      + '</div>'
+      + damageTypeChecks(prefix, opt)
+      + '<div class="skillOpts">' + toggles + '</div>'
+      + '<div class="skillGrid">' + nums + '</div>'
+      + '</div>';
+  }
+
+  // 技能卡片：标题行 = 技能名 + options 数量 + 增加按钮，下面直接是各形态
+  function skillCard(name, skill) {
+    skill = skill || {};
+    var opts = Array.isArray(skill.options) ? skill.options : [];
+    return '<section class="card skillCard">'
+      + '<div class="skillCardHead">'
+      + '<h3>' + esc(name) + '</h3>'
+      + '<span class="optCount">options（' + opts.length + '）</span>'
+      + '<button type="button" class="addOptBtn success" data-skill="' + esc(name) + '">新增</button>'
+      + '</div>'
+      + opts.map(function (o, i) { return optionFields(name, i, o); }).join('')
+      + '</section>';
+  }
+
   function heroTemplate(name, code) {
-    var slug = function (v) {
-      return String(v || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
-    };
-    var id = slug(name) || slug(code) || 'hero';
-    var questionCircle = 'https://raw.githubusercontent.com/fribbels/Fribbels-Epic-7-Optimizer/main/data/cachedimages/question_circle.png';
     function zeroStats() {
       return { atk: 0, hp: 0, def: 0, spd: 0, chc: 0.15, chd: 1.5, eff: 0, efr: 0, dac: 0.03, cp: 0 };
     }
     return {
-      _id: id,
-      assets: { icon: '', image: questionCircle, thumbnail: questionCircle },
       attribute: 'fire',
       calculatedStatus: {
         lv60SixStarFullyAwakened: zeroStats()
@@ -675,11 +1756,11 @@
         grades: { B: 0.06, A: 0.09, S: 0.12, SS: 0.15, SSS: 0.18 }
       },
       skills: {
-        S1: { hitTypes: [], options: [] },
-        S2: { hitTypes: [], options: [] },
-        S3: { hitTypes: [], options: [] }
+        S1: { options: [] },
+        S2: { options: [] },
+        S3: { options: [] }
       },
-      zodiac: ''
+      zodiac: 'ram'
     };
   }
 
@@ -722,19 +1803,21 @@
       return;
     }
 
-    var code = window.prompt('code（' + (isHero ? '例如 c1234，可留空' : '例如 efk21，必填') + '）', '');
+    var code = window.prompt('code（' + (isHero ? '例如 c1234' : '例如 efk21') + '，必填）', '');
     if (code === null) return;
     code = code.trim();
-    if (!isHero && !code) {
-      window.alert('神器 code 不能为空');
+    if (!code) {
+      window.alert(label + ' code 不能为空');
       return;
     }
-    if (code && codeInUse(data, code)) {
+    if (codeInUse(data, code)) {
       window.alert('code 已存在：' + code);
       return;
     }
 
     data[name] = isHero ? heroTemplate(name, code) : artifactTemplate(name, code);
+    // 新增英雄按默认「属性 + 星级」写入自身刻印数值
+    if (isHero) syncSdGrades(data[name]);
     state.selected[type] = name;
     state.search = '';
     els.search.value = '';
@@ -749,43 +1832,50 @@
     return ''
       + '<div class="cols">'
       + '<section class="card basicCard"><h3>基础信息</h3>'
-      + readOnlyField('name (key)', item.name)
-      + readOnlyField('code / _id', (item.code || '') + ' / ' + (item._id || ''))
-      + selectField('rarity', 'rarity', item.rarity, [1, 2, 3, 4, 5])
-      + selectField('role', 'role', item.role, HERO_ROLES)
-      + selectField('attribute', 'attribute', item.attribute, HERO_ATTRS)
-      + zodiacField('zodiac', 'zodiac', item.zodiac)
+      + readOnlyField('key', item.name)
+      + selectField('星级', 'rarity', item.rarity, [1, 2, 3, 4, 5])
+      + selectField('职业', 'role', item.role, HERO_ROLES)
+      + selectField('属性', 'attribute', item.attribute, HERO_ATTRS)
+      + zodiacField('星座', 'zodiac', item.zodiac)
       + '</section>'
-      + '<section class="card"><h3>6★ 60级 满觉醒</h3>'
-      + '<p class="hint">百分比按 % 填写，例如 150 表示 1.5</p>'
+      + eeCard(item)
+      + '<section class="card"><h3>基础面板（满级满觉醒）</h3>'
       + statFields('calculatedStatus.lv60SixStarFullyAwakened', status.lv60SixStarFullyAwakened)
       + '</section>'
       + '</div>'
-      + '<p class="hint" style="margin-top:12px">技能的倍率/威力改动会在应用启动时重新生成下拉选项；原始 options 保留不动，需要时在下方「高级 JSON」里维护。</p>'
-      + '<details open><summary>skills.S1</summary><div class="body">' + skillFields('S1', s.S1) + '</div></details>'
-      + '<details><summary>skills.S2</summary><div class="body">' + skillFields('S2', s.S2) + '</div></details>'
-      + '<details><summary>skills.S3</summary><div class="body">' + skillFields('S3', s.S3) + '</div></details>';
+      + skillCard('S1', s.S1)
+      + skillCard('S2', s.S2)
+      + skillCard('S3', s.S3);
   }
 
   function renderArtifact(item) {
     var stats = item.stats || {};
     return '<div class="cols">'
       + '<section class="card basicCard"><h3>基础信息</h3>'
-      + readOnlyField('name (key)', item.name)
-      + readOnlyField('code', item.code)
-      + selectField('rarity', 'rarity', item.rarity, [1, 2, 3, 4, 5])
-      + selectField('role', 'role', item.role, HERO_ROLES)
+      + readOnlyField('key', item.name)
+      + selectField('星级', 'rarity', item.rarity, [1, 2, 3, 4, 5])
+      + selectField('职业', 'role', item.role, [['', '（通用）']].concat(HERO_ROLES))
       + '</section>'
-      + '<section class="card"><h3>0 级基础属性</h3>'
-      + '<p class="hint">应用会按等级自动换算，这里填 0 级值</p>'
-      + inputField('attack', 'stats.attack', stats.attack, 'int')
-      + inputField('defense', 'stats.defense', stats.defense, 'int')
-      + inputField('health', 'stats.health', stats.health, 'int')
+      + '<section class="card statCard"><h3>基础属性（0级）</h3>'
+      + inputField('攻击', 'stats.attack', stats.attack, 'int')
+      + inputField('防御', 'stats.defense', stats.defense, 'int')
+      + inputField('生命', 'stats.health', stats.health, 'int')
       + '</section>'
       + '</div>';
   }
 
+  // 扩展信息卡片与基础信息同宽：以基础信息实际渲染宽度为准，不改变基础信息自身宽度
+  function alignEeCardWidth() {
+    var cols = els.editor.querySelector('.cols');
+    if (!cols) return;
+    var basic = cols.querySelector('.basicCard');
+    var ee = cols.querySelector('.eeCard');
+    if (!basic || !ee) return;
+    ee.style.width = basic.offsetWidth + 'px';
+  }
+
   function renderEditor() {
+    releaseImageUrls();
     if (state.type === 'translation') {
       renderTranslation();
       return;
@@ -799,25 +1889,44 @@
       return;
     }
     var dirty = isKeyDirty(state.type, key);
+    // 切到没有该皮肤的角色/神器 tab 时，皮肤预览回落到基础形象
+    if (state.imageSkin && (state.type !== 'hero'
+      || (Array.isArray(item.skins) ? item.skins : []).indexOf(state.imageSkin) < 0)) {
+      state.imageSkin = '';
+    }
     var dn = displayName(key);
+    var trLocales = translationLocales();
     var body = state.type === 'hero' ? renderHero(item) : renderArtifact(item);
     els.editor.innerHTML = ''
       + '<div class="head">'
-      + '<div><h2>' + esc(dn.name) + '</h2>'
-      + '<div class="sub">' + (dn.translated ? esc(key) + ' · ' : '')
-      + (state.type === 'hero' ? '英雄' : '神器') + ' · '
-      + esc(item.code || '') + '</div></div>'
+      + imageSlotsHtml(item)
+      + '<div><div class="headTitle"><h2>' + esc(dn.name) + '</h2>'
+      + trLocales.map(function (t) {
+        var missing = localeMissing(t, key);
+        return '<button type="button" class="trBtn' + (missing ? ' missing' : '') + '" data-locale-id="' + esc(t.id) + '"'
+          + ' title="' + (missing ? '未翻译，点击填写 ' : '编辑') + esc(localeLabel(t.id)) + '翻译">'
+          + esc(localeShort(t.id)) + '</button>';
+      }).join('')
+      + '</div>'
+      + '<div class="sub">' + [
+        (dn.translated ? esc(key) : ''),
+        esc(item.code || '')
+      ].filter(Boolean).join(' · ') + '</div></div>'
       + '<div class="headActions">'
       + '<button id="revertItemBtn"' + (dirty ? '' : ' disabled') + '>撤销此条修改</button>'
       + '</div></div>'
-      + body
-      + '<details class="adv"><summary>高级 JSON（当前条目）</summary><div class="body">'
-      + '<textarea id="jsonArea" spellcheck="false">' + esc(JSON.stringify(item, null, 2)) + '</textarea>'
-      + '<div class="row"><button id="applyJsonBtn">应用 JSON</button><span id="jsonErr" class="err"></span></div>'
-      + '</div></details>';
+      + body;
 
     document.getElementById('revertItemBtn').addEventListener('click', revertCurrent);
-    document.getElementById('applyJsonBtn').addEventListener('click', applyJson);
+    Array.prototype.forEach.call(document.querySelectorAll('.headTitle .trBtn'), function (btn) {
+      btn.addEventListener('click', function () {
+        startInlineTranslation(btn.parentNode, key, btn.getAttribute('data-locale-id'));
+      });
+    });
+    hydrateImageSlots();
+    alignEeCardWidth();
+    var codexBtn = document.getElementById('codexSyncBtn');
+    if (codexBtn) codexBtn.addEventListener('click', function () { syncHeroImagesFromCodex(key); });
   }
 
   function translationKeys(t) {
@@ -848,8 +1957,7 @@
       var has = Object.prototype.hasOwnProperty.call(t.data, k);
       var val = has ? t.data[k] : '';
       var missing = !has || val === '';
-      var untranslated = t.id !== 'en' && val !== '' && val === k;
-      if (state.onlyMissing && !missing && !untranslated) return false;
+      if (state.onlyMissing && !missing) return false;
       if (!q) return true;
       if (k.toLowerCase().indexOf(q) >= 0) return true;
       if (String(val).toLowerCase().indexOf(q) >= 0) return true;
@@ -864,11 +1972,10 @@
       var has = Object.prototype.hasOwnProperty.call(t.data, k);
       var val = has ? t.data[k] : '';
       var missing = !has || val === '';
-      var untranslated = t.id !== 'en' && val !== '' && val === k;
       var ref = others.map(function (o) { return o.data[k]; })
         .filter(function (v) { return v != null && v !== ''; }).join(' | ');
       return '<tr' + (missing ? ' class="missing"' : '') + '>'
-        + '<td class="k">' + esc(k) + (untranslated ? '<span class="badge">未译</span>' : '') + '</td>'
+        + '<td class="k">' + esc(k) + '</td>'
         + '<td><input data-locale="' + esc(t.id) + '" data-key="' + esc(k) + '" value="' + esc(val) + '"></td>'
         + '<td class="ref">' + esc(ref || '—') + '</td>'
         + '</tr>';
@@ -884,7 +1991,7 @@
       + '<button id="transExportBtn" class="primary"' + (dataDirHandle ? '' : ' disabled') + '>保存到 data</button>'
       + '</div></div>'
       + '<div class="transFilters">'
-      + '<label><input type="checkbox" id="onlyMissing"' + (state.onlyMissing ? ' checked' : '') + '> 仅显示缺失 / 未翻译</label>'
+      + '<label><input type="checkbox" id="onlyMissing"' + (state.onlyMissing ? ' checked' : '') + '> 仅显示缺失</label>'
       + '<label><input type="checkbox" id="showOther"' + (state.showOtherMissing ? ' checked' : '') + '> 显示其他语言独有的 key</label>'
       + '<span>显示 ' + shown.length + ' / ' + filtered.length
       + (filtered.length > LIMIT ? '（已截断，请用搜索缩小范围）' : '') + '</span>'
@@ -934,6 +2041,40 @@
     els.typeTabs.forEach(function (t) { t.classList.toggle('active', t.getAttribute('data-type') === state.type); });
   }
 
+  // 把容器（编辑器标题区）就地切换成输入框：回车/失焦保存，Esc 取消
+  function startInlineTranslation(container, key, localeId) {
+    var t = findLocale(localeId);
+    if (!t) return;
+    var cur = typeof t.data[key] === 'string' ? t.data[key] : '';
+    container.innerHTML = '<input class="trInput" value="' + esc(cur) + '" placeholder="' + esc('输入翻译名') + '">';
+    var input = container.querySelector('.trInput');
+    var done = false;
+
+    function commit(save) {
+      if (done) return;
+      done = true;
+      if (save) {
+        var v = input.value.trim();
+        if (v === '') {
+          if (Object.prototype.hasOwnProperty.call(t.original, key)) t.data[key] = '';
+          else delete t.data[key];
+        } else {
+          t.data[key] = v;
+        }
+      }
+      renderList();
+      softRenderEditor();
+    }
+
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); commit(true); }
+      else if (e.key === 'Escape') { e.preventDefault(); commit(false); }
+    });
+    input.addEventListener('blur', function () { commit(true); });
+    input.focus();
+    input.select();
+  }
+
   function renderList() {
     if (state.type === 'translation') {
       renderLocaleList();
@@ -946,7 +2087,8 @@
       els.list.innerHTML = '<div class="empty">尚未加载数据<br>点上方「选择保存目录」选择 data 目录</div>';
     } else {
       var q = state.search.trim().toLowerCase();
-      var keys = Object.keys(data).filter(function (k) {
+      // 按 JSON 中的顺序倒序展示，便于查看最新新增的条目
+      var keys = Object.keys(data).reverse().filter(function (k) {
         if (!q) return true;
         var code = String((data[k] || {}).code || '').toLowerCase();
         return k.toLowerCase().indexOf(q) >= 0
@@ -955,6 +2097,7 @@
       });
       keys.forEach(function (k) {
         var dn = displayName(k);
+        var miss = missingImageTags(state.type, data[k]);
         var btn = document.createElement('button');
         btn.className = 'item'
           + (state.selected[state.type] === k ? ' active' : '')
@@ -962,7 +2105,9 @@
         btn.setAttribute('data-key', k);
         btn.title = dn.translated ? k : '';
         btn.innerHTML = '<span class="nm">' + esc(dn.name) + '</span>'
-          + '<span class="meta">' + esc(dn.translated ? k : String((data[k] || {}).code || '')) + '</span>';
+          + '<span class="meta">'
+          + miss.map(function (t) { return '<span class="miss">' + esc(t) + '</span>'; }).join('')
+          + esc(String((data[k] || {}).released || '')) + '</span>';
         btn.addEventListener('click', function () {
           state.selected[state.type] = k;
           renderList();
@@ -972,7 +2117,9 @@
         });
         els.list.appendChild(btn);
       });
-      if (!keys.length) els.list.innerHTML = '<div class="empty">没有匹配项</div>';
+      if (!keys.length) {
+        els.list.innerHTML = '<div class="empty">没有匹配项</div>';
+      }
     }
     updateTabCounts();
   }
@@ -1006,14 +2153,14 @@
     syncAddButton();
     if (state.type === 'translation') {
       var t = curLocale();
-      els.exportBtn.disabled = !t || !dataDirHandle;
+      els.exportBtn.disabled = !t;
       els.resetAllBtn.disabled = !t;
       els.exportBtn.textContent = '保存到 data';
       els.fileInfo.textContent = t ? '当前翻译：' + localeLabel(t.id) + ' · ' + t.file : '';
       return;
     }
     var has = !!state.data[state.type];
-    els.exportBtn.disabled = !has || !dataDirHandle;
+    els.exportBtn.disabled = !has;
     els.resetAllBtn.disabled = !has;
     els.exportBtn.textContent = '保存到 data';
     els.fileInfo.textContent = has ? '当前文件：' + state.file[state.type] : '';
@@ -1047,8 +2194,49 @@
     updateStatus();
   }
 
+  // 布尔开关字段：勾选写入 true，取消时删除
+  function toggleBoolFlag(el) {
+    var item = curItem();
+    var path = el.getAttribute('data-toggle');
+    if (!item || !path) return;
+    if (el.checked) setPath(item, path, true);
+    else delPath(item, path);
+    finishFieldEdit();
+  }
+
+  // 勾选/取消勾选不常用技能字段：勾选时补 0 并显示输入框，取消时删除该字段
+  function toggleSkillOpt(el) {
+    var item = curItem();
+    var path = el.getAttribute('data-toggle');
+    if (!item || !path) return;
+    var wrap = els.editor.querySelector('.optField[data-opt="' + path + '"]');
+    var input = wrap ? wrap.querySelector('input') : null;
+    if (el.checked) {
+      if (input && input.value.trim() === '') input.value = '0';
+      var num = input ? Number(input.value) : 0;
+      setPath(item, path, isFinite(num) ? num : 0);
+      if (wrap) wrap.style.display = '';
+    } else {
+      delPath(item, path);
+      if (wrap) wrap.style.display = 'none';
+      if (input) input.value = '';
+    }
+    refreshDirtyMarks();
+    syncToolbar();
+    updateStatus();
+    var revertBtn = document.getElementById('revertItemBtn');
+    if (revertBtn) revertBtn.disabled = !isKeyDirty(state.type, curKey());
+  }
+
+  function syncDateWrap(el) {
+    var wrap = el && el.closest ? el.closest('.dateWrap') : null;
+    if (!wrap) return;
+    wrap.setAttribute('data-empty', el.value ? '0' : '1');
+  }
+
   function onFieldChange(e) {
     var el = e.target;
+    if (el.type === 'date') syncDateWrap(el);
     var localeId = el.getAttribute && el.getAttribute('data-locale');
     if (localeId) {
       var t = findLocale(localeId);
@@ -1066,22 +2254,66 @@
       updateStatus();
       return;
     }
+    if (el.getAttribute && el.getAttribute('data-kind') === 'toggle') {
+      toggleSkillOpt(el);
+      return;
+    }
+    var eeKind = el.getAttribute && el.getAttribute('data-kind');
+    if (eeKind === 'imageSkin') {
+      if (el.value === state.imageSkin) return;
+      state.imageSkin = el.value;
+      softRenderEditor();
+      return;
+    }
+    if (eeKind === 'optType') {
+      toggleOptionDamageType(el);
+      return;
+    }
+    if (eeKind === 'flag') {
+      toggleBoolFlag(el);
+      return;
+    }
+    if (eeKind === 'eeType') {
+      var eeItem = curItem();
+      if (!eeItem) return;
+      var newType = el.value;
+      if (newType === '') {
+        eeItem.ex_equip = [];
+      } else {
+        var prev = eeStat(eeItem) || {};
+        // 重复选中同一属性时保留原值；其余按属性固定的基础值写入
+        var keep = prev.type === newType && prev.value != null ? prev.value : eeBaseValue(newType);
+        var arr0 = Array.isArray(eeItem.ex_equip) ? eeItem.ex_equip.slice() : [];
+        arr0[0] = { stat: { type: newType, value: keep } };
+        eeItem.ex_equip = arr0;
+      }
+      finishFieldEdit();
+      return;
+    }
+    if (eeKind === 'sdType') {
+      var sdItem = curItem();
+      if (!sdItem) return;
+      var sdType = el.value;
+      var prevSd = sdItem.self_devotion || {};
+      var sdGrades = sdGradesFor(sdType, sdItem.rarity);
+      sdItem.self_devotion = {
+        type: sdType,
+        grades: sdGrades || (prevSd.grades ? deepClone(prevSd.grades) : {})
+      };
+      finishFieldEdit();
+      return;
+    }
     var path = el.getAttribute && el.getAttribute('data-path');
     if (!path) return;
     var item = curItem();
     if (!item) return;
     var kind = el.getAttribute('data-kind');
-    if (kind === 'hit') {
-      var arr = (getPath(item, path) || []).slice();
-      var v = el.getAttribute('data-val');
-      var idx = arr.indexOf(v);
-      if (el.checked && idx < 0) arr.push(v);
-      if (!el.checked && idx >= 0) arr.splice(idx, 1);
-      setPath(item, path, arr);
-    } else if (kind === 'bool') {
+    if (kind === 'bool') {
       setPath(item, path, !!el.checked);
     } else if (el.tagName === 'SELECT') {
       setPath(item, path, el.value);
+      // 星级变化会影响自身刻印各档位数值
+      if (path === 'rarity') syncSdGrades(item);
     } else if (kind === 'text') {
       var textValue = el.value.trim();
       el.classList.remove('invalid');
@@ -1104,11 +2336,67 @@
         setPath(item, path, num);
       }
     }
+    finishFieldEdit();
+  }
+
+  function finishFieldEdit() {
     refreshDirtyMarks();
     syncToolbar();
     updateStatus();
     var revertBtn = document.getElementById('revertItemBtn');
     if (revertBtn) revertBtn.disabled = !isKeyDirty(state.type, curKey());
+  }
+
+  // 局部刷新编辑器：保留滚动位置
+  function softRenderEditor() {
+    var scrollTop = els.editor.scrollTop;
+    renderEditor();
+    els.editor.scrollTop = scrollTop;
+    refreshDirtyMarks();
+    syncToolbar();
+    updateStatus();
+  }
+
+  // 新增一个 option：第一条直接命名为技能名（S1/S2/S3），其余按序号命名
+  function addSkillOption(name) {
+    var item = curItem();
+    if (!item || !name) return;
+    item.skills = item.skills || {};
+    var skill = item.skills[name] || (item.skills[name] = {});
+    if (!Array.isArray(skill.options)) skill.options = [];
+    var opt = {
+      name: skill.options.length === 0 ? name : name + ' option ' + (skill.options.length + 1),
+      damageTypes: []
+    };
+    skill.options.push(opt);
+    softRenderEditor();
+  }
+
+  function delSkillOption(name, index) {
+    var item = curItem();
+    var skill = item && item.skills ? item.skills[name] : null;
+    if (!skill || !Array.isArray(skill.options) || !(index in skill.options)) return;
+    var label = skill.options[index].name || '';
+    if (!window.confirm('删除 ' + name + ' 的第 ' + (index + 1) + ' 个 option' + (label ? '（' + label + '）' : '') + '？')) return;
+    skill.options.splice(index, 1);
+    softRenderEditor();
+  }
+
+  function onEditorClick(e) {
+    if (!e.target || !e.target.closest) return;
+    var imgBtn = e.target.closest('.imgSlot');
+    if (imgBtn) {
+      if (!imgBtn.disabled) importImage(imgBtn.getAttribute('data-img'));
+      return;
+    }
+    var target = e.target.closest('.addOptBtn, .delOptBtn');
+    if (!target) return;
+    var skillName = target.getAttribute('data-skill');
+    if (target.classList.contains('addOptBtn')) {
+      addSkillOption(skillName);
+    } else {
+      delSkillOption(skillName, Number(target.getAttribute('data-index')));
+    }
   }
 
   function revertCurrent() {
@@ -1128,24 +2416,93 @@
     renderAll();
   }
 
-  function applyJson() {
-    var key = curKey();
-    var area = document.getElementById('jsonArea');
-    var err = document.getElementById('jsonErr');
-    try {
-      var parsed = JSON.parse(area.value);
-      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
-        throw new Error('顶层必须是对象');
+  // 上游数据里的 _id 是冗余的 slug 标识，项目内无任何引用，读写时统一剔除
+  function stripHeroIds(data) {
+    Object.keys(data).forEach(function (k) {
+      var it = data[k];
+      if (it && typeof it === 'object' && !Array.isArray(it)) delete it._id;
+    });
+  }
+
+  // option 类型多选：治疗 / 护盾与命中类型互斥，治疗与护盾之间也互斥
+  function toggleOptionDamageType(el) {
+    var item = curItem();
+    var prefix = el.getAttribute('data-opt');
+    var val = el.getAttribute('data-val');
+    if (!item || !prefix || !val) return;
+    var opt = getPath(item, prefix.replace(/\.$/, ''));
+    if (!opt || typeof opt !== 'object') return;
+
+    var types = optionDamageTypes(opt).slice();
+    var isSupport = SUPPORT_DAMAGE_TYPES.indexOf(val) >= 0;
+    if (el.checked) {
+      if (isSupport) {
+        types = [val];
+      } else {
+        types = types.filter(function (t) { return SUPPORT_DAMAGE_TYPES.indexOf(t) < 0; });
+        if (types.indexOf(val) < 0) types.push(val);
       }
-      state.data[state.type][key] = parsed;
-      renderAll();
-    } catch (ex) {
-      err.textContent = 'JSON 错误：' + ex.message;
+    } else {
+      types = types.filter(function (t) { return t !== val; });
     }
+
+    // 统一用数组存储；清空时写空数组，表示明确「无类型」
+    delete opt.damageType;
+    opt.damageTypes = types;
+
+    // 同步同组勾选状态（互斥导致其他项被取消），不整块重绘
+    var group = el.closest ? el.closest('.skillOpts') : null;
+    if (group && group.querySelectorAll) {
+      Array.prototype.forEach.call(group.querySelectorAll('input[data-kind="optType"]'), function (cb) {
+        cb.checked = types.indexOf(cb.getAttribute('data-val')) >= 0;
+      });
+    }
+    finishFieldEdit();
+  }
+
+  // 保存时按编辑器的展示顺序排列类型，保证 JSON 里的数组顺序稳定
+  function sortDamageTypes(types) {
+    var order = DAMAGE_TYPES.map(function (t) { return t[0]; });
+    return types.slice().sort(function (a, b) {
+      var ai = order.indexOf(a);
+      var bi = order.indexOf(b);
+      return (ai < 0 ? order.length : ai) - (bi < 0 ? order.length : bi);
+    });
+  }
+
+  // 历史数据没有 damageTypes 时，保存前按 option 名称推断并落地，之后不再依赖名称
+  function materializeDamageTypes(data) {
+    Object.keys(data).forEach(function (k) {
+      var skills = (data[k] || {}).skills;
+      if (!skills) return;
+      Object.keys(skills).forEach(function (sn) {
+        var opts = (skills[sn] || {}).options;
+        if (!Array.isArray(opts)) return;
+        opts.forEach(function (o) {
+          if (!o || typeof o !== 'object') return;
+          if (Array.isArray(o.damageTypes)) {
+            delete o.damageType;
+            o.damageTypes = sortDamageTypes(o.damageTypes.filter(Boolean));
+            return;
+          }
+          if (typeof o.damageType === 'string') {
+            o.damageTypes = o.damageType ? [o.damageType] : [];
+            delete o.damageType;
+            return;
+          }
+          var dt = inferDamageType(o.name);
+          if (dt) o.damageTypes = [dt];
+        });
+      });
+    });
   }
 
   function buildExportText(type) {
     if (!state.data[type]) return '';
+    if (type === 'hero') {
+      stripHeroIds(state.data.hero);
+      materializeDamageTypes(state.data.hero);
+    }
     return JSON.stringify(state.data[type], null, state.indent[type]);
   }
 
@@ -1208,15 +2565,22 @@
     var codes = {};
     Object.keys(data).forEach(function (k) {
       var it = data[k] || {};
+
+      // code 是图片文件名的来源，英雄与神器都必填且不能重复
+      var code = String(it.code == null ? '' : it.code).trim();
+      if (!code) {
+        issues.push(k + '：缺少 code');
+      } else if (codes[code]) {
+        issues.push('code 重复：' + code + '（' + codes[code] + ' / ' + k + '）');
+      } else {
+        codes[code] = k;
+      }
+
       if (type === 'artifact') {
         var st = it.stats || {};
         ['attack', 'defense', 'health'].forEach(function (f) {
           if (!isFinite(Number(st[f]))) issues.push(k + '：stats.' + f + ' 不是数字');
         });
-        if (it.code != null) {
-          if (codes[it.code]) issues.push('code 重复：' + it.code + '（' + codes[it.code] + ' / ' + k + '）');
-          else codes[it.code] = k;
-        }
       } else {
         if (!it.calculatedStatus || !it.calculatedStatus.lv60SixStarFullyAwakened) {
           issues.push(k + '：缺少 calculatedStatus.lv60SixStarFullyAwakened');
@@ -1242,7 +2606,44 @@
         + (issues.length > 8 ? '\n…' : '') + '\n\n仍要保存吗？';
       if (!window.confirm(msg)) return;
     }
-    await trySave(buildExportText(type), type, null);
+    await saveToData(type);
+  }
+
+  // 保存当前数据文件，并把有改动的语言文件一并写回（标题区的快捷翻译也走这里）
+  async function saveToData(type) {
+    if (!dataDirHandle) {
+      els.status.textContent = '未绑定 data 目录：请先点「选择保存目录」';
+      window.alert('请先点「选择保存目录」绑定 data 目录后再保存。');
+      return;
+    }
+
+    var btn = els.exportBtn;
+    if (btn) btn.textContent = '保存中…';
+    try {
+      var parts = dataDirParts(type, null);
+      await writeDataDir(parts, buildExportText(type));
+      state.original[type] = deepClone(state.data[type]);
+
+      var changedLocales = state.translations.filter(function (t) { return localeChangedKeys(t).length > 0; });
+      for (var i = 0; i < changedLocales.length; i++) {
+        var t = changedLocales[i];
+        await writeDataDir(dataDirParts('translation', t.id), buildLocaleText(t));
+        t.original = deepClone(t.data);
+      }
+
+      renderAll();
+      els.status.textContent = '已保存到 data/' + parts.join('/')
+        + (changedLocales.length ? '，并更新 ' + changedLocales.length + ' 个语言文件' : '');
+      if (btn) {
+        btn.textContent = '已保存 ✓';
+        setTimeout(function () { syncToolbar(); }, 1200);
+      }
+    } catch (e) {
+      var message = e && e.message ? e.message : e;
+      els.status.textContent = '保存失败：' + message;
+      window.alert('保存失败：' + message);
+      syncToolbar();
+    }
   }
 
   function resetAll() {
@@ -1268,12 +2669,14 @@
   }
 
   function loadData(json, type, name, indent) {
+    if (type === 'hero') stripHeroIds(json);
     state.data[type] = json;
     state.original[type] = deepClone(json);
     state.file[type] = name || state.file[type];
     state.indent[type] = indent || '  ';
     var keys = Object.keys(json);
-    state.selected[type] = keys.length ? keys[0] : null;
+    // 列表按 JSON 顺序倒序展示，默认选中最后一条（即列表最上方、最新新增的条目）
+    state.selected[type] = keys.length ? keys[keys.length - 1] : null;
     state.type = type;
     state.search = '';
     els.search.value = '';
@@ -1321,8 +2724,13 @@
   els.addItemBtn.addEventListener('click', addItem);
   els.editor.addEventListener('input', onFieldChange);
   els.editor.addEventListener('change', onFieldChange);
+  els.editor.addEventListener('click', onEditorClick);
+  els.editor.addEventListener('focusout', function (e) {
+    if (e.target && e.target.type === 'date') syncDateWrap(e.target);
+  });
 
   els.bindDirBtn.addEventListener('click', bindSaveDirectory);
+  if (els.reauthorizeBtn) els.reauthorizeBtn.addEventListener('click', reauthorizeDirectory);
 
   document.addEventListener('keydown', function (e) {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
@@ -1341,6 +2749,7 @@
     els.bindDirBtn.hidden = false;
   }
   updateDirInfo();
+  syncAddButton();
   restoreSaveDirectory();
 
   window.__editor = {

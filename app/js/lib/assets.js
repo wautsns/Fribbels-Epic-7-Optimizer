@@ -32,7 +32,7 @@ const assetsBySet = {
 
 const assetsByElement = {
     "dark": "./assets/elementdark.png",
-    "wind": "./assets/elementearth.png",
+    "earth": "./assets/elementearth.png",
     "fire": "./assets/elementfire.png",
     "ice": "./assets/elementice.png",
     "light": "./assets/elementlight.png",

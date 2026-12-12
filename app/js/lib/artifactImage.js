@@ -1,29 +1,29 @@
 /*
  * 神器图标 / 英雄头像的统一处理。
  *
- * 原始素材是攻略站的大图（神器 300~1200px）或 112px 的英雄头像，
- * 而界面里这些图只会以 32px（英雄表、神器列）和 48px（装备卡的英雄头像）两种尺寸出现，
- * 直接把大图交给浏览器「一步缩到位」会把细节拉平（efr30 这类光斑美术特别明显）。
+ * 原始素材是攻略站的大图（神器 116×128 起）或 112px 的英雄头像，
+ * 而界面里这两类图都按 40px 显示——统一落盘 80px 烤制图，由浏览器下采样
+ * （直接把大图交给浏览器「一步缩到位」会把细节拉平，efr30 这类光斑美术特别明显）。
  *
  * 所以统一在处理阶段落盘，之后所有地方都直接读处理好的图：
  *   1) 裁掉四周透明留白（内容只占画布 82%~100%），同样的格子美术能大 10%~18%
- *   2) 连续折半缩到两个尺寸：64px（32px 的 2 倍）和 96px（32px 的 3 倍 / 48px 的 2 倍）
+ *   2) 连续折半缩到目标尺寸
  *   3) 轻度 unsharp（强度 0.7 / 半径 1）：宁可利一点也不糊，1.2 以上会出现白边
- *
- * 为什么要两个尺寸：64px 在 100% 缩放的屏幕上最合适（32→缩 2 倍、48→缩 1.33 倍，锐化留得住）；
- * 而 200% 缩放的屏幕上 48px 卡片需要 96 个物理像素，所以再存一份 96px 供 srcset 使用。
- * 单独只烤 96px 反而更差——32px 要缩 3 倍，锐化会被平均掉。
+ *      亮部超过 235 时走软上限压缩而不是截断成纯白，避免高光糊成一片
  */
 
 const Jimp = require('jimp');
 
-/* 主尺寸：英雄表 / 神器列 32px 的 2 倍 */
+/* 主尺寸：32px 图标的 2 倍（历史保留，当前只用于 processBuffer 的默认值） */
 const PROCESSED_SIZE = 64;
-/* 高分辨率尺寸：48px 卡片在 200% 缩放屏下的物理像素数（也是 32px 的 3 倍） */
-const HIGH_RES_SIZE = 96;
+/* 神器图标在界面上按 40px 显示，烤 80px 一份交给浏览器下采样 */
+const ICON_SIZE = 80;
 /* unsharp 强度，0 表示只缩不锐化；实测 0.7 是“变利但不发脏”的点 */
 const SHARPEN = 0.7;
 const SHARPEN_RADIUS = 1;
+/* 高光软上限：锐化把亮部推过 235 后不再截断成 255，而是压缩进 235~255，
+   避免高光糊成一片白（观感上像“发亮”） */
+const HIGHLIGHT_KNEE = 235;
 
 /* 连续折半缩小（每次 2 倍，多步滤波），比一次性缩到目标尺寸干净得多 */
 function downscale(source, target) {
@@ -85,6 +85,16 @@ function cropToContent(source) {
     return image.crop(cropX, cropY, side, side);
 }
 
+/* 高光软上限：235 以下原样返回，以上用指数曲线压进 235~255，不产生硬截断 */
+function softHighlight(value) {
+    if (value <= HIGHLIGHT_KNEE) {
+        return value;
+    }
+
+    return HIGHLIGHT_KNEE
+        + (255 - HIGHLIGHT_KNEE) * (1 - Math.exp(-(value - HIGHLIGHT_KNEE) / (255 - HIGHLIGHT_KNEE)));
+}
+
 /* unsharp mask：原图 + 强度 × (原图 - 模糊图)；只动 RGB、跳过半透明像素，避免透明边缘发光 */
 function unsharp(image, amount, radius) {
     if (!amount) {
@@ -101,7 +111,7 @@ function unsharp(image, amount, radius) {
             if (original.a < 96) continue;
 
             const soft = Jimp.intToRGBA(blurred.getPixelColor(x, y));
-            const mix = (value, blurredValue) => Math.max(0, Math.min(255, Math.round(value + amount * (value - blurredValue))));
+            const mix = (value, blurredValue) => Math.round(softHighlight(Math.max(0, value + amount * (value - blurredValue))));
 
             sharpened.setPixelColor(
                 Jimp.rgbaToInt(mix(original.r, soft.r), mix(original.g, soft.g), mix(original.b, soft.b), original.a),
@@ -126,12 +136,8 @@ async function processBuffer(buffer, size = PROCESSED_SIZE) {
     return processed.getBufferAsync(Jimp.MIME_PNG);
 }
 
-/*
- * 一次读图、产出两个尺寸（64 + 96），落盘时各写一份。
- * 只解码/裁剪一次，两份都从同一个 clone 出发，避免重复裁切（cropToContent 会改图）。
- * 源图是全透明的（官方就没有这张图）时返回 { blank: true }，调用方据此回落占位图。
- */
-async function processVariants(buffer) {
+/* 神器图标：烤 80px 一份；源图全透明时返回 { blank: true } 让调用方回落占位图 */
+async function processIcon(buffer) {
     const image = await Jimp.read(buffer);
 
     if (!hasContent(image)) {
@@ -139,23 +145,16 @@ async function processVariants(buffer) {
     }
 
     return {
-        base: await processImage(image, PROCESSED_SIZE).getBufferAsync(Jimp.MIME_PNG),
-        high: await processImage(image, HIGH_RES_SIZE).getBufferAsync(Jimp.MIME_PNG),
+        baked: await processImage(image, ICON_SIZE).getBufferAsync(Jimp.MIME_PNG),
     };
-}
-
-/* 从主尺寸路径推出高分辨率路径：xxx.png -> xxx@96.png */
-function highResPath(basePath) {
-    return String(basePath).replace(/\.png$/i, `@${HIGH_RES_SIZE}.png`);
 }
 
 module.exports = {
     PROCESSED_SIZE,
-    HIGH_RES_SIZE,
+    ICON_SIZE,
     SHARPEN,
     hasContent,
     processImage,
     processBuffer,
-    processVariants,
-    highResPath,
+    processIcon,
 };

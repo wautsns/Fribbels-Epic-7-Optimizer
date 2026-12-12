@@ -304,11 +304,6 @@ input, button {
   width: 38px;
 }
 
-#optimizer-equipped-section .gear-preview-row .itemDisplayEquippedHero,
-#heroes-equipped-section .gear-preview-row .itemDisplayEquippedHero {
-  height: 40px;
-}
-
 #optimizer-equipped-section .gear-preview-row .itemDisplayMaterial,
 #heroes-equipped-section .gear-preview-row .itemDisplayMaterial {
   padding-right: 6px;
@@ -525,9 +520,8 @@ input, button {
 
 .itemDisplayEquippedHero {
   /*width: 45px;*/
-  /* 装备卡里的英雄头像：处理版是 64px，48 = 64 × 3/4（4 像素缩成 3 像素的整齐比例），
-     比 45 少缩一点、锐化保留更多；卡片 padding 12px，上下各溢出 9px，不会和主属性行重叠 */
-  height: 48px;
+  /* 装备卡里的英雄头像：与英雄列表 / GVG 列表统一 40px（用 _s@80.png 下采样显示） */
+  height: 40px;
   position: relative;
   top: 50%;
   transform: translateY(-50%);
@@ -913,6 +907,18 @@ input[type=number]::-webkit-outer-spin-button {
   height: 32px;
 }
 
+/* 英雄列表的头像列：40px，与装备区预览行里的头像一致 */
+.heroGridIcon.heroGridAvatarIcon {
+  width: 40px;
+  height: 40px;
+}
+
+/* 英雄列表的神器列：同样 40px */
+.heroGridIcon.heroGridArtifactIcon {
+  width: 40px;
+  height: 40px;
+}
+
 .displayNone {
   display: none;
 }
@@ -1194,7 +1200,7 @@ input[type=number]::-webkit-outer-spin-button {
   display: block;
   position: absolute;
   top: 0px;
-  width: 48px;
+  width: 40px;
   left: 0px;
 }
 .inputImprintImage {
@@ -2472,10 +2478,11 @@ input[type=submit].gvgFilterClear {
 }
 /*
  * 作业表：ag-grid 需要固定高度（flex 自适应会在初始化时拿到 0 高度导致不渲染），
- * 所以写死固定像素。当前值 314px 由 TableHeights.fit('gvg', N) 实测得出。
+ * 所以写死固定像素。当前值 270px（5 行 × 44px + 外壳 50），
+ * 行高因为 40px 头像从 36 提到 44，通过少显示 1 行把总高度让给下方的角色条目区。
  */
 .gvgTableContainer {
-  height: 314px;
+  height: 270px;
   margin-top: 4px;
   overflow: hidden;
 }
@@ -2483,9 +2490,9 @@ input[type=submit].gvgFilterClear {
   height: 100%;
   width: 100%;
 }
-/* 进攻阵容角色条目：6 行 × 36px + 外壳 ≈ 266px（固定，不参与压缩） */
+/* 进攻阵容角色条目：6 行 × 44px + 外壳 ≈ 314px（固定，不参与压缩） */
 .gvgTeamHeroesContainer {
-  height: 266px;
+  height: 314px;
   margin-top: 8px;
   overflow: hidden;
 }

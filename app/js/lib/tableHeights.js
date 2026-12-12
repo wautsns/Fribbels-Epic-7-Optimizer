@@ -20,7 +20,7 @@ const TABLES = {
     heroes: {
         container: '.heroesTableContainer',
         grid: '#heroes-table',
-        rowHeight: 36,
+        rowHeight: 44,
     },
     builds: {
         container: '.buildsTableContainer',
@@ -35,12 +35,12 @@ const TABLES = {
     gvg: {
         container: '.gvgTableContainer',
         grid: '#gvg-plans-table',
-        rowHeight: 36,
+        rowHeight: 44,
     },
     gvgHeroes: {
         container: '.gvgTeamHeroesContainer',
         grid: '#gvg-team-heroes',
-        rowHeight: 36,
+        rowHeight: 44,
     },
     gvgBuilds: {
         container: '.gvgTeamBuildsContainer',

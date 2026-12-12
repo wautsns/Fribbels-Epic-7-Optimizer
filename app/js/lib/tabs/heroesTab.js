@@ -565,7 +565,7 @@ const elementsByFilter = {
     elementFilter: [
         "fireElementFilter",
         "iceElementFilter",
-        "windElementFilter",
+        "earthElementFilter",
         "lightElementFilter",
         "darkElementFilter",
         "aetherElementFilter",
@@ -612,7 +612,7 @@ function setupEventListeners() {
     // Elements
     setupFilterListener("fireElementFilter", "elementFilter", "fire");
     setupFilterListener("iceElementFilter", "elementFilter", "ice");
-    setupFilterListener("windElementFilter", "elementFilter", "wind");
+    setupFilterListener("earthElementFilter", "elementFilter", "earth");
     setupFilterListener("lightElementFilter", "elementFilter", "light");
     setupFilterListener("darkElementFilter", "elementFilter", "dark");
     setupFilterListener("aetherElementFilter", "elementFilter", "aether");

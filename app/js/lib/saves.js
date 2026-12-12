@@ -287,7 +287,6 @@ function getDateString() {
 }
 
 global.euglmomorainData = {
-    "_id": "euglmomorain",
     "name": "Euglmomorain",
     "moonlight": true,
     "rarity": 3,

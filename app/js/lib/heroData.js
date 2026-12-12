@@ -4,7 +4,51 @@ var eesByName = {};
 
 global.DataLoader = require('./dataLoader');
 
-// The raw herodata.json leaves some skill options empty (support skills, new heroes), the
+/*
+ * option 的 damageTypes 是多选：一个 option 可以声明多种命中类型，
+ * 这里按勾选的类型展开成「每个类型一个 option」（原名称 + 类型后缀）。
+ * 展开后每个 option 只带单一 damageType，与运行时一次伤害计算一一对应。
+ */
+function expandOptionDamageTypes(options) {
+    const expanded = [];
+    for (const option of options) {
+        if (!option || typeof option !== 'object' || !Array.isArray(option.damageTypes)) {
+            expanded.push(option);
+            continue;
+        }
+
+        const types = option.damageTypes
+            .filter(Boolean)
+            // 与编辑器的命中类型顺序保持一致：暴击、闪避、白字、强击
+            .sort((a, b) => hitTypeOrder(a) - hitTypeOrder(b));
+        delete option.damageTypes;
+
+        if (types.length <= 1) {
+            // 空数组表示明确「无类型」，空串可阻止再按名称回退
+            option.damageType = types[0] || '';
+            expanded.push(option);
+            continue;
+        }
+
+        for (const type of types) {
+            expanded.push(Object.assign({}, option, {
+                name: (option.name || '') + ' ' + type,
+                damageType: type,
+            }));
+        }
+    }
+    return expanded;
+}
+
+// 命中类型的展示顺序（与编辑器一致）：暴击、闪避、白字、强击；未知类型排在最后
+const HIT_TYPE_ORDER = ['crit', 'miss', 'normal', 'crushing'];
+
+function hitTypeOrder(hitType) {
+    const index = HIT_TYPE_ORDER.indexOf(hitType);
+    return index < 0 ? HIT_TYPE_ORDER.length : index;
+}
+
+// The raw herodata.json leaves some skills without options (support skills, new heroes), the
 // app relies on every skill having at least one option, so they are filled in here.
 function normalizeSkillOptions() {
     Object.keys(heroesByName).forEach(name => {
@@ -13,9 +57,9 @@ function normalizeSkillOptions() {
 
         if (!hero.skills) {
             hero.skills = {
-                S1: { hitTypes: ['normal'], options: [] },
-                S2: { hitTypes: ['normal'], options: [] },
-                S3: { hitTypes: ['normal'], options: [] },
+                S1: { options: [] },
+                S2: { options: [] },
+                S3: { options: [] },
             };
         }
 
@@ -29,31 +73,9 @@ function normalizeSkillOptions() {
                 skillData.options = [];
             }
 
-            const hitTypes = Array.isArray(skillData.hitTypes) ? skillData.hitTypes : [];
-
-            for (const hitType of hitTypes) {
-                if (!hitType) continue;
-
-                if (!skillData.options.find(option => option && option.name && option.name.includes(hitType))) {
-                    skillData.options.push({
-                        name: skill + ' ' + hitType,
-                        rate: skillData.rate,
-                        note: skillData.note,
-                        pow: skillData.pow,
-                        targets: skillData.targets,
-                        selfHpScaling: skillData.selfHpScaling,
-                        selfAtkScaling: skillData.selfAtkScaling,
-                        selfDefScaling: skillData.selfDefScaling,
-                        selfSpdScaling: skillData.selfSpdScaling,
-                        increasedValue: skillData.increasedValue,
-                        extraSelfHpScaling: skillData.extraSelfHpScaling,
-                        extraSelfDefScaling: skillData.extraSelfDefScaling,
-                        extraSelfAtkScaling: skillData.extraSelfAtkScaling,
-                        cdmgIncrease: skillData.cdmgIncrease,
-                        penetration: skillData.penetration,
-                    });
-                }
-            }
+            // option 上的 damageTypes 是多选：按勾选的类型展开成每个类型一个变体，
+            // 这样配装器里可以明确选「形态2 的暴击」还是「形态2 的普通」
+            skillData.options = expandOptionDamageTypes(skillData.options);
 
             if (skillData.options.length === 0) {
                 skillData.options.push({
@@ -73,10 +95,9 @@ function normalizeSkillOptions() {
  *   - 本地没有的名字、但 code 已经被别的名字占用 → 视为"同 code 的旧名 / 脏数据"，丢弃
  *   - 其余（新 code）→ 追加
  *
- * 原因：远端生成的 artifactdata.json 会带一批"同 code 的旧名/脏数据"（例如
- * Axe of Heavenly Mandate = Ascending Axe、Blood-Seared Moon 与 Guide to a Decision
- * 共用 ef506，后者游戏内根本不存在）。直接覆盖会把已经清掉的条目又带回来，
- * 所以要挡掉这部分，同时保留远端对老神器的数值修正。
+ * 原因：远端生成的 artifactdata.json 会带一批"同 code 的旧名/脏数据"（同一把神器
+ * 同时出现旧名和 codex 标准名，旧名在游戏内已经不存在）。直接覆盖会把已经清掉的
+ * 条目又带回来，所以要挡掉这部分，同时保留远端对老神器的数值修正。
  */
 function mergeArtifactData(localData, incomingData) {
     const merged = Object.assign({}, localData || {});
@@ -155,6 +176,8 @@ module.exports = {
             }
         }
         heroesByName = JSON.parse(heroesByNameStr);
+        // 补齐/展开 skills.options（原数据量很大且多数为空，必须启动时统一处理）
+        normalizeSkillOptions();
         console.log('HERO DATA INITIALIZED');
 
         // 尝试从本地读取 artifactdata.json
@@ -178,76 +201,6 @@ module.exports = {
         const baseStatsByName = {};
         Object.keys(heroesByName)
                 .forEach(x => {
-                    if (!heroesByName[x].skills) {
-                        heroesByName[x].skills = {
-      "S1": {
-        "hitTypes": ["normal"],
-        "targets": 0,
-        "rate": 0,
-        "pow": 0,
-        "options": []
-      },
-      "S2": {
-        "hitTypes": ["normal"],
-        "targets": 0,
-        "rate": 0,
-        "pow": 0,
-        "options": []
-      },
-      "S3": {
-        "hitTypes": ["normal"],
-        "targets": 0,
-        "rate": 0,
-        "pow": 0,
-        "options": []
-      }
-    }
-                    }
-
-
-                    var s = heroesByName[x].skills;
-                    for (var skill of ["S1", "S2", "S3"]) {
-                        var skillData = s[skill];
-
-                        if (skillData) {
-                            for (var z of skillData.hitTypes) {
-                                if (!skillData.options.find(y => y.name.includes(z))) {
-                                    skillData.options.push({
-                                        name: skill + " " + z,
-                                        rate: skillData.rate,
-                                        note: skillData.note,
-                                        pow: skillData.pow,
-                                        targets: skillData.targets,
-                                        selfHpScaling: skillData.selfHpScaling,
-                                        selfAtkScaling: skillData.selfAtkScaling,
-                                        selfDefScaling: skillData.selfDefScaling,
-                                        selfSpdScaling: skillData.selfSpdScaling,
-                                        increasedValue: skillData.increasedValue,
-                                        extraSelfHpScaling: skillData.extraSelfHpScaling,
-                                        extraSelfDefScaling: skillData.extraSelfDefScaling,
-                                        extraSelfAtkScaling: skillData.extraSelfAtkScaling,
-                                        cdmgIncrease: skillData.cdmgIncrease,
-                                        penetration: skillData.penetration,
-                                    });
-                                }
-                            }
-                        }
-
-                        if (!skillData) {
-                            s[skill] = {}
-                        }
-
-                        if (!s[skill].options || s[skill].options.length == 0) {
-                            s[skill].options = [];
-                            s[skill].options.push({
-                                name: skill + " n/a",
-                                targets: 0,
-                                rate: 0,
-                                pow: 0,
-                            })
-                        }
-                    }
-
                     const baseStats = module.exports.getBaseStatsByName(x);
                     baseStatsByName[x] = baseStats;
                 });
@@ -291,14 +244,6 @@ module.exports = {
                 console.log('  ignored artifacts:', ignoredNames.join(', '));
             }
         }
-        
-        // 校验英雄图片是否存在
-        console.log('Ensuring all hero images are downloaded...');
-        const heroNames = Object.keys(heroesByName);
-        for (const name of heroNames) {
-            await DataLoader.ensureHeroAssetsDownloaded(heroesByName[name]);
-        }
-        console.log('All hero images checked/downloaded');
         
         // 校验神器图片是否存在
         console.log('Ensuring all artifact images are downloaded...');

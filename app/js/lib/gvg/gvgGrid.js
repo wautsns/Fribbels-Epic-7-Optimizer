@@ -2,10 +2,10 @@
  * GVG 作业列表（ag-grid）—— docs/gvg/design.md 第 6 节。
  *
  * 列：防守阵容 / 进攻阵容（前下上后，只显示头像）/ 进攻策略（flex:1，左对齐）/ 操作（6 个按钮）
- * 行高 36px，同屏 6 行；排序、筛选、置队全部由 GvgPlans + 本地筛选状态决定。
+ * 行高 44px（40px 头像），同屏 5 行；排序、筛选、置队全部由 GvgPlans + 本地筛选状态决定。
  */
-const GVG_ROW_HEIGHT = 36;
-const GVG_HERO_ICON_SIZE = 32;
+const GVG_ROW_HEIGHT = 44;
+const GVG_HERO_ICON_SIZE = 40;
 
 const OFFENSE_COL_ID = 'offense';
 
@@ -130,9 +130,10 @@ module.exports = {
                 {
                     colId: 'defense',
                     headerName: i18next.t('Defense team'),
-                    width: 132,
-                    minWidth: 132,
-                    maxWidth: 132,
+                    // 3 个 40px 头像 + 间距 + 单元格内边距
+                    width: 136,
+                    minWidth: 136,
+                    maxWidth: 136,
                     sortable: true,
                     // 排序键 = heroCode 升序拼起来，和防守阵容的存储/展示顺序一致
                     valueGetter: (params) =>
@@ -144,9 +145,9 @@ module.exports = {
                 {
                     colId: OFFENSE_COL_ID,
                     headerName: i18next.t('Offense team'),
-                    width: 124,
-                    minWidth: 124,
-                    maxWidth: 124,
+                    width: 136,
+                    minWidth: 136,
+                    maxWidth: 136,
                     sortable: true,
                     // 排序键 = 头像显示顺序（前/下/上站位）的 heroCode 序列，
                     // 保证行序和进攻列里第一、第二个头像的视觉顺序一致
@@ -178,7 +179,7 @@ module.exports = {
                     headerName: i18next.t('Details'),
                     // 只有这一列伸缩：宽度 = 视口宽 - 其它三列，所以总宽恒等于视口，不会出现横向滚动
                     flex: 1,
-                    minWidth: 120,
+                    minWidth: 100,
                     cellRenderer: renderStrategy,
                     // 表头居中（ag-grid 默认），单元格内容左对齐
                     cellStyle: {
@@ -344,10 +345,7 @@ function codeSortKey(codes) {
 function heroImage(name, size) {
     if (!name) return '';
     const src = HeroesGrid.heroIconSrc(name);
-    return `<img class="gvgHeroIcon" style="width:${size}px;height:${size}px" ${HeroesGrid.iconSrcAttributes(
-        src,
-        `${size}px`
-    )}>`;
+    return `<img class="gvgHeroIcon" style="width:${size}px;height:${size}px" src="${src}">`;
 }
 
 function heroNameForCode(code) {

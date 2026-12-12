@@ -152,10 +152,11 @@ public class Hero {
                     .extraSelfDefScaling(new Float[]{skills.S1[0].extraSelfDefScaling, skills.S2[0].extraSelfDefScaling, skills.S3[0].extraSelfDefScaling})
                     .extraSelfAtkScaling(new Float[]{skills.S1[0].extraSelfAtkScaling, skills.S2[0].extraSelfAtkScaling, skills.S3[0].extraSelfAtkScaling})
                     .cdmgIncrease(new Float[]{skills.S1[0].cdmgIncrease, skills.S2[0].cdmgIncrease, skills.S3[0].cdmgIncrease})
+                    .cdmgToMax(new Float[]{cdmgToMax(skills.S1[0]), cdmgToMax(skills.S2[0]), cdmgToMax(skills.S3[0])})
                     .penetration(new Float[]{skills.S1[0].penetration, skills.S2[0].penetration, skills.S3[0].penetration})
-                    .hitMulti(new Float[]{calculateHitMulti(0, skills.S1[0].name), calculateHitMulti(1, skills.S2[0].name), calculateHitMulti(2, skills.S3[0].name)})
-                    .support( new Float[]{calculateSupport(0, skills.S1[0].name), calculateSupport(1, skills.S2[0].name), calculateSupport(2, skills.S3[0].name)})
-                    .crit(    new Float[]{calculateCrit(0, skills.S1[0].name), calculateCrit(1, skills.S2[0].name), calculateCrit(2, skills.S3[0].name)})
+                    .hitMulti(new Float[]{calculateHitMulti(0, skills.S1[0]), calculateHitMulti(1, skills.S2[0]), calculateHitMulti(2, skills.S3[0])})
+                    .support( new Float[]{calculateSupport(0, skills.S1[0]), calculateSupport(1, skills.S2[0]), calculateSupport(2, skills.S3[0])})
+                    .crit(    new Float[]{calculateCrit(0, skills.S1[0]), calculateCrit(1, skills.S2[0]), calculateCrit(2, skills.S3[0])})
                     .build();
         } else {
             final SkillData s1 = Arrays.stream(skills.S1).filter(x -> StringUtils.equals(x.name, skillOptions.getS1().skillEffect)).findFirst().orElse(skills.S1[0]);
@@ -174,46 +175,61 @@ public class Hero {
                     .extraSelfDefScaling(new Float[]{s1.extraSelfDefScaling, s2.extraSelfDefScaling, s3.extraSelfDefScaling})
                     .extraSelfAtkScaling(new Float[]{s1.extraSelfAtkScaling, s2.extraSelfAtkScaling, s3.extraSelfAtkScaling})
                     .cdmgIncrease(new Float[]{s1.cdmgIncrease, s2.cdmgIncrease, s3.cdmgIncrease})
+                    .cdmgToMax(new Float[]{cdmgToMax(s1), cdmgToMax(s2), cdmgToMax(s3)})
                     .penetration(new Float[]{s1.penetration, s2.penetration, s3.penetration})
-                    .hitMulti(new Float[]{calculateHitMulti(0, getSkillOptionsByIndex(0).skillEffect), calculateHitMulti(1, getSkillOptionsByIndex(1).skillEffect), calculateHitMulti(2, getSkillOptionsByIndex(2).skillEffect)})
-                    .support(new Float[]{calculateSupport(0, getSkillOptionsByIndex(0).skillEffect), calculateSupport(1, getSkillOptionsByIndex(1).skillEffect), calculateSupport(2, getSkillOptionsByIndex(2).skillEffect)})
-                    .crit(new Float[]{calculateCrit(0, getSkillOptionsByIndex(0).skillEffect), calculateCrit(1, getSkillOptionsByIndex(1).skillEffect), calculateCrit(2, getSkillOptionsByIndex(2).skillEffect)})
+                    .hitMulti(new Float[]{calculateHitMulti(0, s1), calculateHitMulti(1, s2), calculateHitMulti(2, s3)})
+                    .support(new Float[]{calculateSupport(0, s1), calculateSupport(1, s2), calculateSupport(2, s3)})
+                    .crit(new Float[]{calculateCrit(0, s1), calculateCrit(1, s2), calculateCrit(2, s3)})
                     .build();
         }
     }
 
-    private SingleSkillOptions getSkillOptionsByIndex(final int skill) {
-        if (skill == 0) return skillOptions.S1;
-        if (skill == 1) return skillOptions.S2;
-        return skillOptions.S3;
+    private Float cdmgToMax(final SkillData skillData) {
+        return Boolean.TRUE.equals(skillData.cdmgToMax) ? 1f : 0f;
     }
 
-    private float calculateSupport(final int skill, final String name) {
-        if (StringUtils.contains(name, "heal") ||
-                StringUtils.contains(name, "barrier")) {
+    // 技能变体类型：优先读 damageType 字段，历史数据按 option 名称关键字兜底
+    private String getDamageType(final SkillData skillData) {
+        if (skillData == null) {
+            return "";
+        }
+        if (skillData.damageType != null) {
+            return skillData.damageType;
+        }
+        final String name = StringUtils.defaultString(skillData.name);
+        if (StringUtils.contains(name, "heal")) return "heal";
+        if (StringUtils.contains(name, "barrier")) return "barrier";
+        if (StringUtils.contains(name, "crit")) return "crit";
+        if (StringUtils.contains(name, "crushing")) return "crushing";
+        if (StringUtils.contains(name, "normal")) return "normal";
+        if (StringUtils.contains(name, "miss")) return "miss";
+        return "";
+    }
+
+    private float calculateSupport(final int skill, final SkillData skillData) {
+        final String damageType = getDamageType(skillData);
+        if (StringUtils.equals(damageType, "heal") || StringUtils.equals(damageType, "barrier")) {
             return 1f;
         }
         return 0f;
     }
 
-    private float calculateCrit(final int skill, final String name) {
-        if (StringUtils.contains(name, "crit")) {
+    private float calculateCrit(final int skill, final SkillData skillData) {
+        if (StringUtils.equals(getDamageType(skillData), "crit")) {
             return 1f;
         }
         return 0f;
     }
 
-    private Float calculateHitMulti(final int skill, final String name) {
-        if (StringUtils.contains(name, "crit")) {
-            return 0f;
-        }
-        if (StringUtils.contains(name, "crushing")) {
+    private Float calculateHitMulti(final int skill, final SkillData skillData) {
+        final String damageType = getDamageType(skillData);
+        if (StringUtils.equals(damageType, "crushing")) {
             return 1.3f;
         }
-        if (StringUtils.contains(name, "normal")) {
+        if (StringUtils.equals(damageType, "normal")) {
             return 1f;
         }
-        if (StringUtils.contains(name, "miss")) {
+        if (StringUtils.equals(damageType, "miss")) {
             return 0.75f;
         }
         return 0f;

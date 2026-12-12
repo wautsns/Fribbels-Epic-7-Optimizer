@@ -1236,8 +1236,7 @@ function generateSkillOptionsHtml(prefix, hero, heroData) {
     var skillTypes = !heroData.skills ? [] : heroData.skills[prefix]
     var skillTypesHtml = ""
     for (var skillType of skillTypes.options) {
-        var note = skillType.note ? " (" + skillType.note + ")" : "";
-        skillTypesHtml += `<option value='${skillType.name}' ${safeGetSkill(hero, prefix).skillEffect == skillType.name ? "selected" : ""}>${skillType.name + note}</option>\n`
+        skillTypesHtml += `<option value='${skillType.name}' ${safeGetSkill(hero, prefix).skillEffect == skillType.name ? "selected" : ""}>${skillType.name}</option>\n`
     }
     const html =
         `

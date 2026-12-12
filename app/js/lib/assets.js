@@ -30,13 +30,15 @@ const assetsBySet = {
     "FervorSet": "./assets/setfervor.png",
 }
 
+/* 属性图标：取自 codex 的官方解包资源（64×64），文件名统一为 element_*。
+   官方素材里冰系文件叫 water（图标是一滴水），这里按游戏内属性名改存为 element_ice。 */
 const assetsByElement = {
-    "dark": "./assets/elementdark.png",
-    "earth": "./assets/elementearth.png",
-    "fire": "./assets/elementfire.png",
-    "ice": "./assets/elementice.png",
-    "light": "./assets/elementlight.png",
-    "aether": "./assets/elementaether.png",
+    "dark": "./assets/element_dark.png",
+    "earth": "./assets/element_earth.png",
+    "fire": "./assets/element_fire.png",
+    "ice": "./assets/element_ice.png",
+    "light": "./assets/element_light.png",
+    "aether": "./assets/element_aether.png",
 }
 
 const assetsByLevel = {

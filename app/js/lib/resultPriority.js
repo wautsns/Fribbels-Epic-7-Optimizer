@@ -12,9 +12,9 @@ const RESULT_PRIORITY_FIELDS = [
     {field: 'mcdmg', label: 'Mcd'},
     {field: 'dmgh', label: 'DmgH'},
     {field: 'dmgd', label: 'DmgD'},
-    {field: 's1', label: 'S1'},
-    {field: 's2', label: 'S2'},
-    {field: 's3', label: 'S3'},
+    {field: 'sec1', label: 'SEC1'},
+    {field: 'sec2', label: 'SEC2'},
+    {field: 'sec3', label: 'SEC3'},
 ];
 
 const FIELD_NAMES = RESULT_PRIORITY_FIELDS.reduce((result, item) => {

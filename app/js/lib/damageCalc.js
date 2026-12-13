@@ -1,72 +1,9 @@
-
-
-        // final int s1 = ((atk * s1AtkMod * s1Rate + s1FlatMod) * 1.871f + s1FlatMod2) * (s1Pow) * s1Multis;
-        // final int s2 = ((atk * s2AtkMod * s2Rate + s2FlatMod) * 1.871f + s2FlatMod2) * (s2Pow) * s2Multis;
-        // final int s3 = ((atk * s3AtkMod * s3Rate + s3FlatMod) * 1.871f + s3FlatMod2) * (s3Pow) * s3Multis;
-
-        // (increase dmg) * [(atk + bonus atk) * (pow * multi) * (cdmg)]
-
-        // {[(ATK !!)(Atkmod)(Rate **)+(FlatMod)] * (1.871)+(Flat2Mod)} × (pow **)(a) +
-
-        // a = multis = (EnhanceMod)(HitTypeMod)(ElementMod)(DamageUpMod)(TargetDebuffMod)
-        // rate -> scaling
-        // flatmod -> max hp/def scaling
-        // flat2mod -> ddj
-
-
-
-function findSkill(skill, hero, heroData) {
-    var skillData = heroData.skills[skill];
-
-    // console.warn(skillData)
-    // console.warn(hero)
-    // console.warn(heroData)
-
-    return skillData.options.find(x => x.name == hero.skillOptions[skill].skillEffect) || skillData.options[0]
-}
-
-// function calculateRate(skill, hero, heroData, skillOptions) {
-//     return findSkill(skill, skillOptions, heroData).rate;
-// }
-
-// function calculateAtkMod(skill, hero, heroData, skillOptions) {
-//     var atkMod = 1;
-
-//     if (findSkill(skill, skillOptions, heroData).type == 0) {
-//         return atkMod;
-//     }
-
-//     if (skillOptions[skill].greaterAttackBuffEnabled) {
-//         atkMod += 0.75
-//     } else if (skillOptions[skill].attackBuffEnabled) {
-//         atkMod += 0.5
-//     }
-
-//     if (skillOptions[skill].vigorAttackBuffEnabled) {
-//         atkMod += 0.3
-//     }
-
-//     if (skillOptions[skill].decreasedAttackBuffEnabled) {
-//         atkMod -= 0.5
-//     }
-
-//     return atkMod;
-// }
-
-// function calculateSelfHpScaling(skill, hero, heroData, skillOptions) {
-//     return findSkill(skill, skillOptions, heroData).selfHpScaling || 0;
-// }
-
-// function calculateType(skill, hero, heroData, skillOptions) {
-//     return findSkill(skill, skillOptions, heroData).type || 0;
-// }
-
-// 技能变体（option）类型：优先读显式字段 damageType，历史数据按名称关键字兜底
-function getOptionDamageType(option) {
+// 技能变体（option）类型：优先读显式字段 hitType，历史数据按名称关键字兜底
+function getOptionHitType(option) {
     if (!option) return '';
     // 显式字段优先：空串表示明确「无类型」，不再按名称回退
-    if (Array.isArray(option.damageTypes)) return option.damageTypes.filter(Boolean)[0] || '';
-    if (typeof option.damageType === 'string') return option.damageType;
+    if (Array.isArray(option.hitTypes)) return option.hitTypes.filter(Boolean)[0] || '';
+    if (typeof option.hitType === 'string') return option.hitType;
     const name = String(option.name || '');
     if (name.includes("heal")) return "heal";
     if (name.includes("barrier")) return "barrier";
@@ -77,129 +14,73 @@ function getOptionDamageType(option) {
     return "";
 }
 
-function getHitTypeMulti(skill, hero, heroData) {
-    const damageType = getOptionDamageType(findSkill(skill, hero, heroData));
-    if (damageType === "crushing") return 1.3; // 130%
-    if (damageType === "normal") return 1;
-    if (damageType === "miss") return 0.75; // 75%
+function getHitTypeMulti(option) {
+    const hitType = getOptionHitType(option);
+    if (hitType === "crushing") return 1.3; // 130%
+    if (hitType === "normal") return 1;
+    if (hitType === "miss") return 0.75; // 75%
     return 0; // 暴击 / 治疗 / 护盾 / 未设置
 }
 
-// function calculateMultis(skill, hero, heroData, skillOptions) {
-//     var multis = 1;
+// SEC 槽通过 { skill, skillEffect } 定位 option，未选择时返回 null
+function findSecOption(slot, heroData) {
+    if (!slot || !slot.skill || !skillExists(heroData, slot.skill)) {
+        return null;
+    }
+    const skillData = heroData.skills[slot.skill];
+    if (!skillData || !Array.isArray(skillData.options)) {
+        return null;
+    }
+    return skillData.options.find(x => x.name === slot.skillEffect) || null;
+}
 
-//     multis += findSkill(skill, skillOptions, heroData).type != 0 ? 0 : getHitTypeMulti(skill, hero, heroData, skillOptions)
+function skillExists(heroData, skill) {
+    return !!(heroData && heroData.skills && heroData.skills[skill]);
+}
 
-//     if (skillOptions[skill].elementalAdvantageEnabled && findSkill(skill, skillOptions, heroData).type == 0) {
-//         multis *= 1.1
-//     }
-
-//     if (skillOptions[skill].targetTargetBuffEnabled && findSkill(skill, skillOptions, heroData).type == 0) {
-//         multis *= 1.15
-//     }
-
-//     // Enhance mod
-
-//     // DamageUpMod
-
-//     return multis
-// }
+function pickField(options, field) {
+    return options.map(option => option ? (option[field] || 0) : 0);
+}
 
 module.exports = {
     getMultipliers: (hero, skillOptions) => {
-        var heroData = HeroData.getHeroExtraInfo(hero.name)
-        fixSkillOptions(hero, heroData);
+        const heroData = HeroData.getHeroExtraInfo(hero.name);
+        const selection = skillOptions || hero.skillOptions || {};
+        // 槽顺序固定为 SEC1 / SEC2 / SEC3；未启用的槽 option 为 null
+        const options = [selection.sec1, selection.sec2, selection.sec3]
+            .map(slot => findSecOption(slot, heroData));
 
-        var s1FlatMod = 0;
-        var s2FlatMod = 0;
-        var s3FlatMod = 0;
-
-        var s1FlatMod2 = 0;
-        var s2FlatMod2 = 0;
-        var s3FlatMod2 = 0;
-
-        // var s1Multis = calculateMultis("S1", hero, heroData, skillOptions)
-        // var s2Multis = calculateMultis("S2", hero, heroData, skillOptions)
-        // var s3Multis = calculateMultis("S3", hero, heroData, skillOptions)
-
-        // var s1Pow = heroData.skills.S1.find(x => x.name == skillOptions.S1.skillEffect).pow || 1;
-        // var s2Pow = heroData.skills.S2.find(x => x.name == skillOptions.S2.skillEffect).pow || 1;
-        // var s3Pow = heroData.skills.S3.find(x => x.name == skillOptions.S3.skillEffect).pow || 1;
-
-    // private Float[] selfHpScaling             = new Float[]{1f, 1f, 1f};
-    // private Float[] selfAtkScaling            = new Float[]{1f, 1f, 1f};
-    // private Float[] selfDefScaling            = new Float[]{1f, 1f, 1f};
-    // private Float[] selfSpdScaling            = new Float[]{1f, 1f, 1f};
-    // private Float[] constantValue             = new Float[]{1f, 1f, 1f};
-    // private Float[] selfAtkConstantValue      = new Float[]{1f, 1f, 1f};
-    // private Float[] conditionalIncreasedValue = new Float[]{1f, 1f, 1f};
-    // private Float[] defDiffPen                = new Float[]{1f, 1f, 1f};
-    // private Float[] defDiffPenMax             = new Float[]{1f, 1f, 1f};
-    // private Float[] atkDiffPen                = new Float[]{1f, 1f, 1f};
-    // private Float[] atkDiffPenMax             = new Float[]{1f, 1f, 1f};
-    // private Float[] spdDiffPen                = new Float[]{1f, 1f, 1f};
-    // private Float[] spdDiffPenMax             = new Float[]{1f, 1f, 1f};
-    // private Float[] penetration               = new Float[]{1f, 1f, 1f};
-    // private Float[] atkIncrease               = new Float[]{1f, 1f, 1f};
-        var skillNames = ["S1", "S2", "S3"]
-        var result = {
-            selfSpdScaling:            skillNames.map(x => findSkill(x, hero, heroData).selfSpdScaling || 0),
-            selfHpScaling:             skillNames.map(x => findSkill(x, hero, heroData).selfHpScaling || 0),
-            selfAtkScaling:            skillNames.map(x => findSkill(x, hero, heroData).selfAtkScaling || 0),
-            selfDefScaling:            skillNames.map(x => findSkill(x, hero, heroData).selfDefScaling || 0),
-            extraSelfHpScaling:        skillNames.map(x => findSkill(x, hero, heroData).extraSelfHpScaling || 0),
-            extraSelfAtkScaling:       skillNames.map(x => findSkill(x, hero, heroData).extraSelfAtkScaling || 0),
-            extraSelfDefScaling:       skillNames.map(x => findSkill(x, hero, heroData).extraSelfDefScaling || 0),
-            constantValue:             skillNames.map(x => findSkill(x, hero, heroData).constantValue || 0),
-            selfAtkConstantValue:      skillNames.map(x => findSkill(x, hero, heroData).selfAtkConstantValue || 0),
-            increasedValue:            skillNames.map(x => findSkill(x, hero, heroData).increasedValue || 0),
-            defDiffPen:                skillNames.map(x => findSkill(x, hero, heroData).defDiffPen || 0),
-            defDiffPenMax:             skillNames.map(x => findSkill(x, hero, heroData).defDiffPenMax || 0),
-            atkDiffPen:                skillNames.map(x => findSkill(x, hero, heroData).atkDiffPen || 0),
-            atkDiffPenMax:             skillNames.map(x => findSkill(x, hero, heroData).atkDiffPenMax || 0),
-            spdDiffPen:                skillNames.map(x => findSkill(x, hero, heroData).spdDiffPen || 0),
-            spdDiffPenMax:             skillNames.map(x => findSkill(x, hero, heroData).spdDiffPenMax || 0),
-            penetration:               skillNames.map(x => findSkill(x, hero, heroData).penetration || 0),
-            atkIncrease:               skillNames.map(x => findSkill(x, hero, heroData).atkIncrease || 0),
-            cdmgIncrease:              skillNames.map(x => findSkill(x, hero, heroData).cdmgIncrease || 0),
-            cdmgToMax:                 skillNames.map(x => findSkill(x, hero, heroData).cdmgToMax ? 1 : 0),
-            rate:                      skillNames.map(x => findSkill(x, hero, heroData).rate || 0),
-            pow:                       skillNames.map(x => findSkill(x, hero, heroData).pow || 0),
-            targets:                   skillNames.map(x => findSkill(x, hero, heroData).targets || 0),
-            crit:                      skillNames.map(x => getOptionDamageType(findSkill(x, hero, heroData)) === "crit" ? 1 : 0),
-            support:                   skillNames.map(x => {
-                const damageType = getOptionDamageType(findSkill(x, hero, heroData));
-                return damageType === "heal" || damageType === "barrier" ? 1 : 0;
+        return {
+            selfSpdScaling:             pickField(options, 'selfSpdScaling'),
+            selfHpScaling:              pickField(options, 'selfHpScaling'),
+            selfAtkScaling:             pickField(options, 'selfAtkScaling'),
+            selfDefScaling:             pickField(options, 'selfDefScaling'),
+            extraSelfHpScaling:         pickField(options, 'extraSelfHpScaling'),
+            extraSelfAtkScaling:        pickField(options, 'extraSelfAtkScaling'),
+            extraSelfDefScaling:        pickField(options, 'extraSelfDefScaling'),
+            constantValue:              pickField(options, 'constantValue'),
+            selfAtkConstantValue:       pickField(options, 'selfAtkConstantValue'),
+            increasedValue:             pickField(options, 'increasedValue'),
+            defDiffPen:                 pickField(options, 'defDiffPen'),
+            defDiffPenMax:              pickField(options, 'defDiffPenMax'),
+            atkDiffPen:                 pickField(options, 'atkDiffPen'),
+            atkDiffPenMax:              pickField(options, 'atkDiffPenMax'),
+            spdDiffPen:                 pickField(options, 'spdDiffPen'),
+            spdDiffPenMax:              pickField(options, 'spdDiffPenMax'),
+            penetration:                pickField(options, 'penetration'),
+            atkIncrease:                pickField(options, 'atkIncrease'),
+            cdmgIncrease:               pickField(options, 'cdmgIncrease'),
+            cdmgToMax:                  options.map(option => option && option.cdmgToMax ? 1 : 0),
+            rate:                       pickField(options, 'rate'),
+            pow:                        pickField(options, 'pow'),
+            // targets 为 null 时后端直接按 0 处理，等价于该槽未启用
+            targets:                    options.map(option => option ? (option.targets == null ? 0 : option.targets) : null),
+            crit:                       options.map(option => getOptionHitType(option) === "crit" ? 1 : 0),
+            support:                    options.map(option => {
+                const hitType = getOptionHitType(option);
+                return hitType === "heal" || hitType === "barrier" ? 1 : 0;
             }),
-            hitMulti:                  skillNames.map(x => getHitTypeMulti(x, hero, heroData) || 0),
-        }
-
-        console.info("calc")
-        console.info(skillOptions)
-        console.info(result)
-
-        return result
+            hitMulti:                   options.map(option => getHitTypeMulti(option)),
+        };
     },
-}
-function fixSkillOptions(hero, heroData) {
-    if (!hero.skillOptions) {
-        hero.skillOptions = {
-            S1: {skillEffect: heroData.skills.S1.options[0].name},
-            S2: {skillEffect: heroData.skills.S2.options[0].name},
-            S3: {skillEffect: heroData.skills.S3.options[0].name},
-        }
-        return
-    }
-
-    if (!hero.skillOptions.S1) {
-        hero.skillOptions.S1 = {skillEffect: heroData.skills.S1.options[0].name}
-    }
-
-    if (!hero.skillOptions.S2) {
-        hero.skillOptions.S2 = {skillEffect: heroData.skills.S2.options[0].name}
-    }
-
-    if (!hero.skillOptions.S3) {
-        hero.skillOptions.S3 = {skillEffect: heroData.skills.S3.options[0].name}
-    }
 }

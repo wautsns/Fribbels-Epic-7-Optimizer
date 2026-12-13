@@ -15,7 +15,7 @@ import lombok.ToString;
 @ToString
 public class HeroSkillOptions {
 
-    public SingleSkillOptions S1;
-    public SingleSkillOptions S2;
-    public SingleSkillOptions S3;
+    public SingleSkillOptions sec1;
+    public SingleSkillOptions sec2;
+    public SingleSkillOptions sec3;
 }

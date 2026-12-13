@@ -114,9 +114,9 @@ public class ResultPriorityComparator implements Comparator<HeroStats> {
             case "mcdmg": return stats.getMcdmg();
             case "dmgh": return stats.getDmgh();
             case "dmgd": return stats.getDmgd();
-            case "s1": return stats.getS1();
-            case "s2": return stats.getS2();
-            case "s3": return stats.getS3();
+            case "sec1": return stats.getSec1();
+            case "sec2": return stats.getSec2();
+            case "sec3": return stats.getSec3();
             case "score": return stats.getScore();
             case "bs": return stats.getBs();
             case "priority": return stats.getPriority();

@@ -212,7 +212,7 @@ module.exports = {
             settingUnlockOnUnequip: true,
             settingRageSet: true,
             settingPenSet: true,
-            settingMaxResults: 100,
+            settingMaxResults: 20,
             settingMaxRamGb: 6,
             settingPenDefense: 1_500,
             settingLocatorWidth: 5,
@@ -245,11 +245,11 @@ module.exports = {
         return parseInt(value);
     },
 
-    // 保留的最大配装结果数：1 ~ 100,000，推荐 100（非法值/空值回落到推荐值）
+    // 保留的最大配装结果数：1 ~ 100,000，推荐 20（非法值/空值回落到推荐值）
     clampMaxResults: (value) => {
         const parsed = parseInt(value);
         if (Number.isNaN(parsed)) {
-            return 100;
+            return 20;
         }
 
         return Math.max(Math.min(parsed, 100_000), 1);
@@ -313,8 +313,8 @@ module.exports = {
             settings.settingMaxResults = module.exports.clampMaxResults(settings.settingMaxResults);
             document.getElementById('settingMaxResults').value = settings.settingMaxResults.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
         } else {
-            document.getElementById('settingMaxResults').value = "100";
-            settings.settingMaxResults = 100;
+            document.getElementById('settingMaxResults').value = "20";
+            settings.settingMaxResults = 20;
         }
 
         if (settings.settingMaxRamGb) {

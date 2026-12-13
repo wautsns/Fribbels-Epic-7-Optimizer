@@ -13,6 +13,8 @@ const fs = require('fs');
 var currentExecutionId;
 var resized = false;
 var resultPriorityStates = {};
+// 当前英雄启用了哪些 SEC 计算槽（只有启用的槽才参与过滤和结果优先级）
+var secEnabledStates = {};
 // 「开始」按钮在搜索进行中会变成「取消」，用这个标记记录当前状态
 var optimizationRunning = false;
 const gearTypes = ["Weapon", "Helmet", "Armor", "Necklace", "Ring", "Boots"];
@@ -51,6 +53,73 @@ function getResultPriorityState(index) {
 
 function setResultPriorityState(index, state) {
     resultPriorityStates[normalizePriorityIndex(index)] = ResultPriority.normalizeState(state);
+}
+
+const SEC_SLOTS = ['sec1', 'sec2', 'sec3'];
+
+function normalizeSkillIndex(index) {
+    return index == null || index == undefined ? '' : index;
+}
+
+function getSecEnabled(index) {
+    return secEnabledStates[normalizeSkillIndex(index)] || {sec1: false, sec2: false, sec3: false};
+}
+
+// 根据英雄当前保存的技能效果设置，推导出哪些 SEC 槽处于启用状态
+function setSecEnabledFromSkillOptions(index, skillOptions) {
+    const enabled = {};
+    for (const slot of SEC_SLOTS) {
+        enabled[slot] = !!(skillOptions && skillOptions[slot]);
+    }
+    const key = normalizeSkillIndex(index);
+    secEnabledStates[key] = enabled;
+    // 主配装器面板同步给结果表格，未启用的 SEC 列显示 '-'
+    if (key === '') {
+        global.secSlotEnabled = enabled;
+    }
+}
+
+// 未启用的 SEC 槽：过滤上下限禁用并清空
+function applySecFilterState(index) {
+    const enabled = getSecEnabled(index);
+    SEC_SLOTS.forEach((slot, i) => {
+        const n = i + 1;
+        const isEnabled = enabled[slot];
+        const minInput = document.getElementById(`inputMinSec${n}Limit` + index);
+        const maxInput = document.getElementById(`inputMaxSec${n}Limit` + index);
+        if (minInput) {
+            minInput.disabled = !isEnabled;
+            if (!isEnabled) minInput.value = '';
+        }
+        if (maxInput) {
+            maxInput.disabled = !isEnabled;
+            if (!isEnabled) maxInput.value = '';
+        }
+    });
+}
+
+// 某个槽被关闭、或换成了别的 option 时，清空它的过滤上下限
+function clearChangedSecLimits(index, previous, next) {
+    SEC_SLOTS.forEach((slot, i) => {
+        const n = i + 1;
+        const previousSelection = previous && previous[slot];
+        const nextSelection = next && next[slot];
+        const changed = !nextSelection || !previousSelection
+            || previousSelection.skill !== nextSelection.skill
+            || previousSelection.skillEffect !== nextSelection.skillEffect;
+        if (!changed) {
+            return;
+        }
+        const minInput = document.getElementById(`inputMinSec${n}Limit` + index);
+        const maxInput = document.getElementById(`inputMaxSec${n}Limit` + index);
+        if (minInput) minInput.value = '';
+        if (maxInput) maxInput.value = '';
+    });
+}
+
+function disabledSecFields(index) {
+    const enabled = getSecEnabled(index);
+    return SEC_SLOTS.filter(slot => !enabled[slot]);
 }
 
 function inputDisplayNumber(value) {
@@ -353,9 +422,13 @@ module.exports = {
             const heroId = document.getElementById('inputHeroAdd').value;
             if (!heroId) return;
 
-            const result = await Dialog.editResultPriorityDialog(getResultPriorityState());
+            const result = await Dialog.editResultPriorityDialog(getResultPriorityState(), disabledSecFields(''));
             if (result) {
-                setResultPriorityState('', result);
+                const disabled = disabledSecFields('');
+                setResultPriorityState('', {
+                    order: result.order.filter(field => !disabled.includes(field)),
+                    disliked: result.disliked.filter(field => !disabled.includes(field)),
+                });
                 recalculateFilters();
             }
         });
@@ -665,12 +738,20 @@ module.exports = {
         request.inputMinEquippedLimit = readNumber('inputMinEqLimit' + index);
         request.inputMaxEquippedLimit = readNumber('inputMaxEqLimit' + index);
 
-        request.inputMinS1Limit = readNumber('inputMinS1Limit' + index);
-        request.inputMaxS1Limit = readNumber('inputMaxS1Limit' + index);
-        request.inputMinS2Limit = readNumber('inputMinS2Limit' + index);
-        request.inputMaxS2Limit = readNumber('inputMaxS2Limit' + index);
-        request.inputMinS3Limit = readNumber('inputMinS3Limit' + index);
-        request.inputMaxS3Limit = readNumber('inputMaxS3Limit' + index);
+        // 只有启用的 SEC 槽才读取过滤上下限；未启用的槽保持请求默认值（0 / MAX）
+        const secEnabled = getSecEnabled(index);
+        if (secEnabled.sec1) {
+            request.inputMinSec1Limit = readNumber('inputMinSec1Limit' + index);
+            request.inputMaxSec1Limit = readNumber('inputMaxSec1Limit' + index);
+        }
+        if (secEnabled.sec2) {
+            request.inputMinSec2Limit = readNumber('inputMinSec2Limit' + index);
+            request.inputMaxSec2Limit = readNumber('inputMaxSec2Limit' + index);
+        }
+        if (secEnabled.sec3) {
+            request.inputMinSec3Limit = readNumber('inputMinSec3Limit' + index);
+            request.inputMaxSec3Limit = readNumber('inputMaxSec3Limit' + index);
+        }
 
         request.inputAtkPriority = readNumber('atkSlider' + index + 'Input');
         request.inputHpPriority = readNumber('hpSlider' + index + 'Input');
@@ -683,8 +764,9 @@ module.exports = {
         request.inputFilterPriority = readNumber('filterSlider' + index + 'Input');
 
         const resultPriorityState = getResultPriorityState(index);
-        request.resultPriority = resultPriorityState.order;
-        request.resultDislike = resultPriorityState.disliked;
+        const disabled = disabledSecFields(index);
+        request.resultPriority = resultPriorityState.order.filter(field => !disabled.includes(field));
+        request.resultDislike = resultPriorityState.disliked.filter(field => !disabled.includes(field));
 
         request.inputSets = setFilters.sets;
 
@@ -738,6 +820,8 @@ module.exports = {
 
         const hero = heroResponse.hero;
         const request = hero.optimizationRequest;
+        // 先用英雄保存的技能效果设置，决定哪些 SEC 槽的过滤输入可用
+        setSecEnabledFromSkillOptions(index, hero.skillOptions);
 
         if (index === '') {
             module.exports.drawBaseStats(heroResponse);
@@ -761,6 +845,7 @@ module.exports = {
             $("#inputAllowEquippedItems" + index).prop('checked', optimizerSettings.settingDefaultEquippedItems);
             $("#inputKeepCurrentItems" + index).prop('checked', optimizerSettings.settingDefaultKeepCurrent);
             $("#inputImprintCircuitCd" + index).prop('checked', false);
+            applySecFilterState(index);
             return;
         }
 
@@ -789,12 +874,12 @@ module.exports = {
         $("#inputMinEqLimit" + index).val(inputDisplayNumber(request.inputMinEquippedLimit));
         $("#inputMaxEqLimit" + index).val(inputDisplayNumber(request.inputMaxEquippedLimit));
 
-        $("#inputMinS1Limit" + index).val(inputDisplayNumber(request.inputMinS1Limit));
-        $("#inputMaxS1Limit" + index).val(inputDisplayNumber(request.inputMaxS1Limit));
-        $("#inputMinS2Limit" + index).val(inputDisplayNumber(request.inputMinS2Limit));
-        $("#inputMaxS2Limit" + index).val(inputDisplayNumber(request.inputMaxS2Limit));
-        $("#inputMinS3Limit" + index).val(inputDisplayNumber(request.inputMinS3Limit));
-        $("#inputMaxS3Limit" + index).val(inputDisplayNumber(request.inputMaxS3Limit));
+        $("#inputMinSec1Limit" + index).val(inputDisplayNumber(request.inputMinSec1Limit));
+        $("#inputMaxSec1Limit" + index).val(inputDisplayNumber(request.inputMaxSec1Limit));
+        $("#inputMinSec2Limit" + index).val(inputDisplayNumber(request.inputMinSec2Limit));
+        $("#inputMaxSec2Limit" + index).val(inputDisplayNumber(request.inputMaxSec2Limit));
+        $("#inputMinSec3Limit" + index).val(inputDisplayNumber(request.inputMinSec3Limit));
+        $("#inputMaxSec3Limit" + index).val(inputDisplayNumber(request.inputMaxSec3Limit));
 
         const optimizerSettings = Settings.getOptimizerOptions();
 
@@ -833,6 +918,8 @@ module.exports = {
         document.querySelector('#filterSlider' + index + 'Input').value = inputDisplayNumberNumber(request.inputFilterPriority, 25)
 
         Selectors.setGearMainAndSetsFromRequest(request, index);
+
+        applySecFilterState(index);
 
         if (recalc) {
             recalculateFilters(null, heroResponse);
@@ -1021,6 +1108,12 @@ module.exports = {
         }
         redrawHeroImage();
         recalculateFilters();
+        // 用当前选中英雄重新确定 SEC 槽的启用状态，再刷新输入框可用状态
+        const selectedHero = heroes.find(hero => hero.id == optimizerHeroSelector.value);
+        if (selectedHero) {
+            setSecEnabledFromSkillOptions('', selectedHero.skillOptions);
+        }
+        applySecFilterState('');
         Selectors.refreshInputHeroAdd();
         Selectors.refreshAllowGearFrom();
     },
@@ -1028,15 +1121,29 @@ module.exports = {
 
     showSkillOptionsWindow: async (heroId) => {
         // showEditHeroInfoPopups(row.name)
+        const previousResponse = await Api.getHeroById(heroId);
         const skillOptions = await Dialog.changeSkillOptionsDialog(heroId);
 
         if (!skillOptions) {
             return;
         }
 
-        console.warn("skillOptions", skillOptions)
+        await Api.setSkillOptions(skillOptions, heroId)
 
-        Api.setSkillOptions(skillOptions, heroId)
+        // 关闭或更换 option 的 SEC 槽清空过滤上下限，并刷新输入框可用状态
+        clearChangedSecLimits('', previousResponse && previousResponse.hero && previousResponse.hero.skillOptions, skillOptions);
+        setSecEnabledFromSkillOptions('', skillOptions);
+        applySecFilterState('');
+
+        // 把清空后的过滤条件持久化，避免切回该英雄时旧的上下限又出现
+        try {
+            const request = module.exports.getOptimizationRequestParams();
+            request.hero = { id: heroId };
+            await Api.saveOptimizationRequest(request);
+        } catch (e) {
+            console.warn('Saving SEC filter limits failed', e && e.message);
+        }
+
         Notifier.success("Saved skill options");
         Saves.autoSave();
     }

@@ -16,7 +16,7 @@ import lombok.ToString;
 public class SkillData {
 
     public String name;
-    public String damageType;
+    public String hitType;
     public Float rate = 0f;
     public Float pow = 0f;
     public Integer targets = 0;

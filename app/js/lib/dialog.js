@@ -235,6 +235,15 @@ module.exports = {
             }
             const heroData = HeroData.getHeroExtraInfo(hero.name)
 
+            const selected = {
+                sec1: (hero.skillOptions && hero.skillOptions.sec1) || null,
+                sec2: (hero.skillOptions && hero.skillOptions.sec2) || null,
+                sec3: (hero.skillOptions && hero.skillOptions.sec3) || null,
+            };
+            const usedKeys = SEC_SLOT_IDS
+                .map(slot => selected[slot] ? secOptionKey(selected[slot]) : null)
+                .filter(Boolean);
+
             // console.warn(hero);
             // const heroInfo = heroData[hero.name];
             // const ee = heroInfo.ex_equip[0];
@@ -242,32 +251,16 @@ module.exports = {
             const result = await Swal.fire({
                 title: '',
                 width: 600,
+                position: 'top',
                 html: `
                     <link href="https://cdn.jsdelivr.net/npm/@sweetalert2/themes@4.0.1/minimal/minimal.min.css" rel="stylesheet">
 
-                    <p data-t>${i18next.t("Skill options")}</p>
+                    <p class="secSkillDialogTitle" data-t>${i18next.t("Skill options")}</p>
                     <div class="horizontalSpace"></div>
                     <div class="horizontalSpace"></div>
 
                     <div class="editGearForm tabsWrapperBody">
-                        <div class="tabsWrapper">
-                            <div class="tabsButtonWrapper">
-                                <button class="tab-button active" style="border-top-left-radius: 10px;" data-id="a">S1</button>
-                                <button class="tab-button" data-id="b">S2</button>
-                                <button class="tab-button" style="border-top-right-radius: 10px;" data-id="c">S3</button>
-                            </div>
-                            <div class="tabsContentWrapper">
-                                <div class="tabsContent active" id="a">
-                                    ${generateSkillOptionsHtml("S1", hero, heroData)}
-                                </div>
-                                <div class="tabsContent" id="b">
-                                    ${generateSkillOptionsHtml("S2", hero, heroData)}
-                                </div>
-                                <div class="tabsContent" id="c">
-                                    ${generateSkillOptionsHtml("S3", hero, heroData)}
-                                </div>
-                            </div>
-                        </div>
+                        ${SEC_SLOT_IDS.map((slot, i) => generateSecSkillOptionsHtml(i + 1, heroData, selected[slot], usedKeys)).join('')}
                     </div>
                 `,
                 // Disabled damage
@@ -300,79 +293,79 @@ module.exports = {
                 //     </div>
                 // `,
                 didOpen: async () => {
-                    // const options = {
-                    //     filter: true,
-                    //     maxHeight: 400,
-                    //     // customFilter: Utils.customFilter,
-                    //     filterAcceptOnEnter: true
-                    // }
-                    // const statSelectOptions = {
-                    //     maxHeight: 500,
-                    //     // customFilter: Utils.customFilter,
-                    // }
+                    const selects = SEC_SLOT_IDS.map((slot, i) => document.getElementById(`sec${i + 1}SkillEffect`));
+                    const hasMultipleSelect = typeof $ !== 'undefined' && $.fn && $.fn.multipleSelect;
 
-                    // $('#editArtifact').multipleSelect(options)
-                    // $('#editArtifact').change(module.exports.changeArtifact)
-                    const tabs = document.querySelector(".tabsWrapper");
-                    const tabButton = document.querySelectorAll(".tab-button");
-                    const contents = document.querySelectorAll(".tabsContent");
-
-                    tabs.onclick = e => {
-                        const id = e.target.dataset.id;
-                        if (id) {
-                            tabButton.forEach(btn => {
-                                btn.classList.remove("active");
+                    // 已被其他 SEC 槽选中的 option 置灰，避免重复
+                    const applyDisabledOptions = (changedSelect) => {
+                        const used = {};
+                        selects.forEach(select => {
+                            if (select && select.value) {
+                                used[select.value + '|' + select.selectedOptions[0].dataset.effect] = true;
+                            }
+                        });
+                        selects.forEach(select => {
+                            if (!select) return;
+                            Array.from(select.options).forEach(option => {
+                                if (!option.value) return;
+                                const key = option.value + '|' + option.dataset.effect;
+                                option.disabled = !option.selected && !!used[key];
                             });
-                            e.target.classList.add("active");
+                            // 刷新其它两个槽的 multiple-select 列表，让置灰状态同步；
+                            // 正在操作的这个槽不需要刷新，避免下拉被关闭
+                            if (hasMultipleSelect && select !== changedSelect && select.classList.contains('ms-offscreen')) {
+                                $(select).multipleSelect('refresh');
+                            }
+                        });
+                    };
 
-                            contents.forEach(content => {
-                                content.classList.remove("active");
+                    // 初始化前先按当前选择写好置灰状态，插件初始化时会读取
+                    applyDisabledOptions(null);
+
+                    // 与配装器套装筛选用同一个 multiple-select 组件，保留 optgroup 分组
+                    if (hasMultipleSelect) {
+                        selects.forEach(select => {
+                            if (!select) return;
+                            $(select).multipleSelect({
+                                single: true,
+                                maxHeight: 600,
+                                showClear: false,
+                                minimumCountSelected: 99,
+                                displayTitle: true,
+                                selectAll: false,
+                                width: '100%',
+                                placeholder: i18next.t("None"),
                             });
-                            const element = document.getElementById(id);
-                            element.classList.add("active");
-                        }
+                        });
                     }
+
+                    selects.forEach(select => {
+                        if (select) {
+                            select.addEventListener('change', () => applyDisabledOptions(select));
+                        }
+                    });
                 },
                 focusConfirm: false,
                 showCancelButton: true,
                 confirmButtonText: i18next.t("OK"),
                 cancelButtonText: i18next.t("Cancel"),
                 preConfirm: async () => {
-                    // const artifactName = $('#editArtifact').val();
-                    // const artifactLevel = $('#editArtifactLevel').val();
-                    // const imprintNumber = $('#editImprint').val();
-                    // const eeNumber = $('#editEe').val()
-
-                    var skills = ["S1", "S2", "S3"]
-                    const skillOptions = {}
-
-                    for (var skill of skills) {
-                        skillOptions[skill] = {
-                            // attackImprintPercent: parseFloat(document.getElementById(`${skill}EditAttackPercentImprint`).value) || 0,
-                            // attackIncreasePercent: parseFloat(document.getElementById(`${skill}EditAttackPercentIncrease`).value) || 0,
-                            // damageIncreasePercent: parseFloat(document.getElementById(`${skill}EditDamageIncrease`).value) || 0,
-                            // elementalAdvantageEnabled: (document.getElementById(`${skill}EditElementalAdvantageBox`).checked),
-                            // decreasedAttackBuffEnabled: (document.getElementById(`${skill}EditDecreasedAttackBox`).checked),
-                            // attackBuffEnabled: (document.getElementById(`${skill}EditAttackBuffBox`).checked),
-                            // greaterAttackBuffEnabled: (document.getElementById(`${skill}EditGreaterAttackBuffBox`).checked),
-                            // critDamageBuffEnabled: (document.getElementById(`${skill}EditCritDamageBuffBox`).checked),
-                            // vigorAttackBuffEnabled: (document.getElementById(`${skill}EditVigorAttackBuffBox`).checked),
-
-                            skillEffect: (document.getElementById(`${skill}SkillEffect`).value),
-                            // applyToAllSkillsEnabled: (document.getElementById(`${skill}EditApplyToAllSkillsBox`).checked),
-
-                            // targetDefense: parseInt(document.getElementById(`${skill}EditTargetDefense`).value),
-                            // targetDefenseIncreasePercent: parseFloat(document.getElementById(`${skill}EditTargetDefenseIncrease`).value) || 0,
-                            // targetDamageReductionPercent: parseFloat(document.getElementById(`${skill}EditTargetDamageReduction`).value) || 0,
-                            // targetDamageTransferPercent: parseFloat(document.getElementById(`${skill}EditTargetDamageTransfer`).value) || 0,
-                            // targetDefenseBuffEnabled: (document.getElementById(`${skill}EditTargetDefenseBuffBox`).checked),
-                            // targetVigorDefenseBuffEnabled: (document.getElementById(`${skill}EditTargetVigorBuffBox`).checked),
-                            // targetDefenseBreakBuffEnabled: (document.getElementById(`${skill}EditTargetDefenseBreakBox`).checked),
-                            // targetTargetBuffEnabled: (document.getElementById(`${skill}EditTargetTargetBuffBox`).checked)
+                    const readSelection = (n) => {
+                        const select = document.getElementById(`sec${n}SkillEffect`);
+                        if (!select || !select.value) {
+                            return null;
                         }
-                    }
+                        return {
+                            skill: select.value,
+                            skillEffect: select.selectedOptions[0].dataset.effect,
+                        };
+                    };
 
-                    return skillOptions;
+                    return {
+                        sec1: readSelection(1),
+                        sec2: readSelection(2),
+                        sec3: readSelection(3),
+                    };
                 }
             });
 
@@ -1232,24 +1225,46 @@ function safeGetSkill(hero, prefix) {
     return hero.skillOptions[prefix];
 }
 
-function generateSkillOptionsHtml(prefix, hero, heroData) {
-    var skillTypes = !heroData.skills ? [] : heroData.skills[prefix]
-    var skillTypesHtml = ""
-    for (var skillType of skillTypes.options) {
-        skillTypesHtml += `<option value='${skillType.name}' ${safeGetSkill(hero, prefix).skillEffect == skillType.name ? "selected" : ""}>${skillType.name}</option>\n`
+const SEC_SLOT_IDS = ['sec1', 'sec2', 'sec3'];
+
+function secOptionKey(selection) {
+    return selection.skill + '|' + selection.skillEffect;
+}
+
+// SEC1/2/3 三个槽，每个槽都能从 S1/S2/S3 的全部 option 里任选一个
+function generateSecSkillOptionsHtml(slotNumber, heroData, selected, usedKeys) {
+    const selectedKey = selected ? secOptionKey(selected) : null;
+    let optionsHtml = `<option value="" ${selected ? '' : 'selected'}>${i18next.t("None")}</option>`;
+    for (const skill of ['S1', 'S2', 'S3']) {
+        const skillData = heroData.skills && heroData.skills[skill];
+        if (!skillData || !Array.isArray(skillData.options)) {
+            continue;
+        }
+        // "S1 n/a" 是数据里没有该技能 option 时补的占位符（数值全为 0），
+        // 新逻辑下「无」就表示不启用，不需要再展示
+        const options = skillData.options.filter(option => option && !/ n\/a$/i.test(option.name || ''));
+        if (options.length === 0) {
+            continue;
+        }
+        optionsHtml += `<optgroup label="${skill}">`;
+        for (const option of options) {
+            const key = skill + '|' + option.name;
+            const isSelected = key === selectedKey;
+            const disabled = !isSelected && usedKeys.includes(key);
+            optionsHtml += `<option value="${skill}" data-effect="${option.name}" ${isSelected ? 'selected' : ''} ${disabled ? 'disabled' : ''}>${option.name}</option>`;
+        }
+        optionsHtml += `</optgroup>`;
     }
-    const html =
-        `
+    return `
 <div class="editGearFormRow">
-        <div class="editGearFormRow">
-            <div class="editSkillLabel" id="skillNumberLabel"  data-t>${i18next.t("Select Skill Effect")}</div>
-            <select id="${prefix}SkillEffect" class="editSkillSelect skillTypeSelect">
-                ${skillTypesHtml}
-            </select>
-        </div>
+    <div class="editSkillLabel" data-t>SEC${slotNumber}</div>
+    <div class="secSkillSelectWrapper">
+        <select id="sec${slotNumber}SkillEffect" class="secSkillSelect">
+            ${optionsHtml}
+        </select>
+    </div>
 </div>
-`
-    return html
+`;
 }
 
 function generateSkillOptionsHtmlOLDWITHDAMAGECALC(prefix, hero, heroData) {

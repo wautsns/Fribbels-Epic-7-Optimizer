@@ -989,6 +989,48 @@ input[type=number]::-webkit-outer-spin-button {
   margin-bottom: auto;
 }
 
+/* 技能效果设置：SEC 分组下拉复用 multiple-select，铺满标签右侧的剩余宽度 */
+.secSkillSelectWrapper {
+  flex: 1;
+  min-width: 0;
+  margin-top: auto;
+  margin-bottom: auto;
+}
+
+.secSkillSelectWrapper .ms-parent {
+  width: 100% !important;
+}
+
+/* 弹窗容器默认是居中 + 大字号，SEC 下拉统一回左对齐、14px，和套装筛选一致 */
+.secSkillSelectWrapper .ms-parent,
+.secSkillSelectWrapper .ms-choice,
+.secSkillSelectWrapper .ms-drop,
+.secSkillSelectWrapper .ms-drop ul > li,
+.secSkillSelectWrapper .ms-drop ul > li label {
+  text-align: left;
+}
+
+.secSkillSelectWrapper .ms-parent,
+.secSkillSelectWrapper .ms-choice,
+.secSkillSelectWrapper .ms-drop {
+  font-size: 14px;
+}
+
+/* 单选模式下 multiple-select 会把 optgroup 标签标成 disabled（opacity .35），
+   分组名会显得很淡；这里恢复成和套装分组标题一样的加粗不透明 */
+.secSkillSelectWrapper .ms-drop ul > li label.optgroup {
+  opacity: 1;
+  font-weight: bold !important;
+}
+
+/* 技能效果设置弹窗标题 */
+.secSkillDialogTitle {
+  font-size: 18px;
+  font-weight: 500;
+  margin: 0 0 10px;
+  color: var(--font-color);
+}
+
 .editEeStatLabel {
   width: 200px;
   text-align: left;
@@ -2103,6 +2145,12 @@ input:checked + .darkSlider:before {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
+}
+/* 未启用的 SEC 槽：灰显且不能拖入结果优先级 */
+.resultPriorityItem.resultPriorityDisabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+  pointer-events: none;
 }
 .resultPriorityDialog .dragOrderList {
   width: 100%;

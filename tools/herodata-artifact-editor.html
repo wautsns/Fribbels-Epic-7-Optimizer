@@ -150,11 +150,32 @@
     border:1px solid var(--border); border-radius:6px;
     padding:8px 10px 2px; margin-bottom:8px; background:#fcfdff;
   }
-  .skillOption .skillTop{margin-bottom:6px}
-  .skillOption .delOptBtn{
-    position:absolute; top:6px; right:8px;
-    font-size:12px; padding:2px 8px; color:var(--invalid); border-color:#f3c6c6;
+  .skillOption .skillTop{margin-bottom:6px; padding-right:160px}
+  /* 名称只读（自动生成）+ 备注 + 灵魂燃烧同一行 */
+  .skillTop .field > span{min-width:0}
+  .skillTop .optNameField{flex:none}
+  .skillTop .optNameField > input{flex:none; width:370px; background:#f3f4f6; color:#374151; cursor:default}
+  .skillTop .optRemarkField > input{flex:none; width:210px}
+  .skillTop .optSoulburnField{gap:4px; font-size:12px; color:#374151; white-space:nowrap}
+  /* option 序号：方便对照重复提示里的「第 N 个 option」 */
+  .skillOption .optIndex{flex:none; min-width:18px; text-align:right; font-size:12px; font-weight:700; color:#9aa4b2}
+  /* 名称重复：红框 + 悬浮即时 tooltip（不用原生 title，避免延迟） */
+  .skillOption .optNameField{position:relative}
+  .skillOption .dupField input{border-color:var(--invalid); background:#fff5f5}
+  .skillOption .dupTip{
+    display:none; position:absolute; left:0; top:100%; margin-top:4px; z-index:20;
+    font-style:normal; font-weight:400; font-size:11px; line-height:1.4; white-space:nowrap;
+    color:#fff; background:#111827; border-radius:4px; padding:3px 7px;
   }
+  .skillOption .dupField:hover .dupTip{display:block}
+  /* option 右上角操作组：复制 / 上移 / 下移 / 删除（删除与箭头之间多留一点间距） */
+  .skillOption .optActions{
+    position:absolute; top:6px; right:8px;
+    display:flex; align-items:center; gap:4px;
+  }
+  .skillOption .optActions button{font-size:12px; padding:2px 8px}
+  .skillOption .moveOptBtn{padding:2px 6px; line-height:1.2}
+  .skillOption .delOptBtn{color:var(--invalid); border-color:#f3c6c6; margin-left:8px}
   .checks{display:flex; flex-wrap:wrap; gap:10px; padding-top:2px}
   .field input[type="checkbox"]{
     flex:none; width:auto; min-width:0; padding:0; border:0; border-radius:0; background:transparent;
@@ -1634,10 +1655,10 @@
       + ' value="' + esc(value == null ? '' : value) + '"></label>';
   }
 
-  // 技能 options 变体的类型：命中类型（暴击/闪避/白字/强击）+ 辅助类型（治疗/护盾）
-  // 显式存 options[i].damageTypes（多选），替代应用里按 option 名称关键字判断的做法
-  // 伤害类可多选命中类型，治疗/护盾为互斥的辅助类型
-  var DAMAGE_TYPES = [
+  // 技能 options 变体的类型：攻击判定（暴击/闪避/白字/强击）+ 辅助类型（治疗/护盾）
+  // 显式存 options[i].hitTypes（多选），替代应用里按 option 名称关键字判断的做法
+  // 攻击判定可多选，治疗/护盾为互斥的辅助类型
+  var OPTION_TYPES = [
     ['crit', '暴击'],
     ['miss', '闪避'],
     ['normal', '白字'],
@@ -1645,10 +1666,10 @@
     ['heal', '治疗'],
     ['barrier', '护盾']
   ];
-  var SUPPORT_DAMAGE_TYPES = ['heal', 'barrier'];
+  var SUPPORT_TYPES = ['heal', 'barrier'];
 
-  // 历史数据没有 damageTypes 时，按 option 名称的关键字推断
-  function inferDamageType(name) {
+  // 历史数据没有 hitTypes 时，按 option 名称的关键字推断
+  function inferHitType(name) {
     var n = String(name == null ? '' : name);
     if (n.indexOf('heal') >= 0) return 'heal';
     if (n.indexOf('barrier') >= 0) return 'barrier';
@@ -1659,40 +1680,42 @@
     return '';
   }
 
-  // 读取 option 的类型列表：damageTypes > 旧字段 damageType > 名称推断
-  function optionDamageTypes(opt) {
+  // 读取 option 的类型列表：hitTypes > 旧字段 hitType > 名称推断
+  function optionHitTypes(opt) {
     opt = opt || {};
-    if (Array.isArray(opt.damageTypes)) {
-      return opt.damageTypes.filter(function (t) { return !!t; });
+    if (Array.isArray(opt.hitTypes)) {
+      return opt.hitTypes.filter(function (t) { return !!t; });
     }
-    if (typeof opt.damageType === 'string') {
-      return opt.damageType ? [opt.damageType] : [];
+    if (typeof opt.hitType === 'string') {
+      return opt.hitType ? [opt.hitType] : [];
     }
-    var inferred = inferDamageType(opt.name);
+    var inferred = inferHitType(opt.name);
     return inferred ? [inferred] : [];
   }
 
-  var HIT_DAMAGE_TYPES = ['crit', 'normal', 'crushing', 'miss'];
+  var HIT_TYPES = ['crit', 'normal', 'crushing', 'miss'];
 
-  function damageTypeChecks(prefix, opt) {
-    var selected = optionDamageTypes(opt);
+  function hitTypeChecks(prefix, opt) {
+    var selected = optionHitTypes(opt);
     function box(t) {
       return '<label><input type="checkbox" data-kind="optType" data-opt="' + esc(prefix) + '"'
         + ' data-val="' + esc(t[0]) + '"' + (selected.indexOf(t[0]) >= 0 ? ' checked' : '') + '> '
         + esc(t[1]) + '</label>';
     }
     return '<div class="skillOpts optTypeRow">'
-      + '<span class="optTypeLbl">命中类型</span>'
-      + DAMAGE_TYPES.filter(function (t) { return HIT_DAMAGE_TYPES.indexOf(t[0]) >= 0; }).map(box).join('')
+      + '<span class="optTypeLbl">攻击判定</span>'
+      + OPTION_TYPES.filter(function (t) { return HIT_TYPES.indexOf(t[0]) >= 0; }).map(box).join('')
       + '<span class="optTypeSep">|</span>'
       + '<span class="optTypeLbl">辅助类型</span>'
-      + DAMAGE_TYPES.filter(function (t) { return SUPPORT_DAMAGE_TYPES.indexOf(t[0]) >= 0; }).map(box).join('')
+      + OPTION_TYPES.filter(function (t) { return SUPPORT_TYPES.indexOf(t[0]) >= 0; }).map(box).join('')
       + '</div>';
   }
 
   // 技能形态：字段为 rate/pow/目标数 + 勾选的不常用字段
-  function optionFields(name, index, opt) {
+  // dupRef：名称重复时，指向第一个同名 option 的序号（1 起）；0 表示不重复
+  function optionFields(name, index, opt, dupRef) {
     opt = opt || {};
+    dupRef = dupRef || 0;
     var prefix = 'skills.' + name + '.options.' + index + '.';
 
     var toggles = SKILL_OPT_FIELDS.map(function (f) {
@@ -1712,28 +1735,125 @@
       return optField(f[1], prefix + f[0], opt[f[0]], hasSkillOpt(opt, f[0]));
     }).join('');
 
-    return '<div class="skillOption">'
+    var parsedName = parseOptionName(opt, name);
+    var generatedName = buildOptionName(name, opt);
+
+    return '<div class="skillOption" data-skill="' + esc(name) + '" data-index="' + index + '">'
       + '<div class="skillTop">'
-      + inputField('名称', prefix + 'name', opt.name, 'text')
+      + '<label class="field optNameField' + (dupRef ? ' dupField' : '') + '">'
+      + '<b class="optIndex">' + (index + 1) + '</b>'
+      + '<span>名称</span>'
+      + '<input type="text" class="optNameInput" value="' + esc(generatedName) + '" readonly>'
+      + '<em class="dupTip">' + (dupRef ? duplicateTipText(dupRef) : '') + '</em>'
+      + '</label>'
+      + '<label class="field optRemarkField">'
+      + '<span>备注</span>'
+      + '<input type="text" data-kind="optRemark" data-skill="' + esc(name) + '" data-index="' + index + '"'
+      + ' value="' + esc(parsedName.remark) + '">'
+      + '</label>'
+      + '<label class="field optSoulburnField">'
+      + '<input type="checkbox" data-kind="optSoulburn" data-skill="' + esc(name) + '" data-index="' + index + '"'
+      + (parsedName.soulburn ? ' checked' : '') + '> 灵魂燃烧'
+      + '</label>'
+      + '<div class="optActions">'
+      + '<button type="button" class="copyOptBtn" data-skill="' + esc(name) + '" data-index="' + index + '">复制</button>'
+      + '<button type="button" class="moveOptBtn" data-skill="' + esc(name) + '" data-index="' + index + '" data-dir="-1" title="上移">↑</button>'
+      + '<button type="button" class="moveOptBtn" data-skill="' + esc(name) + '" data-index="' + index + '" data-dir="1" title="下移">↓</button>'
       + '<button type="button" class="delOptBtn" data-skill="' + esc(name) + '" data-index="' + index + '">删除</button>'
       + '</div>'
-      + damageTypeChecks(prefix, opt)
+      + '</div>'
+      + hitTypeChecks(prefix, opt)
       + '<div class="skillOpts">' + toggles + '</div>'
       + '<div class="skillGrid">' + nums + '</div>'
       + '</div>';
+  }
+
+  function duplicateTipText(firstIndex) {
+    return '名称重复（与第 ' + firstIndex + ' 个 option 相同）';
+  }
+
+  /* 多攻击判定在名称里的占位符：应用端展开时替换成具体类型（对应展开后的单数字段 hitType） */
+  var OPTION_TYPE_TOKEN = '{hitType}';
+
+  // 名称只读、自动生成，这里只从 name 字符串里还原可编辑的「灵魂燃烧 / 备注」两部分：
+  //   - 末尾括号内是备注
+  //   - S1/S2/S3 后面的 * 表示第二形态，归入备注（英文 2nd form）
+  //   - 类型词以 hitTypes 为准，名称里出现的类型词 / {hitType} 占位只剔除
+  function parseOptionName(opt, skillName) {
+    var raw = String(opt && opt.name != null ? opt.name : '').trim();
+    var remark = '';
+    var m = raw.match(/^(.*)\s*\((.*)\)\s*$/);
+    var core = m ? m[1].trim() : raw;
+    if (m) remark = m[2].trim().replace(/\s+/g, ' ');
+
+    var secondForm = /^S[123]\*/.test(core);
+    if (secondForm) core = core.replace('*', '');
+
+    var soulburn = /\bsoulburn\b/.test(core);
+    if (soulburn) core = core.replace(/\bsoulburn\b/, '');
+
+    core = core.split(OPTION_TYPE_TOKEN).join(' ');
+    core = core.replace(/\b(crit|miss|normal|crushing|heal|barrier)\b/g, '');
+    core = core.replace(/\s+/g, ' ').trim();
+
+    if (secondForm) remark = remark ? remark + ', 2nd form' : '2nd form';
+
+    // 去掉技能前缀后仍有残留（历史数据的自定义后缀）就并入备注，避免信息丢失
+    var leftover = core.indexOf(skillName) === 0 ? core.slice(skillName.length).trim() : core;
+    if (leftover) remark = remark ? remark + ', ' + leftover : leftover;
+
+    return { soulburn: soulburn, remark: remark };
+  }
+
+  // 生成 option 名称：S1 soulburn {hitType} ( 备注 )
+  // 单一辅助类型直接写类型词；多个攻击判定用 {hitType} 占位，由应用端按类型展开
+  function buildOptionName(skillName, opt, override) {
+    override = override || {};
+    var parsed = parseOptionName(opt, skillName);
+    var soulburn = override.soulburn != null ? override.soulburn : parsed.soulburn;
+    var remark = override.remark != null ? String(override.remark).trim() : parsed.remark;
+    var types = sortHitTypes(optionHitTypes(opt));
+    var out = skillName;
+    if (soulburn) out += ' soulburn';
+    if (types.length === 1) out += ' ' + types[0];
+    else if (types.length > 1) out += ' ' + OPTION_TYPE_TOKEN;
+    if (remark) out += ' ( ' + remark + ' )';
+    return out;
+  }
+
+  // 重复判定按「灵魂燃烧 + 类型组合 + 备注」比较：多类型都用占位符显示，不能只看名称字符串
+  function optionDupKey(opt, skillName) {
+    var parsed = parseOptionName(opt, skillName);
+    return JSON.stringify({
+      s: parsed.soulburn,
+      r: parsed.remark,
+      t: sortHitTypes(optionHitTypes(opt))
+    });
+  }
+
+  // 同一技能内按顺序统计 option：第 2 个及之后的重复项返回第一个同名项的序号
+  function optionDupRefs(opts, skillName) {
+    var firsts = Object.create(null);
+    return opts.map(function (o, i) {
+      var key = optionDupKey(o, skillName);
+      if (firsts[key]) return firsts[key];
+      firsts[key] = i + 1;
+      return 0;
+    });
   }
 
   // 技能卡片：标题行 = 技能名 + options 数量 + 增加按钮，下面直接是各形态
   function skillCard(name, skill) {
     skill = skill || {};
     var opts = Array.isArray(skill.options) ? skill.options : [];
+    var dupRefs = optionDupRefs(opts, name);
     return '<section class="card skillCard">'
       + '<div class="skillCardHead">'
       + '<h3>' + esc(name) + '</h3>'
       + '<span class="optCount">options（' + opts.length + '）</span>'
       + '<button type="button" class="addOptBtn success" data-skill="' + esc(name) + '">新增</button>'
       + '</div>'
-      + opts.map(function (o, i) { return optionFields(name, i, o); }).join('')
+      + opts.map(function (o, i) { return optionFields(name, i, o, dupRefs[i]); }).join('')
       + '</section>';
   }
 
@@ -2266,7 +2386,24 @@
       return;
     }
     if (eeKind === 'optType') {
-      toggleOptionDamageType(el);
+      toggleOptionHitType(el);
+      return;
+    }
+    if (eeKind === 'optRemark' || eeKind === 'optSoulburn') {
+      var nameItem = curItem();
+      var nameSkill = el.getAttribute('data-skill');
+      var nameIndex = Number(el.getAttribute('data-index'));
+      var nameOpt = nameItem && nameItem.skills && nameItem.skills[nameSkill]
+        && Array.isArray(nameItem.skills[nameSkill].options)
+        ? nameItem.skills[nameSkill].options[nameIndex] : null;
+      if (!nameOpt) return;
+      var override = eeKind === 'optRemark'
+        ? { remark: el.value }
+        : { soulburn: !!el.checked };
+      nameOpt.name = buildOptionName(nameSkill, nameOpt, override);
+      syncOptionNameDom(el, nameOpt.name);
+      refreshDuplicateNames();
+      finishFieldEdit();
       return;
     }
     if (eeKind === 'flag') {
@@ -2336,7 +2473,41 @@
         setPath(item, path, num);
       }
     }
+    if (/\.options\.\d+\.name$/.test(path)) refreshDuplicateNames();
     finishFieldEdit();
+  }
+
+  // 名称变化后只同步对应的只读名称框，不整块重绘
+  function syncOptionNameDom(el, name) {
+    var box = el && el.closest ? el.closest('.skillOption') : null;
+    var input = box ? box.querySelector('.optNameInput') : null;
+    if (input) input.value = name;
+  }
+
+  // 名称重复的实时标记：只改 DOM 的类名与 tooltip 文案，不重渲染（否则输入框会失焦）
+  function refreshDuplicateNames() {
+    var item = curItem();
+    Array.prototype.forEach.call(els.editor.querySelectorAll('.skillCard'), function (card) {
+      var firsts = Object.create(null);
+      Array.prototype.forEach.call(card.querySelectorAll('.skillOption'), function (box) {
+        var field = box.querySelector('.optNameField');
+        if (!field) return;
+        var skillName = box.getAttribute('data-skill');
+        var index = Number(box.getAttribute('data-index'));
+        var opt = item && item.skills && item.skills[skillName]
+          && Array.isArray(item.skills[skillName].options)
+          ? item.skills[skillName].options[index] : null;
+        var dupRef = 0;
+        if (opt) {
+          var key = optionDupKey(opt, skillName);
+          if (firsts[key]) dupRef = firsts[key];
+          else firsts[key] = index + 1;
+        }
+        field.classList.toggle('dupField', !!dupRef);
+        var tip = field.querySelector('.dupTip');
+        if (tip) tip.textContent = dupRef ? duplicateTipText(dupRef) : '';
+      });
+    });
   }
 
   function finishFieldEdit() {
@@ -2357,7 +2528,7 @@
     updateStatus();
   }
 
-  // 新增一个 option：第一条直接命名为技能名（S1/S2/S3），其余按序号命名
+  // 新增一个 option：名称默认就是技能名（S1/S2/S3），重名由红框提示，手动改名
   function addSkillOption(name) {
     var item = curItem();
     if (!item || !name) return;
@@ -2365,8 +2536,8 @@
     var skill = item.skills[name] || (item.skills[name] = {});
     if (!Array.isArray(skill.options)) skill.options = [];
     var opt = {
-      name: skill.options.length === 0 ? name : name + ' option ' + (skill.options.length + 1),
-      damageTypes: []
+      name: name,
+      hitTypes: []
     };
     skill.options.push(opt);
     softRenderEditor();
@@ -2382,6 +2553,27 @@
     softRenderEditor();
   }
 
+  // 复制 option：原样深拷贝一份，插到该 option 的下方
+  function copySkillOption(name, index) {
+    var item = curItem();
+    var skill = item && item.skills ? item.skills[name] : null;
+    if (!skill || !Array.isArray(skill.options) || !(index in skill.options)) return;
+    skill.options.splice(index + 1, 0, deepClone(skill.options[index]));
+    softRenderEditor();
+  }
+
+  // 上移 / 下移 option：与相邻项交换位置，越界时不动
+  function moveSkillOption(name, index, dir) {
+    var item = curItem();
+    var skill = item && item.skills ? item.skills[name] : null;
+    if (!skill || !Array.isArray(skill.options) || !(index in skill.options)) return;
+    var to = index + dir;
+    if (to < 0 || to >= skill.options.length) return;
+    var moved = skill.options.splice(index, 1)[0];
+    skill.options.splice(to, 0, moved);
+    softRenderEditor();
+  }
+
   function onEditorClick(e) {
     if (!e.target || !e.target.closest) return;
     var imgBtn = e.target.closest('.imgSlot');
@@ -2389,11 +2581,15 @@
       if (!imgBtn.disabled) importImage(imgBtn.getAttribute('data-img'));
       return;
     }
-    var target = e.target.closest('.addOptBtn, .delOptBtn');
+    var target = e.target.closest('.addOptBtn, .delOptBtn, .copyOptBtn, .moveOptBtn');
     if (!target) return;
     var skillName = target.getAttribute('data-skill');
     if (target.classList.contains('addOptBtn')) {
       addSkillOption(skillName);
+    } else if (target.classList.contains('copyOptBtn')) {
+      copySkillOption(skillName, Number(target.getAttribute('data-index')));
+    } else if (target.classList.contains('moveOptBtn')) {
+      moveSkillOption(skillName, Number(target.getAttribute('data-index')), Number(target.getAttribute('data-dir')));
     } else {
       delSkillOption(skillName, Number(target.getAttribute('data-index')));
     }
@@ -2424,8 +2620,8 @@
     });
   }
 
-  // option 类型多选：治疗 / 护盾与命中类型互斥，治疗与护盾之间也互斥
-  function toggleOptionDamageType(el) {
+  // option 类型多选：治疗 / 护盾与攻击判定互斥，治疗与护盾之间也互斥
+  function toggleOptionHitType(el) {
     var item = curItem();
     var prefix = el.getAttribute('data-opt');
     var val = el.getAttribute('data-val');
@@ -2433,13 +2629,13 @@
     var opt = getPath(item, prefix.replace(/\.$/, ''));
     if (!opt || typeof opt !== 'object') return;
 
-    var types = optionDamageTypes(opt).slice();
-    var isSupport = SUPPORT_DAMAGE_TYPES.indexOf(val) >= 0;
+    var types = optionHitTypes(opt).slice();
+    var isSupport = SUPPORT_TYPES.indexOf(val) >= 0;
     if (el.checked) {
       if (isSupport) {
         types = [val];
       } else {
-        types = types.filter(function (t) { return SUPPORT_DAMAGE_TYPES.indexOf(t) < 0; });
+        types = types.filter(function (t) { return SUPPORT_TYPES.indexOf(t) < 0; });
         if (types.indexOf(val) < 0) types.push(val);
       }
     } else {
@@ -2447,8 +2643,14 @@
     }
 
     // 统一用数组存储；清空时写空数组，表示明确「无类型」
-    delete opt.damageType;
-    opt.damageTypes = types;
+    delete opt.hitType;
+    opt.hitTypes = types;
+
+    // 类型变化会改变生成的名称（单一类型写词、多类型用 {hitType} 占位）
+    var skillName = prefix.split('.')[1];
+    opt.name = buildOptionName(skillName, opt);
+    syncOptionNameDom(el, opt.name);
+    refreshDuplicateNames();
 
     // 同步同组勾选状态（互斥导致其他项被取消），不整块重绘
     var group = el.closest ? el.closest('.skillOpts') : null;
@@ -2461,8 +2663,8 @@
   }
 
   // 保存时按编辑器的展示顺序排列类型，保证 JSON 里的数组顺序稳定
-  function sortDamageTypes(types) {
-    var order = DAMAGE_TYPES.map(function (t) { return t[0]; });
+  function sortHitTypes(types) {
+    var order = OPTION_TYPES.map(function (t) { return t[0]; });
     return types.slice().sort(function (a, b) {
       var ai = order.indexOf(a);
       var bi = order.indexOf(b);
@@ -2470,8 +2672,8 @@
     });
   }
 
-  // 历史数据没有 damageTypes 时，保存前按 option 名称推断并落地，之后不再依赖名称
-  function materializeDamageTypes(data) {
+  // 历史数据没有 hitTypes 时，保存前按 option 名称推断并落地，之后不再依赖名称
+  function materializeHitTypes(data) {
     Object.keys(data).forEach(function (k) {
       var skills = (data[k] || {}).skills;
       if (!skills) return;
@@ -2480,18 +2682,18 @@
         if (!Array.isArray(opts)) return;
         opts.forEach(function (o) {
           if (!o || typeof o !== 'object') return;
-          if (Array.isArray(o.damageTypes)) {
-            delete o.damageType;
-            o.damageTypes = sortDamageTypes(o.damageTypes.filter(Boolean));
+          if (Array.isArray(o.hitTypes)) {
+            delete o.hitType;
+            o.hitTypes = sortHitTypes(o.hitTypes.filter(Boolean));
             return;
           }
-          if (typeof o.damageType === 'string') {
-            o.damageTypes = o.damageType ? [o.damageType] : [];
-            delete o.damageType;
+          if (typeof o.hitType === 'string') {
+            o.hitTypes = o.hitType ? [o.hitType] : [];
+            delete o.hitType;
             return;
           }
-          var dt = inferDamageType(o.name);
-          if (dt) o.damageTypes = [dt];
+          var dt = inferHitType(o.name);
+          if (dt) o.hitTypes = [dt];
         });
       });
     });
@@ -2501,7 +2703,7 @@
     if (!state.data[type]) return '';
     if (type === 'hero') {
       stripHeroIds(state.data.hero);
-      materializeDamageTypes(state.data.hero);
+      materializeHitTypes(state.data.hero);
     }
     return JSON.stringify(state.data[type], null, state.indent[type]);
   }
@@ -2668,8 +2870,26 @@
     renderAll();
   }
 
+  // 名称统一按「S1 soulburn {hitType} ( 备注 )」重写，旧数据加载后自动迁移（保存时落盘）
+  function normalizeOptionNames(data) {
+    Object.keys(data).forEach(function (k) {
+      var skills = data[k] && data[k].skills;
+      if (!skills) return;
+      ['S1', 'S2', 'S3'].forEach(function (sn) {
+        var skill = skills[sn];
+        if (!skill || !Array.isArray(skill.options)) return;
+        skill.options.forEach(function (opt) {
+          if (opt && typeof opt === 'object') opt.name = buildOptionName(sn, opt);
+        });
+      });
+    });
+  }
+
   function loadData(json, type, name, indent) {
-    if (type === 'hero') stripHeroIds(json);
+    if (type === 'hero') {
+      stripHeroIds(json);
+      normalizeOptionNames(json);
+    }
     state.data[type] = json;
     state.original[type] = deepClone(json);
     state.file[type] = name || state.file[type];

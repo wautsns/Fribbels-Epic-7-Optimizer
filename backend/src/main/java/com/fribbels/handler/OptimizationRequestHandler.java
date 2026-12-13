@@ -52,7 +52,7 @@ import java.util.stream.Collectors;
 
 public class OptimizationRequestHandler extends RequestHandler implements HttpHandler {
 
-    public static int SETTING_MAXIMUM_RESULTS = 100;
+    public static int SETTING_MAXIMUM_RESULTS = 20;
     public static final int MAX_RETAINED_RESULTS = 100_000;
     public static boolean SETTING_GPU = true;
 
@@ -302,9 +302,9 @@ public class OptimizationRequestHandler extends RequestHandler implements HttpHa
             && heroStats.getMcdmgps() >= request.getInputMinMcdmgpsLimit() && heroStats.getMcdmgps() <= request.getInputMaxMcdmgpsLimit()
             && heroStats.getDmgh() >= request.getInputMinDmgHLimit() && heroStats.getDmgh() <= request.getInputMaxDmgHLimit()
             && heroStats.getDmgd() >= request.getInputMinDmgDLimit() && heroStats.getDmgd() <= request.getInputMaxDmgDLimit()
-            && heroStats.getS1() >= request.getInputMinS1Limit() && heroStats.getS1() <= request.getInputMaxS1Limit()
-            && heroStats.getS2() >= request.getInputMinS2Limit() && heroStats.getS2() <= request.getInputMaxS2Limit()
-            && heroStats.getS3() >= request.getInputMinS3Limit() && heroStats.getS3() <= request.getInputMaxS3Limit()
+            && heroStats.getSec1() >= request.getInputMinSec1Limit() && heroStats.getSec1() <= request.getInputMaxSec1Limit()
+            && heroStats.getSec2() >= request.getInputMinSec2Limit() && heroStats.getSec2() <= request.getInputMaxSec2Limit()
+            && heroStats.getSec3() >= request.getInputMinSec3Limit() && heroStats.getSec3() <= request.getInputMaxSec3Limit()
             && heroStats.getScore() >= request.getInputMinScoreLimit() && heroStats.getScore() <= request.getInputMaxScoreLimit()
             && heroStats.getBs() >= request.getInputMinBSLimit() && heroStats.getBs() <= request.getInputMaxBSLimit()
             && heroStats.getPriority() >= request.getInputMinPriorityLimit() && heroStats.getPriority() <= request.getInputMaxPriorityLimit()
@@ -1023,9 +1023,9 @@ public class OptimizationRequestHandler extends RequestHandler implements HttpHa
                 ||  heroStats.mcdmgps < request.inputMinMcdmgpsLimit || heroStats.mcdmgps > request.inputMaxMcdmgpsLimit
                 ||  heroStats.dmgh < request.inputMinDmgHLimit || heroStats.dmgh > request.inputMaxDmgHLimit
                 ||  heroStats.dmgd < request.inputMinDmgDLimit || heroStats.dmgd > request.inputMaxDmgDLimit
-                ||  heroStats.s1 < request.inputMinS1Limit || heroStats.s1 > request.inputMaxS1Limit
-                ||  heroStats.s2 < request.inputMinS2Limit || heroStats.s2 > request.inputMaxS2Limit
-                ||  heroStats.s3 < request.inputMinS3Limit || heroStats.s3 > request.inputMaxS3Limit
+                ||  heroStats.sec1 < request.inputMinSec1Limit || heroStats.sec1 > request.inputMaxSec1Limit
+                ||  heroStats.sec2 < request.inputMinSec2Limit || heroStats.sec2 > request.inputMaxSec2Limit
+                ||  heroStats.sec3 < request.inputMinSec3Limit || heroStats.sec3 > request.inputMaxSec3Limit
                 ||  heroStats.score < request.inputMinScoreLimit || heroStats.score > request.inputMaxScoreLimit
                 ||  heroStats.bs < request.inputMinBSLimit || heroStats.bs > request.inputMaxBSLimit
                 ||  heroStats.priority < request.inputMinPriorityLimit || heroStats.priority > request.inputMaxPriorityLimit

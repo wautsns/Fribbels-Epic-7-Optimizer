@@ -880,9 +880,9 @@ function buildGrid(localeText) {
             // {headerName: i18next.t('mcds'), field: 'mcdmgps', width: 45},
             {headerName: i18next.t('dmgh'), field: 'dmgh', width: 45},
             {headerName: i18next.t('dmgd'), field: 'dmgd', width: 45},
-            {headerName: i18next.t('s1'), field: 's1', width: 50},
-            {headerName: i18next.t('s2'), field: 's2', width: 50},
-            {headerName: i18next.t('s3'), field: 's3', width: 50},
+            {headerName: i18next.t('sec1'), field: 'sec1', width: 50},
+            {headerName: i18next.t('sec2'), field: 'sec2', width: 50},
+            {headerName: i18next.t('sec3'), field: 'sec3', width: 50},
             // 功能列：装备这套配装 / 删除这套配装
             {
                 headerName: '',
@@ -1444,9 +1444,9 @@ function updateCurrentAggregate(hero) {
         "mcdmgps",
         "dmgh",
         "dmgd",
-        "s1",
-        "s2",
-        "s3",
+        "sec1",
+        "sec2",
+        "sec3",
         "score",
         "bs"
     ]

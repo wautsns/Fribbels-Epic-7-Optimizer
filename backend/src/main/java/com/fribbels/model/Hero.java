@@ -14,6 +14,7 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Function;
 
 @Getter
 @Setter
@@ -43,9 +44,9 @@ public class Hero {
     public int dmgh;
     public int dmgd;
 
-    public int s1;
-    public int s2;
-    public int s3;
+    public int sec1;
+    public int sec2;
+    public int sec3;
 
     public int upgrades;
     public int score;
@@ -131,70 +132,97 @@ public class Hero {
         if (damageMultipliers != null) {
             return damageMultipliers;
         }
-        if (skills == null || skills.S1[0].name == null) {
+        if (skills == null || skills.S1 == null || skills.S1.length == 0 || skills.S1[0].name == null) {
             skills = HeroSkills.builder()
-                    .S1(new SkillData[]{SkillData.builder().build(), SkillData.builder().build(), SkillData.builder().build()})
-                    .S2(new SkillData[]{SkillData.builder().build(), SkillData.builder().build(), SkillData.builder().build()})
-                    .S3(new SkillData[]{SkillData.builder().build(), SkillData.builder().build(), SkillData.builder().build()})
+                    .S1(emptySkillData())
+                    .S2(emptySkillData())
+                    .S3(emptySkillData())
                     .build();
         }
-        if (skillOptions == null) {
-            return DamageMultipliers.builder()
-                    .rate(new Float[]{skills.S1[0].rate, skills.S2[0].rate, skills.S3[0].rate})
-                    .pow(new Float[]{skills.S1[0].pow, skills.S2[0].pow, skills.S3[0].pow})
-                    .targets(new Integer[]{skills.S1[0].targets, skills.S2[0].targets, skills.S3[0].targets})
-                    .selfHpScaling(new Float[]{skills.S1[0].selfHpScaling, skills.S2[0].selfHpScaling, skills.S3[0].selfHpScaling})
-                    .selfAtkScaling(new Float[]{skills.S1[0].selfAtkScaling, skills.S2[0].selfAtkScaling, skills.S3[0].selfAtkScaling})
-                    .selfDefScaling(new Float[]{skills.S1[0].selfDefScaling, skills.S2[0].selfDefScaling, skills.S3[0].selfDefScaling})
-                    .selfSpdScaling(new Float[]{skills.S1[0].selfSpdScaling, skills.S2[0].selfSpdScaling, skills.S3[0].selfSpdScaling})
-                    .increasedValue(new Float[]{skills.S1[0].increasedValue, skills.S2[0].increasedValue, skills.S3[0].increasedValue})
-                    .extraSelfHpScaling(new Float[]{skills.S1[0].extraSelfHpScaling, skills.S2[0].extraSelfHpScaling, skills.S3[0].extraSelfHpScaling})
-                    .extraSelfDefScaling(new Float[]{skills.S1[0].extraSelfDefScaling, skills.S2[0].extraSelfDefScaling, skills.S3[0].extraSelfDefScaling})
-                    .extraSelfAtkScaling(new Float[]{skills.S1[0].extraSelfAtkScaling, skills.S2[0].extraSelfAtkScaling, skills.S3[0].extraSelfAtkScaling})
-                    .cdmgIncrease(new Float[]{skills.S1[0].cdmgIncrease, skills.S2[0].cdmgIncrease, skills.S3[0].cdmgIncrease})
-                    .cdmgToMax(new Float[]{cdmgToMax(skills.S1[0]), cdmgToMax(skills.S2[0]), cdmgToMax(skills.S3[0])})
-                    .penetration(new Float[]{skills.S1[0].penetration, skills.S2[0].penetration, skills.S3[0].penetration})
-                    .hitMulti(new Float[]{calculateHitMulti(0, skills.S1[0]), calculateHitMulti(1, skills.S2[0]), calculateHitMulti(2, skills.S3[0])})
-                    .support( new Float[]{calculateSupport(0, skills.S1[0]), calculateSupport(1, skills.S2[0]), calculateSupport(2, skills.S3[0])})
-                    .crit(    new Float[]{calculateCrit(0, skills.S1[0]), calculateCrit(1, skills.S2[0]), calculateCrit(2, skills.S3[0])})
-                    .build();
-        } else {
-            final SkillData s1 = Arrays.stream(skills.S1).filter(x -> StringUtils.equals(x.name, skillOptions.getS1().skillEffect)).findFirst().orElse(skills.S1[0]);
-            final SkillData s2 = Arrays.stream(skills.S2).filter(x -> StringUtils.equals(x.name, skillOptions.getS2().skillEffect)).findFirst().orElse(skills.S2[0]);
-            final SkillData s3 = Arrays.stream(skills.S3).filter(x -> StringUtils.equals(x.name, skillOptions.getS3().skillEffect)).findFirst().orElse(skills.S3[0]);
-            return DamageMultipliers.builder()
-                    .rate(new Float[]{s1.rate, s2.rate, s3.rate})
-                    .pow(new Float[]{s1.pow, s2.pow, s3.pow})
-                    .targets(new Integer[]{s1.targets, s2.targets, s3.targets})
-                    .selfHpScaling(new Float[]{s1.selfHpScaling, s2.selfHpScaling, s3.selfHpScaling})
-                    .selfAtkScaling(new Float[]{s1.selfAtkScaling, s2.selfAtkScaling, s3.selfAtkScaling})
-                    .selfDefScaling(new Float[]{s1.selfDefScaling, s2.selfDefScaling, s3.selfDefScaling})
-                    .selfSpdScaling(new Float[]{s1.selfSpdScaling, s2.selfSpdScaling, s3.selfSpdScaling})
-                    .increasedValue(new Float[]{s1.increasedValue, s2.increasedValue, s3.increasedValue})
-                    .extraSelfHpScaling(new Float[]{s1.extraSelfHpScaling, s2.extraSelfHpScaling, s3.extraSelfHpScaling})
-                    .extraSelfDefScaling(new Float[]{s1.extraSelfDefScaling, s2.extraSelfDefScaling, s3.extraSelfDefScaling})
-                    .extraSelfAtkScaling(new Float[]{s1.extraSelfAtkScaling, s2.extraSelfAtkScaling, s3.extraSelfAtkScaling})
-                    .cdmgIncrease(new Float[]{s1.cdmgIncrease, s2.cdmgIncrease, s3.cdmgIncrease})
-                    .cdmgToMax(new Float[]{cdmgToMax(s1), cdmgToMax(s2), cdmgToMax(s3)})
-                    .penetration(new Float[]{s1.penetration, s2.penetration, s3.penetration})
-                    .hitMulti(new Float[]{calculateHitMulti(0, s1), calculateHitMulti(1, s2), calculateHitMulti(2, s3)})
-                    .support(new Float[]{calculateSupport(0, s1), calculateSupport(1, s2), calculateSupport(2, s3)})
-                    .crit(new Float[]{calculateCrit(0, s1), calculateCrit(1, s2), calculateCrit(2, s3)})
-                    .build();
+        // SEC1/2/3 是三个独立的技能效果计算槽：任意技能（S1/S2/S3）的任意 option 都可以放进任意槽。
+        // 未选择的槽把 targets 置空，StatCalculator 会直接返回 0。
+        final SkillData[] sec = new SkillData[]{
+                resolveSecOption(skillOptions == null ? null : skillOptions.getSec1()),
+                resolveSecOption(skillOptions == null ? null : skillOptions.getSec2()),
+                resolveSecOption(skillOptions == null ? null : skillOptions.getSec3()),
+        };
+        return DamageMultipliers.builder()
+                .rate(secFloats(sec, d -> d.rate))
+                .pow(secFloats(sec, d -> d.pow))
+                .targets(secTargets(sec))
+                .selfHpScaling(secFloats(sec, d -> d.selfHpScaling))
+                .selfAtkScaling(secFloats(sec, d -> d.selfAtkScaling))
+                .selfDefScaling(secFloats(sec, d -> d.selfDefScaling))
+                .selfSpdScaling(secFloats(sec, d -> d.selfSpdScaling))
+                .increasedValue(secFloats(sec, d -> d.increasedValue))
+                .extraSelfHpScaling(secFloats(sec, d -> d.extraSelfHpScaling))
+                .extraSelfDefScaling(secFloats(sec, d -> d.extraSelfDefScaling))
+                .extraSelfAtkScaling(secFloats(sec, d -> d.extraSelfAtkScaling))
+                .cdmgIncrease(secFloats(sec, d -> d.cdmgIncrease))
+                .cdmgToMax(new Float[]{cdmgToMax(sec[0]), cdmgToMax(sec[1]), cdmgToMax(sec[2])})
+                .penetration(secFloats(sec, d -> d.penetration))
+                .hitMulti(new Float[]{calculateHitMulti(0, sec[0]), calculateHitMulti(1, sec[1]), calculateHitMulti(2, sec[2])})
+                .support(new Float[]{calculateSupport(0, sec[0]), calculateSupport(1, sec[1]), calculateSupport(2, sec[2])})
+                .crit(new Float[]{calculateCrit(0, sec[0]), calculateCrit(1, sec[1]), calculateCrit(2, sec[2])})
+                .build();
+    }
+
+    private SkillData[] emptySkillData() {
+        return new SkillData[]{SkillData.builder().build(), SkillData.builder().build(), SkillData.builder().build()};
+    }
+
+    // 槽里存的是 { skill: 'S2', skillEffect: 'S2 heal' }，skill 只用来定位 option 所在技能
+    private SkillData resolveSecOption(final SingleSkillOptions sec) {
+        if (sec == null || StringUtils.isBlank(sec.skill) || StringUtils.isBlank(sec.skillEffect)) {
+            return null;
         }
+        final SkillData[] options;
+        switch (sec.skill) {
+            case "S1":
+                options = skills.S1;
+                break;
+            case "S2":
+                options = skills.S2;
+                break;
+            case "S3":
+                options = skills.S3;
+                break;
+            default:
+                return null;
+        }
+        if (options == null) {
+            return null;
+        }
+        return Arrays.stream(options).filter(x -> StringUtils.equals(x.name, sec.skillEffect)).findFirst().orElse(null);
+    }
+
+    private Float[] secFloats(final SkillData[] sec, final Function<SkillData, Float> getter) {
+        return new Float[]{
+                sec[0] == null ? 0f : getter.apply(sec[0]),
+                sec[1] == null ? 0f : getter.apply(sec[1]),
+                sec[2] == null ? 0f : getter.apply(sec[2]),
+        };
+    }
+
+    private Integer[] secTargets(final SkillData[] sec) {
+        return new Integer[]{
+                sec[0] == null ? null : sec[0].targets,
+                sec[1] == null ? null : sec[1].targets,
+                sec[2] == null ? null : sec[2].targets,
+        };
     }
 
     private Float cdmgToMax(final SkillData skillData) {
-        return Boolean.TRUE.equals(skillData.cdmgToMax) ? 1f : 0f;
+        return skillData != null && Boolean.TRUE.equals(skillData.cdmgToMax) ? 1f : 0f;
     }
 
-    // 技能变体类型：优先读 damageType 字段，历史数据按 option 名称关键字兜底
-    private String getDamageType(final SkillData skillData) {
+    // 技能变体类型：优先读 hitType 字段，历史数据按 option 名称关键字兜底
+    private String getHitType(final SkillData skillData) {
         if (skillData == null) {
             return "";
         }
-        if (skillData.damageType != null) {
-            return skillData.damageType;
+        if (skillData.hitType != null) {
+            return skillData.hitType;
         }
         final String name = StringUtils.defaultString(skillData.name);
         if (StringUtils.contains(name, "heal")) return "heal";
@@ -207,29 +235,29 @@ public class Hero {
     }
 
     private float calculateSupport(final int skill, final SkillData skillData) {
-        final String damageType = getDamageType(skillData);
-        if (StringUtils.equals(damageType, "heal") || StringUtils.equals(damageType, "barrier")) {
+        final String hitType = getHitType(skillData);
+        if (StringUtils.equals(hitType, "heal") || StringUtils.equals(hitType, "barrier")) {
             return 1f;
         }
         return 0f;
     }
 
     private float calculateCrit(final int skill, final SkillData skillData) {
-        if (StringUtils.equals(getDamageType(skillData), "crit")) {
+        if (StringUtils.equals(getHitType(skillData), "crit")) {
             return 1f;
         }
         return 0f;
     }
 
     private Float calculateHitMulti(final int skill, final SkillData skillData) {
-        final String damageType = getDamageType(skillData);
-        if (StringUtils.equals(damageType, "crushing")) {
+        final String hitType = getHitType(skillData);
+        if (StringUtils.equals(hitType, "crushing")) {
             return 1.3f;
         }
-        if (StringUtils.equals(damageType, "normal")) {
+        if (StringUtils.equals(hitType, "normal")) {
             return 1f;
         }
-        if (StringUtils.equals(damageType, "miss")) {
+        if (StringUtils.equals(hitType, "miss")) {
             return 0.75f;
         }
         return 0f;
@@ -306,6 +334,8 @@ public class Hero {
 
     public void setSkillOptions(final SkillOptionsRequest request) {
         this.skillOptions = request.getSkillOptions();
+        // 技能效果变了，之前缓存的伤害倍率作废
+        this.damageMultipliers = null;
     }
 
     public Map<Gear, Item> getEquipment() {
@@ -340,9 +370,9 @@ public class Hero {
         this.dmgh = heroStats.getDmgh();
         this.dmgd = heroStats.getDmgd();
 
-        this.s1 = heroStats.getS1();
-        this.s2 = heroStats.getS2();
-        this.s3 = heroStats.getS3();
+        this.sec1 = heroStats.getSec1();
+        this.sec2 = heroStats.getSec2();
+        this.sec3 = heroStats.getSec3();
 
         this.upgrades = heroStats.getUpgrades();
         this.score = heroStats.getScore();

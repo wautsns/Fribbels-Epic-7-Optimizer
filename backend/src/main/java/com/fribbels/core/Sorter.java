@@ -71,14 +71,14 @@ public class Sorter {
                     case DMGD:
                         Arrays.sort(data, Comparator.comparingInt(HeroStats::getDmgd));
                         break;
-                    case S1:
-                        Arrays.sort(data, Comparator.comparingInt(HeroStats::getS1));
+                    case SEC1:
+                        Arrays.sort(data, Comparator.comparingInt(HeroStats::getSec1));
                         break;
-                    case S2:
-                        Arrays.sort(data, Comparator.comparingInt(HeroStats::getS2));
+                    case SEC2:
+                        Arrays.sort(data, Comparator.comparingInt(HeroStats::getSec2));
                         break;
-                    case S3:
-                        Arrays.sort(data, Comparator.comparingInt(HeroStats::getS3));
+                    case SEC3:
+                        Arrays.sort(data, Comparator.comparingInt(HeroStats::getSec3));
                         break;
                     case UPGRADES:
                         Arrays.sort(data, Comparator.comparingInt(HeroStats::getUpgrades));
@@ -162,14 +162,14 @@ public class Sorter {
                     case DMGD:
                         Arrays.sort(data, Comparator.comparingInt(HeroStats::getDmgd).reversed());
                         break;
-                    case S1:
-                        Arrays.sort(data, Comparator.comparingInt(HeroStats::getS1).reversed());
+                    case SEC1:
+                        Arrays.sort(data, Comparator.comparingInt(HeroStats::getSec1).reversed());
                         break;
-                    case S2:
-                        Arrays.sort(data, Comparator.comparingInt(HeroStats::getS2).reversed());
+                    case SEC2:
+                        Arrays.sort(data, Comparator.comparingInt(HeroStats::getSec2).reversed());
                         break;
-                    case S3:
-                        Arrays.sort(data, Comparator.comparingInt(HeroStats::getS3).reversed());
+                    case SEC3:
+                        Arrays.sort(data, Comparator.comparingInt(HeroStats::getSec3).reversed());
                         break;
                     case UPGRADES:
                         Arrays.sort(data, Comparator.comparingInt(HeroStats::getUpgrades).reversed());

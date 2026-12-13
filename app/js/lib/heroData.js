@@ -5,35 +5,55 @@ var eesByName = {};
 global.DataLoader = require('./dataLoader');
 
 /*
- * option 的 damageTypes 是多选：一个 option 可以声明多种命中类型，
- * 这里按勾选的类型展开成「每个类型一个 option」（原名称 + 类型后缀）。
- * 展开后每个 option 只带单一 damageType，与运行时一次伤害计算一一对应。
+ * option 的 hitTypes 是多选：一个 option 可以声明多种命中类型，
+ * 这里按勾选的类型展开成「每个类型一个 option」。
+ * 名称里的 {hitType} 占位（如 S1 soulburn {hitType} ( 3F )）会替换成具体类型；
+ * 没有占位的历史名称仍按「名称 + 类型」追加，保持旧存档的 skillEffect 可匹配。
  */
-function expandOptionDamageTypes(options) {
+const OPTION_TYPE_TOKEN = '{hitType}';
+
+function hasOptionTypeToken(name) {
+    return (name || '').indexOf(OPTION_TYPE_TOKEN) >= 0;
+}
+
+function optionNameForType(name, type) {
+    const base = name || '';
+    if (base.indexOf(OPTION_TYPE_TOKEN) >= 0) {
+        return base.split(OPTION_TYPE_TOKEN).join(type);
+    }
+    return base ? base + ' ' + type : type;
+}
+
+function expandOptionHitTypes(options) {
     const expanded = [];
     for (const option of options) {
-        if (!option || typeof option !== 'object' || !Array.isArray(option.damageTypes)) {
+        if (!option || typeof option !== 'object' || !Array.isArray(option.hitTypes)) {
             expanded.push(option);
             continue;
         }
 
-        const types = option.damageTypes
+        const types = option.hitTypes
             .filter(Boolean)
             // 与编辑器的命中类型顺序保持一致：暴击、闪避、白字、强击
             .sort((a, b) => hitTypeOrder(a) - hitTypeOrder(b));
-        delete option.damageTypes;
+        delete option.hitTypes;
 
         if (types.length <= 1) {
             // 空数组表示明确「无类型」，空串可阻止再按名称回退
-            option.damageType = types[0] || '';
+            const type = types[0] || '';
+            option.hitType = type;
+            // 单一辅助类型的名称里本来就有类型词（如 S1 heal），只有占位符才需要替换
+            if (type && hasOptionTypeToken(option.name)) {
+                option.name = optionNameForType(option.name, type);
+            }
             expanded.push(option);
             continue;
         }
 
         for (const type of types) {
             expanded.push(Object.assign({}, option, {
-                name: (option.name || '') + ' ' + type,
-                damageType: type,
+                name: optionNameForType(option.name, type),
+                hitType: type,
             }));
         }
     }
@@ -73,9 +93,9 @@ function normalizeSkillOptions() {
                 skillData.options = [];
             }
 
-            // option 上的 damageTypes 是多选：按勾选的类型展开成每个类型一个变体，
+            // option 上的 hitTypes 是多选：按勾选的类型展开成每个类型一个变体，
             // 这样配装器里可以明确选「形态2 的暴击」还是「形态2 的普通」
-            skillData.options = expandOptionDamageTypes(skillData.options);
+            skillData.options = expandOptionHitTypes(skillData.options);
 
             if (skillData.options.length === 0) {
                 skillData.options.push({

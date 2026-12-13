@@ -17,7 +17,6 @@ var darkGradient = colorPicker.getColors();
 var gradient = lightGradient;
 
 global.optimizerGrid = null;
-var currentSortModel;
 var currentAggregate = {};
 var selectedRow = null;
 var pinnedRow = {
@@ -196,8 +195,6 @@ const datasource = {
         console.log("DEBUG getRows params", params);
         const startRow = params.startRow;
         const endRow = params.endRow;
-        const sortColumn = params.sortModel.length ? params.sortModel[0].colId : null;
-        const sortOrder = params.sortModel.length ? params.sortModel[0].sort : null;
 
         global.optimizerGrid = optimizerGrid;
 
@@ -206,11 +203,10 @@ const datasource = {
         const optimizationRequest = OptimizerTab.getOptimizationRequestParams();
         optimizationRequest.heroId = heroId;
 
+        // 结果顺序由「结果优先级」决定，表格不再支持列头排序，因此不再传 sortColumn/sortOrder
         const request = {
             startRow: startRow,
             endRow: endRow,
-            sortColumn: sortColumn,
-            sortOrder: sortOrder,
             optimizationRequest: optimizationRequest
         }
 
@@ -252,9 +248,9 @@ function aggregateCurrentHeroStats(heroStats) {
         "mcdmgps",
         "dmgh",
         "dmgd",
-        "s1",
-        "s2",
-        "s3",
+        "sec1",
+        "sec2",
+        "sec3",
         "score",
         "bs",
         "priority",
@@ -314,8 +310,8 @@ function buildGrid(localeText) {
     const gridOptions = {
         defaultColDef: {
             width: 50,
-            sortable: true,
-            sortingOrder: ['desc', 'asc', null],
+            // 结果已按「结果优先级」排好，表格内再排序没有意义
+            sortable: false,
             cellStyle: columnGradient,
             // suppressNavigable: true,
             cellClass: 'no-border'
@@ -343,9 +339,9 @@ function buildGrid(localeText) {
             // {headerName: i18next.t('mcds'), field: 'mcdmgps', width: DIGITS_4},
             {headerName: i18next.t('dmgh'), field: 'dmgh', width: DIGITS_5},
             {headerName: i18next.t('dmgd'), field: 'dmgd', width: DIGITS_4},
-            {headerName: i18next.t('s1'), field: 's1', width: DIGITS_5},
-            {headerName: i18next.t('s2'), field: 's2', width: DIGITS_5},
-            {headerName: i18next.t('s3'), field: 's3', width: DIGITS_5},
+            {headerName: i18next.t('sec1'), field: 'sec1', width: DIGITS_5, valueFormatter: secValueFormatter('sec1')},
+            {headerName: i18next.t('sec2'), field: 'sec2', width: DIGITS_5, valueFormatter: secValueFormatter('sec2')},
+            {headerName: i18next.t('sec3'), field: 'sec3', width: DIGITS_5, valueFormatter: secValueFormatter('sec3')},
             {headerName: i18next.t('eq'), field: 'eq', width: DIGITS_2},
             {headerName: i18next.t('upg'), field: 'upgrades', width: DIGITS_2},
             {headerName: '', field: 'property', width: 30, sortable: false, cellRenderer: (params) => GridRenderer.renderStar(params.value)},
@@ -380,6 +376,14 @@ function buildGrid(localeText) {
 
     optimizerGrid = new Grid(gridDiv, gridOptions);
     console.log("Built optimizergrid", optimizerGrid);
+}
+
+// 未启用的 SEC 槽显示 '-'
+function secValueFormatter(slot) {
+    return (params) => {
+        const enabled = typeof global !== 'undefined' && global.secSlotEnabled && global.secSlotEnabled[slot];
+        return enabled ? (params.value == null ? 0 : params.value) : '-';
+    };
 }
 
 function columnGradient(params) {

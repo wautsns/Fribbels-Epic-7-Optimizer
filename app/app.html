@@ -429,6 +429,7 @@ window.jQuery = $;
               <input type="submit" class="gearActionButtonSmaller" value="Add bonus stats" id="addBonusStatsOptimizerButton" data-t>
               <input type="submit" class="gearActionButtonSmaller" value="Add substat mods" id="addSubstatModsOptimizerButton" data-t>
               <input type="submit" class="gearActionButtonSmaller" value="Change skill options" id="skillOptionsButton" data-t>
+              <!--技能效果数值计算-->
             </div>
 
             <div class="vertical"></div>
@@ -482,22 +483,22 @@ window.jQuery = $;
               <div class="inputStatLabel" data-t>Upg</div>
               <input type="number" id="inputMaxUpgradesLimit" class="optimizer-number-input stat-number-input"><br>
 
-              <!--技能伤害上下限（S1/S2/S3）：只去掉标题，输入框保留-->
+              <!--技能伤害上下限（SEC1/SEC2/SEC3）：只去掉标题，输入框保留-->
               <div class="horizontalSpace" ></div>
               <div class="horizontalSpace" ></div>
               <div class="horizontalSpace" style="height:1px"></div>
 
-              <input type="number" id="inputMinS1Limit" class="optimizer-number-input stat-number-input skill-number-input">
-              <div class="inputStatLabel" data-t>S1</div>
-              <input type="number" id="inputMaxS1Limit" class="optimizer-number-input stat-number-input skill-number-input"><br>
+              <input type="number" id="inputMinSec1Limit" class="optimizer-number-input stat-number-input skill-number-input">
+              <div class="inputStatLabel" data-t>SEC1</div>
+              <input type="number" id="inputMaxSec1Limit" class="optimizer-number-input stat-number-input skill-number-input"><br>
 
-              <input type="number" id="inputMinS2Limit" class="optimizer-number-input stat-number-input skill-number-input">
-              <div class="inputStatLabel" data-t>S2</div>
-              <input type="number" id="inputMaxS2Limit" class="optimizer-number-input stat-number-input skill-number-input"><br>
+              <input type="number" id="inputMinSec2Limit" class="optimizer-number-input stat-number-input skill-number-input">
+              <div class="inputStatLabel" data-t>SEC2</div>
+              <input type="number" id="inputMaxSec2Limit" class="optimizer-number-input stat-number-input skill-number-input"><br>
 
-              <input type="number" id="inputMinS3Limit" class="optimizer-number-input stat-number-input skill-number-input">
-              <div class="inputStatLabel" data-t>S3</div>
-              <input type="number" id="inputMaxS3Limit" class="optimizer-number-input stat-number-input skill-number-input"><br>
+              <input type="number" id="inputMinSec3Limit" class="optimizer-number-input stat-number-input skill-number-input">
+              <div class="inputStatLabel" data-t>SEC3</div>
+              <input type="number" id="inputMaxSec3Limit" class="optimizer-number-input stat-number-input skill-number-input"><br>
             </div>
 
             <div class="vertical"></div>
@@ -1795,7 +1796,7 @@ window.jQuery = $;
         <div class="toggleRow">
           <input type="text" id="settingMaxResults" class="settingsNumber">
           <div class="switchText" data-t>
-            Maximum retained optimization results (Top-K, Recommended: 100, Min 1, Max 100k)
+            Maximum retained optimization results (Top-K, Recommended: 20, Min 1, Max 100k)
           </div>
         </div>
 

@@ -6,13 +6,20 @@ const ResultPriority = require('./resultPriority');
  * Opens the result-priority drag-and-drop dialog.
  *
  * @param {{order?: string[], disliked?: string[]}} state saved priority state
+ * @param {string[]} disabledFields fields that cannot be prioritized (e.g. disabled SEC slots)
  * @returns {Promise<{order: string[], disliked: string[]}|null>}
  */
-async function editResultPriorityDialog(state) {
-    const normalizedState = ResultPriority.normalizeState(state);
+async function editResultPriorityDialog(state, disabledFields = []) {
+    const normalized = ResultPriority.normalizeState(state);
+    // 未启用的字段不允许进入结果优先级
+    const normalizedState = {
+        order: normalized.order.filter(field => !disabledFields.includes(field)),
+        disliked: normalized.disliked.filter(field => !disabledFields.includes(field)),
+    };
     const renderAvailableItems = (fields) => fields.map(field => {
         const label = ResultPriority.FIELD_NAMES[field];
-        return `<div class="resultPriorityItem" data-id="${field}">${i18next.t(label)}</div>`;
+        const disabledClass = disabledFields.includes(field) ? ' resultPriorityDisabled' : '';
+        return `<div class="resultPriorityItem${disabledClass}" data-id="${field}">${i18next.t(label)}</div>`;
     }).join('');
     const renderSelectedItems = (fields) => fields.map(field => {
         const label = ResultPriority.FIELD_NAMES[field];
@@ -53,6 +60,8 @@ async function editResultPriorityDialog(state) {
 
             Sortable.create(availableList, {
                 ...sortableOptions,
+                filter: '.resultPriorityDisabled',
+                preventOnFilter: true,
                 onAdd: event => {
                     event.item.className = 'resultPriorityItem';
                     event.item.innerHTML = i18next.t(ResultPriority.FIELD_NAMES[event.item.dataset.id]);
@@ -89,10 +98,13 @@ async function editResultPriorityDialog(state) {
         preConfirm: () => {
             const orderItems = Array.from(document.querySelectorAll('#resultPriorityOrderList .resultPrioritySelectedItem'));
             return {
-                order: orderItems.map(item => item.dataset.id),
+                order: orderItems
+                    .map(item => item.dataset.id)
+                    .filter(field => !disabledFields.includes(field)),
                 disliked: orderItems
                     .filter(item => item.querySelector('.resultPriorityDirection').classList.contains('disliked'))
-                    .map(item => item.dataset.id),
+                    .map(item => item.dataset.id)
+                    .filter(field => !disabledFields.includes(field)),
             };
         },
     });

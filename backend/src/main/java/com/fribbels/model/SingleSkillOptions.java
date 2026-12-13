@@ -25,6 +25,8 @@ public class SingleSkillOptions {
     public Boolean critDamageBuffEnabled;
     public Boolean vigorAttackBuffEnabled;
 
+    // 该效果所属的真实技能（S1/S2/S3），仅用于定位 SkillData，不表示槽位绑定
+    public String skill;
     public String skillEffect;
     public Boolean applyToAllSkills;
 

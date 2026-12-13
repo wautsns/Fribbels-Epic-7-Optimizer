@@ -903,8 +903,9 @@ input[type=number]::-webkit-outer-spin-button {
 .heroGridIcon {
   flex: none;
   object-fit: contain;
-  width: 32px;
-  height: 32px;
+  /* 属性图标官方素材原生 34px，按 1:1 显示，避免缩放发虚 */
+  width: 34px;
+  height: 34px;
 }
 
 /* 英雄列表的头像列：40px，与装备区预览行里的头像一致 */
@@ -1595,9 +1596,9 @@ body.dark-theme input {
 
 
 .heroesTabTopButtonRowLeft {
-  /* 和右边几组统一用 32px 高的盒子 + flex 居中：
+  /* 和右边几组统一用 34px 高的盒子 + flex 居中：
      原来是 inline-block，里面 select/按钮按基线排，会整体偏上 */
-  height: 32px;
+  height: 34px;
   display: flex;
   align-items: center;
   /* 不再把筛选组推到窗口右边缘：整排从左往右排，这里只留固定间距 */
@@ -1618,24 +1619,29 @@ body.dark-theme input {
 /* 进攻阵容存在时的提示：「英雄列表只显示这些角色」 */
 
 .heroesTabTopButtonRowRight {
-  /* 里面的图标按钮是 32px 高，盒子也按 32px 算，否则整行居中时图标会偏下、
-     右边「使用重铸后的属性」开关看起来会偏上 */
-  height: 32px;
+  /* 里面的图标按钮是 34px 高（属性图标按素材原生 34px），盒子也按 34px 算，
+     否则整行居中时图标会偏下、右边的开关看起来会偏上 */
+  height: 34px;
   display: flex;
   align-items: center;
   /* 各组之间的固定间距（不再是 25px 那种累加挤压） */
   margin-right: 10px;
 }
-/* .gearTabButton 本身是 42px 高，装在 32px 的英雄筛选排里会上下各溢出 5px，
-   导致这一排跟左边的下拉框/右边的开关不共中线，这里压回 32px */
+/* .gearTabButton 本身是 42px 高，装在 34px 的英雄筛选排里会上下各溢出，
+   导致这一排跟左边的下拉框/右边的开关不共中线，这里压回 34px */
 .heroesTabButtonRow .heroTabButton {
-  height: 32px;
+  height: 34px;
   display: flex;
   align-items: center;
 }
 .heroesTabButtonRow .heroTabButton .gearTabButton {
-  height: 32px;
-  min-height: 32px;
+  height: 34px;
+  min-height: 34px;
+}
+/* 英雄筛选排里的图标按素材原生 34px 显示（装备页的 .gearTabIcon 仍是 30px） */
+.heroesTabButtonRow .gearTabIcon {
+  width: 34px;
+  height: 34px;
 }
 .heroesTabButtonRow .gearTabSetFilterIconsRow {
   align-items: center;
@@ -1643,7 +1649,7 @@ body.dark-theme input {
 .heroTabButton {
   /*width: 32px;*/
   /*min-width: 32px;*/
-  height: 32px;
+  height: 34px;
 }
 .gearTabTopPanelLabel {
   display:flex;

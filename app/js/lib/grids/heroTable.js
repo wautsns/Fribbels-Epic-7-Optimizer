@@ -399,13 +399,13 @@ function matchesHeroFilters(hero) {
  */
 const HERO_ROW_HEIGHT = 44;
 
-/* 头像 40px（与装备区一致），属性 / 职业 / 神器保持 32px */
+/* 头像 40px（与装备区一致），属性 / 职业图标按官方素材原生 34px */
 const HERO_AVATAR_SIZE = 40;
 const HERO_AVATAR_COL_WIDTH = HERO_AVATAR_SIZE + 24;
 
-/* 属性 / 职业 / 神器：图标统一 32px（实际尺寸在 style.css 的 .heroGridIcon），列宽也统一 */
-const HERO_ICON_SIZE = 32;
-/* 32px 图标 + 单元格左右 padding 11px×2 + 边框 2px */
+/* 属性 / 职业：图标统一 34px（实际尺寸在 style.css 的 .heroGridIcon），列宽也统一 */
+const HERO_ICON_SIZE = 34;
+/* 34px 图标 + 单元格左右 padding 11px×2 + 边框 2px */
 const HERO_ICON_COL_WIDTH = HERO_ICON_SIZE + 24;
 
 /* 其它文本列左对齐 + 省略号（同样用 block 布局，保证超长时显示 ...） */

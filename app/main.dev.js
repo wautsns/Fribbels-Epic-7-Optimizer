@@ -236,6 +236,18 @@ const createWindow = async () => {
     mainWindow.maximize();
   }
 
+  // 应用窗口只加载本地页面：外部链接（http/https）交给系统浏览器打开，其它导航一律拦截
+  const { shell } = require('electron');
+  const isExternalUrl = (url) => /^https?:\/\//i.test(url);
+  mainWindow.webContents.setWindowOpenHandler(({ url }) => {
+    if (isExternalUrl(url)) shell.openExternal(url);
+    return { action: 'deny' };
+  });
+  mainWindow.webContents.on('will-navigate', (event, url) => {
+    if (url.startsWith('file://')) return;
+    event.preventDefault();
+    if (isExternalUrl(url)) shell.openExternal(url);
+  });
   mainWindow.loadURL(`file://${__dirname}/app.html`);
   // mainWindow.webContents.openDevTools();
 

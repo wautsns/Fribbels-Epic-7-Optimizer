@@ -1,6 +1,8 @@
 const remote = require('@electron/remote');
 const fs = require('fs');
 const zlib = require('zlib');
+const { promisify } = require('util');
+const deflateAsync = promisify(zlib.deflate);
 const dialog = remote.dialog;
 const currentWindow = remote.getCurrentWindow();
 
@@ -12,8 +14,12 @@ const savesFolder = documentsPath + '/FribbelsOptimizerSaves';
 //                     (Files.getDataPath() + "/saves/").replace(/\//g, "\\");
 const defaultPath = savesFolder;
 
-/* autoSaveSoon 的合并计时器 */
-let autoSaveTimer = null;
+/* 自动存档的合并窗口（毫秒）：窗口内的多次 autoSave 请求只落一次盘 */
+const AUTOSAVE_COALESCE_MS = 200;
+/* 已排队、尚未开始的自动存档（同一窗口内的调用共用它） */
+let autoSaveQueued = null;
+/* 当前正在执行的自动存档链；保证同一时刻只有一次在写 autosave.json */
+let autoSaveRunning = Promise.resolve();
 
 module.exports = {
 
@@ -21,29 +27,41 @@ module.exports = {
         Files.createFolder(savesFolder);
     },
 
-    autoSave: async () => {
-        module.exports.createFolder();
-        module.exports.saveData(Settings.getDefaultPath() + '/autosave.json');
-    },
-
     /*
-     * 合并短时间内的多次自动存档请求（一次 GVG 置队会触发好几处 save 调用，
-     * 每次都要拉全量 heroes + items 再写 ~几 MB 的 JSON，是卡顿的主要来源之一）。
+     * 自动存档。每次存档都要拉全量 heroes + items，再序列化、压缩并写 ~几 MB 的 JSON，
+     * 而代码里有几十处调用点，所以这里合并短时间内的多次请求：
+     * 窗口内的所有调用共用同一次存档，返回的 Promise 在这次存档写完后 resolve。
+     * 存档在窗口结束时才读取数据，所以总是写入最新状态。
      */
-    autoSaveSoon: (delay) => {
-        if (autoSaveTimer) clearTimeout(autoSaveTimer);
+    autoSave: () => {
+        if (autoSaveQueued) return autoSaveQueued;
 
-        autoSaveTimer = setTimeout(() => {
-            autoSaveTimer = null;
-            module.exports.autoSave();
-        }, delay == null ? 250 : delay);
+        autoSaveQueued = new Promise((resolve) => {
+            setTimeout(() => {
+                // 先清掉排队标记：存档执行期间新来的请求会另起一次，不会被漏掉
+                autoSaveQueued = null;
+                autoSaveRunning = autoSaveRunning
+                    .then(() => {
+                        module.exports.createFolder();
+                        return module.exports.saveData(Settings.getDefaultPath() + '/autosave.json');
+                    })
+                    .catch((e) => console.warn('[saves] autosave failed', e));
+                resolve(autoSaveRunning);
+            }, AUTOSAVE_COALESCE_MS);
+        });
+        return autoSaveQueued;
     },
+
+    /* 保留旧名字：现在 autoSave 本身就会合并，这里直接转调 */
+    autoSaveSoon: () => module.exports.autoSave(),
 
     saveData: async (filename) => {
         try {
             module.exports.createFolder();
-            const getAllHeroesResponse = await Api.getAllHeroes();
-            const getAllItemsResponse = await Api.getAllItems();
+            const [getAllHeroesResponse, getAllItemsResponse] = await Promise.all([
+                Api.getAllHeroes(),
+                Api.getAllItems()
+            ]);
 
             const data = {
                 heroes: getAllHeroesResponse.heroes,
@@ -54,8 +72,9 @@ module.exports = {
             }
 
             const stringified = JSON.stringify(data);
-            const compressed = zlib.deflateSync(Buffer.from(stringified, 'utf8'));
-            fs.writeFileSync(Files.path(filename), compressed);
+            // 压缩和写盘走异步，避免阻塞渲染进程主线程（同步版实测约 50ms+）
+            const compressed = await deflateAsync(Buffer.from(stringified, 'utf8'));
+            await fs.promises.writeFile(Files.path(filename), compressed);
 
             return data;
         } catch (e) {

@@ -3,7 +3,7 @@
 Fribbels Epic 7 Optimizer 的中文魔改 fork。Electron 桌面应用 + Java 后端，用来管理《第七史诗》装备、配装、优化、GVG 作业、模拟器自动换装。
 
 - 仓库分支：`dev_qiu_261020`（HEAD 见 `git log -1`）
-- 工作目录即仓库根：`D:\project\github\wautsns\Fribbels-Epic-7-Optimizer`
+- 工作目录即仓库根：`D:\github\wautsns\Fribbels-Epic-7-Optimizer`
 - 用户是中文使用者，UI 文案中文；提交信息用中文 conventional commit（`feat:` / `fix:` / `refactor:` / `chore:`，单行标题 + 可选要点），**改完直接提交，不用问**
 
 ## 一、技术栈与目录

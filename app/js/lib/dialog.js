@@ -301,15 +301,14 @@ module.exports = {
                         const used = {};
                         selects.forEach(select => {
                             if (select && select.value) {
-                                used[select.value + '|' + select.selectedOptions[0].dataset.effect] = true;
+                                used[select.value] = true;
                             }
                         });
                         selects.forEach(select => {
                             if (!select) return;
                             Array.from(select.options).forEach(option => {
                                 if (!option.value) return;
-                                const key = option.value + '|' + option.dataset.effect;
-                                option.disabled = !option.selected && !!used[key];
+                                option.disabled = !option.selected && !!used[option.value];
                             });
                             // 刷新其它两个槽的 multiple-select 列表，让置灰状态同步；
                             // 正在操作的这个槽不需要刷新，避免下拉被关闭
@@ -355,9 +354,10 @@ module.exports = {
                         if (!select || !select.value) {
                             return null;
                         }
+                        const option = select.selectedOptions[0];
                         return {
-                            skill: select.value,
-                            skillEffect: select.selectedOptions[0].dataset.effect,
+                            skill: option.dataset.skill,
+                            skillEffect: option.dataset.effect,
                         };
                     };
 
@@ -1251,7 +1251,9 @@ function generateSecSkillOptionsHtml(slotNumber, heroData, selected, usedKeys) {
             const key = skill + '|' + option.name;
             const isSelected = key === selectedKey;
             const disabled = !isSelected && usedKeys.includes(key);
-            optionsHtml += `<option value="${skill}" data-effect="${option.name}" ${isSelected ? 'selected' : ''} ${disabled ? 'disabled' : ''}>${option.name}</option>`;
+            // value 必须带上 effect 保证唯一：同一个技能下多个 option 若共用一个 value，
+            // multiple-select 回写原生 select 时只会落到该分组的第一个 option
+            optionsHtml += `<option value="${key}" data-skill="${skill}" data-effect="${option.name}" ${isSelected ? 'selected' : ''} ${disabled ? 'disabled' : ''}>${option.name}</option>`;
         }
         optionsHtml += `</optgroup>`;
     }

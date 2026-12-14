@@ -209,13 +209,17 @@
   .muted{color:var(--muted)}
   /* 标题区的图片位：点击导入原图，缺图显示内联 SVG 占位 */
   .headImgs{display:flex; gap:10px; flex:none; align-items:flex-end}
-  .imgWrap{display:flex; flex-direction:column; align-items:center; gap:2px; width:56px}
-  .imgWrap.wide{width:128px}
+  /* 显示尺寸按原图一半：头像 112→56、神器图标 116×128→58×64、
+     横幅统一高 56（最宽 222×89 → 140），槽位尺寸已含 1px 边框 */
+  .imgWrap{display:flex; flex-direction:column; align-items:center; gap:2px; width:58px}
+  .imgWrap.tall{width:60px}
+  .imgWrap.wide{width:142px}
   .imgSlot{
-    width:56px; height:56px; padding:0; display:flex; align-items:center; justify-content:center;
+    width:58px; height:58px; padding:0; display:flex; align-items:center; justify-content:center;
     background:#f7f8fb; border:1px solid var(--border); border-radius:6px; overflow:hidden;
   }
-  .imgSlot.wide{width:128px; height:56px}
+  .imgSlot.tall{width:60px; height:66px}
+  .imgSlot.wide{width:142px; height:58px}
   .imgSlot:hover{border-color:var(--accent); background:#fff}
   .imgSlot img{width:100%; height:100%; object-fit:contain; display:block}
   .imgSlot:disabled{opacity:.55; cursor:not-allowed}
@@ -775,7 +779,8 @@
     if (!code) return [];
     if (skinVariant) code += '_' + skinVariant;
     if (type === 'artifact') {
-      return [{ kind: 'ico', label: '图标', file: code + '_ico.png' }];
+      // 神器图标原图 116×128，按一半显示成 58×64 的竖长槽位
+      return [{ kind: 'ico', label: '图标', file: code + '_ico.png', tall: true }];
     }
     return [
       { kind: 's', label: '头像', file: code + '_s.png' },
@@ -846,8 +851,9 @@
     else if (type === 'artifact' && Number((item || {}).rarity) < 3) disabledReason = '低星占位';
 
     if (disabledReason) {
-      return '<div class="headImgs"><div class="imgWrap">'
-        + '<button type="button" class="imgSlot" disabled title="' + esc(disabledReason) + '">'
+      var tallCls = type === 'artifact' ? ' tall' : '';
+      return '<div class="headImgs"><div class="imgWrap' + tallCls + '">'
+        + '<button type="button" class="imgSlot' + tallCls + '" disabled title="' + esc(disabledReason) + '">'
         + IMG_PLACEHOLDER_SVG + '</button>'
         + '<span class="imgCap">' + esc(disabledReason) + '</span>'
         + '</div></div>';
@@ -857,8 +863,8 @@
       var st = imageState(type, spec);
       // 正常状态不显示「头像 / 横幅」文案，只在缺图时提示
       var cap = st.known && !st.exists ? '缺' : '';
-      return '<div class="imgWrap' + (st.known && !st.exists ? ' missing' : '') + (spec.wide ? ' wide' : '') + '">'
-        + '<button type="button" class="imgSlot' + (spec.wide ? ' wide' : '') + '" data-img="' + spec.kind + '"'
+      return '<div class="imgWrap' + (st.known && !st.exists ? ' missing' : '') + (spec.tall ? ' tall' : '') + (spec.wide ? ' wide' : '') + '">'
+        + '<button type="button" class="imgSlot' + (spec.tall ? ' tall' : '') + (spec.wide ? ' wide' : '') + '" data-img="' + spec.kind + '"'
         + ' data-file="' + esc(spec.file) + '"'
         + ' data-dir="cachedimages/' + imageDirName(type) + '"'
         + ' title="' + esc(spec.file + '（点击导入原图）') + '">' + IMG_PLACEHOLDER_SVG + '</button>'

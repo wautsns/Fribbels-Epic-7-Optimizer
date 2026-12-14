@@ -12,7 +12,7 @@
  *      亮部超过 235 时走软上限压缩而不是截断成纯白，避免高光糊成一片
  */
 
-const Jimp = require('jimp');
+const Jimp = require('./lazyJimp');
 
 /* 主尺寸：32px 图标的 2 倍（历史保留，当前只用于 processBuffer 的默认值） */
 const PROCESSED_SIZE = 64;

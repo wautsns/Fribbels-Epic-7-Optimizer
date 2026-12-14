@@ -1,7 +1,7 @@
 // Screen reading helpers for emulator automation:
 // capture -> crop -> template match / Windows OCR.
 
-const Jimp = require('jimp');
+const Jimp = require('../lazyJimp');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');

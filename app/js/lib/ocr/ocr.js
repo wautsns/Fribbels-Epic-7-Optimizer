@@ -1,6 +1,6 @@
 const OcrFixer = require('./ocrFixer');
 const OcrConverter = require('./ocrConverter');
-const Jimp = require('jimp');
+const Jimp = require('../lazyJimp');
 
 function handleError(error) {
     Notifier.error(i18next.t("OCR error ") + error);

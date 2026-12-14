@@ -49,7 +49,6 @@ var PORT = 8129;
 //     res.end();
 // }).listen(8081);
 
-const express = require('express');
 const bodyParser = require('body-parser');
 
 var app;
@@ -495,9 +494,6 @@ function launchScanner(command, scanType) {
 
 module.exports = {
     initialize: () => {
-        const server = require('server');
-        const { get, post } = server.router;
-        const { render, redirect } = server.reply;
 
         // server(8129, ctx => {
         //     console.log("data", ctx.data)

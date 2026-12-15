@@ -833,20 +833,32 @@ public class OptimizationRequestHandler extends RequestHandler implements HttpHa
             // 每个 (武器, 头盔) 组合提交一个任务，而不是每把武器一个：线程数放开后，任务够多、粒度够细，
             // 才不会出现「只剩少数几个长任务还在跑，其它线程空转」。
             // 各部位的属性累加数组已经由 fillAccs 写入 item.tempStatAccArr，直接读取即可，不必在最内层循环里查 Map。
+
+            // 套装检查只取决于 6 件装备的套装编号，不依赖属性，比算完整面板便宜得多，所以放在最前面：
+            // 套装组合不在查找表里的，直接跳过后面的属性计算（GPU 内核也是先查表再算属性）。
+            // 查表下标和 passesFilter 里一致：6 个套装编号升序排列后交给 calculateSetIndex。
+            // setFormat == 0 时表里全是 true，不用查。
+            final boolean[] setTable = request.boolArr;
+            final boolean checkSetFirst = request.getSetFormat() != 0 && setTable != null;
             for (int w = 0; w < wSize; w++) {
                 final Item weapon = allweapons[w];
                 final float[] weaponAccumulatorArr = weapon.tempStatAccArr;
+                final int weaponSetIndex = weapon.set.index;
 
                 for (int h = 0; h < hSize; h++) {
                     final Item helmet = allhelmets[h];
                     final float[] helmetAccumulatorArr = helmet.tempStatAccArr;
+                    final int helmetSetIndex = helmet.set.index;
 
                 executorService.submit(() -> {
                     try {
+                            // 每个任务自己的临时数组，用来排序 6 个套装编号（不能在线程间共享）
+                            final int[] setScratch = new int[6];
 
                             for (int a = 0; a < aSize; a++) {
                                 final Item armor = allarmors[a];
                                 final float[] armorAccumulatorArr = armor.tempStatAccArr;
+                                final int armorSetIndex = armor.set.index;
 
                                 // For 4 piece sets, we can short circuit if the first 3 pieces don't match possible sets,
                                 // but only if the items are sorted & prioritized by set.
@@ -862,10 +874,12 @@ public class OptimizationRequestHandler extends RequestHandler implements HttpHa
                                 for (int n = 0; n < nSize; n++) {
                                     final Item necklace = allnecklaces[n];
                                     final float[] necklaceAccumulatorArr = necklace.tempStatAccArr;
+                                    final int necklaceSetIndex = necklace.set.index;
 
                                     for (int r = 0; r < rSize; r++) {
                                         final Item ring = allrings[r];
                                         final float[] ringAccumulatorArr = ring.tempStatAccArr;
+                                        final int ringSetIndex = ring.set.index;
 
                                         // 已搜索数量先在本线程累计，跑完这一轮靴子再一次性加到全局计数器，
                                         // 避免多线程在最内层循环里争抢同一个原子变量
@@ -880,6 +894,21 @@ public class OptimizationRequestHandler extends RequestHandler implements HttpHa
 
                                             final Item boots = allboots[b];
                                             final float[] bootsAccumulatorArr = boots.tempStatAccArr;
+
+                                            if (checkSetFirst) {
+                                                setScratch[0] = weaponSetIndex;
+                                                setScratch[1] = helmetSetIndex;
+                                                setScratch[2] = armorSetIndex;
+                                                setScratch[3] = necklaceSetIndex;
+                                                setScratch[4] = ringSetIndex;
+                                                setScratch[5] = boots.set.index;
+                                                sortSetIndices(setScratch);
+                                                if (!setTable[calculateSetIndex(setScratch)]) {
+                                                    // 被套装筛选排除的组合仍然算「已搜索」，搜索总数和以前保持一致
+                                                    searchedInRow++;
+                                                    continue;
+                                                }
+                                            }
 
                                             final Item[] collectedItems = new Item[]{weapon, helmet, armor, necklace, ring, boots};
                                             final int[] collectedSets = statCalculator.buildSetsArr(collectedItems);
@@ -1133,6 +1162,19 @@ public class OptimizationRequestHandler extends RequestHandler implements HttpHa
                 used[i] = false;
                 resultList.remove(resultList.size() - 1);
             }
+        }
+    }
+
+    /** 对 6 个套装编号做原地升序排序（插入排序，数组很短，比 Arrays.sort 开销小）。 */
+    private static void sortSetIndices(final int[] arr) {
+        for (int i = 1; i < arr.length; i++) {
+            final int value = arr[i];
+            int j = i - 1;
+            while (j >= 0 && arr[j] > value) {
+                arr[j + 1] = arr[j];
+                j--;
+            }
+            arr[j + 1] = value;
         }
     }
 

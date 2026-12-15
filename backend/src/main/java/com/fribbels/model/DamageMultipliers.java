@@ -47,5 +47,9 @@ public class DamageMultipliers {
     private Float[] extraSelfAtkScaling       = new Float[]{1f, 1f, 1f};
     private Float[] extraSelfDefScaling       = new Float[]{1f, 1f, 1f};
     private Float[] extraSelfHpScaling        = new Float[]{1f, 1f, 1f};
+    // 英雄自身的伤害设置（技能效果数值计算里配置）：愤怒套加成、穿透套、目标防御。未配置时为不生效的值
+    private boolean rageSetBonus;
+    private boolean penSet;
+    private int targetDefense;
 
 }

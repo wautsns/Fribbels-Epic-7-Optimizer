@@ -63,18 +63,11 @@ public class SystemRequestHandler extends RequestHandler implements HttpHandler 
     private String setSettings(final SetSettingsRequest request) {
         System.out.println(request);
         HeroesRequestHandler.SETTING_UNLOCK_ON_UNEQUIP = request.isSettingUnlockOnUnequip();
-        StatCalculator.SETTING_RAGE_SET = request.isSettingRageSet();
-        StatCalculator.SETTING_PEN_SET = request.isSettingPenSet();
         OptimizationRequestHandler.instance.configureGpu(request.isSettingGpu());
 
         if (request.getSettingMaxResults() != null) {
             final int max = Math.max(Math.min(request.getSettingMaxResults(), OptimizationRequestHandler.MAX_RETAINED_RESULTS), 1);
             OptimizationRequestHandler.SETTING_MAXIMUM_RESULTS = max;
-        }
-
-        if (request.getSettingPenDefense() != null) {
-            final int max = Math.max(Math.min(request.getSettingPenDefense(), 10_000), 0);
-            StatCalculator.SETTING_PEN_DEFENSE = max;
         }
 
         return "";

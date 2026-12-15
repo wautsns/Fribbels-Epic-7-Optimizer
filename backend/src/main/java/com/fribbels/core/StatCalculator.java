@@ -10,9 +10,6 @@ import static com.fribbels.handler.OptimizationRequestHandler.SET_COUNT;
 
 public class StatCalculator {
 
-    public static boolean SETTING_RAGE_SET = true;
-    public static boolean SETTING_PEN_SET = true;
-    public static int SETTING_PEN_DEFENSE = 1500;
 
     private float atkSetBonus;
     private float hpSetBonus;
@@ -58,7 +55,9 @@ public class StatCalculator {
             bonusMaxDef = 1 + base.bonusStats.bonusMaxDefPercent/100f + hero.finalDefMultiplier / 100;
         }
 
-        penSetDmgBonus = (SETTING_PEN_DEFENSE/300f + 1) / (0.00283333f * SETTING_PEN_DEFENSE + 1);
+        // 目标防御来自英雄自身的伤害设置（技能效果数值计算），不再是全局设置
+        final float targetDefense = hero.getDamageMultipliers().getTargetDefense();
+        penSetDmgBonus = (targetDefense/300f + 1) / (0.00283333f * targetDefense + 1);
     }
 
     public float[] getNewStatAccumulatorArr(final HeroStats base,
@@ -125,8 +124,9 @@ public class StatCalculator {
         final int cp = (int) (((atk * 1.6f + atk * 1.6f * critRate * critDamage) * (1.0 + (spd - 45f) * 0.02f) + hp + def * 9.3f) * (1f + (res/100f + eff/100f) / 4f));
 
         final float penSetOn = sets[13] > 1 ? 1 : 0;
-        final float rageMultiplier = SETTING_RAGE_SET && sets[11] > 3 ? 0.3f : 0;
-        final float penMultiplier = SETTING_PEN_SET && sets[13] > 1 ? penSetDmgBonus : 1;
+        final DamageMultipliers damageSettings = hero.getDamageMultipliers();
+        final float rageMultiplier = damageSettings.isRageSetBonus() && sets[11] > 3 ? 0.3f : 0;
+        final float penMultiplier = damageSettings.isPenSet() && sets[13] > 1 ? penSetDmgBonus : 1;
         final float torrentMultiplier = sets[17] > 1 ? sets[17] / 2 * 0.1f : 0;
         final float spdDiv1000 = (float)spd/1000;
         final float pctDmgMultiplier = 1 + rageMultiplier + torrentMultiplier;
@@ -229,10 +229,10 @@ flat2mod -> ddj
         final float extraDamage = (
                         m.getExtraSelfHpScaling()[s] *hp +
                         m.getExtraSelfAtkScaling()[s]*atk +
-                        m.getExtraSelfDefScaling()[s]*def) * 1.871f * 1f/(StatCalculator.SETTING_PEN_DEFENSE*0.3f/300f + 1f);
+                        m.getExtraSelfDefScaling()[s]*def) * 1.871f * 1f/(m.getTargetDefense()*0.3f/300f + 1f);
         final float offensive = (atk * m.getRate()[s] + statScalings) * 1.871f * m.getPow()[s] * increasedValue * hitTypeMultis * dmgUpMod * pctDmgMultiplier;
         final float support = m.getSelfHpScaling()[s] * hp * m.getSupport()[s] + m.getSelfAtkScaling()[s] * atk * m.getSupport()[s] + m.getSelfDefScaling()[s] * def * m.getSupport()[s];
-        final float defensive = 1f/(StatCalculator.SETTING_PEN_DEFENSE*Math.max(0, realPenetration)/300f + 1f);
+        final float defensive = 1f/(m.getTargetDefense()*Math.max(0, realPenetration)/300f + 1f);
         final int value = (int)(offensive * defensive + support + extraDamage);
 
 //        System.out.println("S" + (s+1) + " " + value + " " + (hitTypeMultis) + " " + (1.871f * m.getPow()[s]));

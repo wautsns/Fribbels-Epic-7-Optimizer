@@ -19,9 +19,6 @@ import lombok.experimental.Wither;
 public class SetSettingsRequest extends Request {
 
     private boolean settingUnlockOnUnequip;
-    private boolean settingRageSet;
-    private boolean settingPenSet;
     private boolean settingGpu;
     private Integer settingMaxResults;
-    private Integer settingPenDefense;
 }

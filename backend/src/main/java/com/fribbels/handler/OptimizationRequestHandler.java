@@ -20,6 +20,7 @@ import com.fribbels.gpu.SetFormat000OptimizerKernel;
 import com.fribbels.model.Hero;
 import com.fribbels.model.HeroStats;
 import com.fribbels.model.Item;
+import com.fribbels.model.DamageMultipliers;
 import com.fribbels.model.PassesContainer;
 import com.fribbels.request.EditResultRowsRequest;
 import com.fribbels.request.GetResultRowsRequest;
@@ -581,6 +582,9 @@ public class OptimizationRequestHandler extends RequestHandler implements HttpHa
 
         System.out.println("OUTPUTSTART");
 
+        // 伤害设置（愤怒套、穿透套、目标防御）属于英雄自身，需要在 setBaseValues 之前写入英雄
+        request.hero.setDamageMultipliers(request.damageMultipliers);
+        heroDb.getHeroById(request.hero.getId()).setDamageMultipliers(request.getDamageMultipliers());
         statCalculator.setBaseValues(base, request.hero);
 
         final float[] flattenedWeaponAccs = flattenAccArrs(allweapons, statCalculator);
@@ -618,17 +622,16 @@ public class OptimizationRequestHandler extends RequestHandler implements HttpHa
             bonusMaxDef = 1 + base.bonusStats.bonusMaxDefPercent/100f + hero.finalDefMultiplier / 100;
         }
 
-        final float penSetDmgBonus = (StatCalculator.SETTING_PEN_DEFENSE/300f + 1) / (0.00283333f * StatCalculator.SETTING_PEN_DEFENSE + 1);
+        final DamageMultipliers damageSettings = hero.getDamageMultipliers();
+        final float penSetDmgBonus = (damageSettings.getTargetDefense()/300f + 1) / (0.00283333f * damageSettings.getTargetDefense() + 1);
 
-        final int SETTING_RAGE_SET = StatCalculator.SETTING_RAGE_SET ? 1 : 0;
-        final int SETTING_PEN_SET = StatCalculator.SETTING_PEN_SET ? 1 : 0;
+        final int SETTING_RAGE_SET = damageSettings.isRageSetBonus() ? 1 : 0;
+        final int SETTING_PEN_SET = damageSettings.isPenSet() ? 1 : 0;
 
         final long maxPerms = wSize * hSize * aSize * nSize * rSize * bSize;
 
         final GpuOptimizerKernel kernel;
 
-        hero.setDamageMultipliers(request.damageMultipliers);
-        heroDb.getHeroById(hero.getId()).setDamageMultipliers(request.getDamageMultipliers());
 
 //        System.out.println();
 
@@ -659,7 +662,7 @@ public class OptimizationRequestHandler extends RequestHandler implements HttpHa
                     revengeSetBonus,
                     reversalSetBonus,
                     penSetDmgBonus,
-                    StatCalculator.SETTING_PEN_DEFENSE,
+                    damageSettings.getTargetDefense(),
                     bonusMaxAtk,
                     bonusMaxDef,
                     bonusMaxHp,

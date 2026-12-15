@@ -179,10 +179,11 @@ function equivalent(first, second, modes, getStats) {
 }
 
 function compareTieBreakers(first, second, getStats) {
-    const firstPriority = getFiniteNumber(first.score);
-    const secondPriority = getFiniteNumber(second.score);
-    if (firstPriority != secondPriority) {
-        return firstPriority > secondPriority ? 1 : -1;
+    // 与装备列表和后端 score 一致：比词条质量 wss（重铸口径跟随 predictReforge 标记）
+    const firstWss = getFiniteNumber(getItemWss(first));
+    const secondWss = getFiniteNumber(getItemWss(second));
+    if (firstWss != secondWss) {
+        return firstWss > secondWss ? 1 : -1;
     }
 
     const firstRolls = getUnweightedScore(getStats(first));
@@ -192,6 +193,10 @@ function compareTieBreakers(first, second, getStats) {
     }
 
     return compareIds(first.id, second.id);
+}
+
+function getItemWss(item) {
+    return item.predictReforge === true ? item.reforgedWss : item.wss;
 }
 
 function getUnweightedScore(stats) {

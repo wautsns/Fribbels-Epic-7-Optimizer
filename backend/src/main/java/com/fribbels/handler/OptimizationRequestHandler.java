@@ -78,6 +78,7 @@ public class OptimizationRequestHandler extends RequestHandler implements HttpHa
      * 后端搜索时只有 canUseGpu 为 true 才会走 GPU，这里的状态与之对应。
      */
     public static volatile String gpuStatus = "pending";
+    private static boolean gpuDetectionStarted = false;
 
     public boolean isGpuUsable() {
         return canUseGpu;
@@ -96,9 +97,12 @@ public class OptimizationRequestHandler extends RequestHandler implements HttpHa
     public void configureGpu(final boolean gpuEnabled) {
         System.out.println("GPU acceleration enabled: " + gpuEnabled);
         OptimizationRequestHandler.SETTING_GPU = gpuEnabled;
-        gpuStatus = gpuEnabled ? "pending" : "off";
 
-        if (gpuEnabled) {
+        // 设备检测与设置开关无关，只做一次：这样设置页即使没开 GPU 也能显示它是否可用。
+        // 搜索是否真的走 GPU 仍由 SETTING_GPU && canUseGpu 决定。
+        if (!gpuDetectionStarted) {
+            gpuDetectionStarted = true;
+            gpuStatus = "pending";
             final Device device = KernelManager.instance().bestDevice();
             Main.BEST_DEVICE_ID = device.getDeviceId();
 

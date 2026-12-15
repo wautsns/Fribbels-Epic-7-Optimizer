@@ -21,6 +21,8 @@ public class TopKResultCollector {
     private final int capacity;
     private final ResultPriorityComparator bestFirstComparator;
     private final PriorityQueue<HeroStats> heap;
+    // Current worst retained result once the heap is full; read without the lock by mayRetain()
+    private volatile HeroStats worstSnapshot;
 
     public TopKResultCollector(final int capacity) {
         this(capacity, null, null);
@@ -48,13 +50,39 @@ public class TopKResultCollector {
     public synchronized void offer(final HeroStats result) {
         if (heap.size() < capacity) {
             heap.offer(result);
+            if (heap.size() == capacity) {
+                worstSnapshot = heap.peek();
+            }
             return;
         }
 
         if (bestFirstComparator.compare(result, heap.peek()) < 0) {
             heap.poll();
             heap.offer(result);
+            worstSnapshot = heap.peek();
         }
+    }
+
+    /**
+     * Cheap, lock-free pre-check for a candidate that has not been fully built yet.
+     *
+     * <p>Returns false only when the candidate is strictly worse than the current worst retained
+     * result on the ranking fields that do not need item lists. Such a candidate would be rejected
+     * by {@link #offer} anyway, so the caller can skip building its item lists. Returning true
+     * means "maybe", and the caller must still build the result and call {@link #offer}.</p>
+     *
+     * <p>The snapshot only ever gets better over time, so a stale read is weaker than the real
+     * check and can never drop a result that would have been kept.</p>
+     *
+     * @param candidate result whose ranking stats are already computed
+     * @return false if the candidate can be discarded without offering it
+     */
+    public boolean mayRetain(final HeroStats candidate) {
+        final HeroStats worst = worstSnapshot;
+        if (worst == null) {
+            return true;
+        }
+        return bestFirstComparator.compareDecided(candidate, worst) <= 0;
     }
 
     /**

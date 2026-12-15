@@ -38,6 +38,21 @@ public class ResultPriorityComparator implements Comparator<HeroStats> {
 
     @Override
     public int compare(final HeroStats left, final HeroStats right) {
+        final int decided = compareDecided(left, right);
+        if (decided != 0) {
+            return decided;
+        }
+
+        // 最终兜底：装备 id 列表字典序（保证 PriorityQueue 里相等元素稳定排序）
+        return compareItems(left, right);
+    }
+
+    /**
+     * Same as {@link #compare} but only looks at the ranking fields, never at the item lists.
+     * Returns 0 when the stats cannot decide the order, so a caller that gets a non-zero result
+     * knows the same answer {@link #compare} would give without the item lists being present.
+     */
+    public int compareDecided(final HeroStats left, final HeroStats right) {
         for (final String field : orderedFields) {
             final int comparison = dislikedFields.contains(field)
                     ? Integer.compare(valueOf(right, field), valueOf(left, field))
@@ -67,8 +82,7 @@ public class ResultPriorityComparator implements Comparator<HeroStats> {
             return -comparison;
         }
 
-        // 最终兜底：装备 id 列表字典序（保证 PriorityQueue 里相等元素稳定排序）
-        return compareItems(left, right);
+        return 0;
     }
 
     private static int compareItems(final HeroStats left, final HeroStats right) {

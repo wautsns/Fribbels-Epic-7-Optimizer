@@ -792,15 +792,6 @@ public class OptimizationRequestHandler extends RequestHandler implements HttpHa
                                     final HeroStats result = statCalculator.addAccumulatorArrsToHero(base, new float[][]{weapon.tempStatAccArr, helmet.tempStatAccArr, armor.tempStatAccArr, necklace.tempStatAccArr, ring.tempStatAccArr, boots.tempStatAccArr}, collectedSets, request.hero, reforges, conversions, alreadyEquipped, priority, Boolean.TRUE.equals(request.getInputImprintCircuitCd()));
 
                                     result.setSets(collectedSets);
-                                    result.setItems(ImmutableList.of(allweapons[w].getId(), allhelmets[h].getId(), allarmors[a]
-                                            .getId(), allnecklaces[n].id, allrings[r].id, allboots[b].id));
-                                    result.setModIds(ImmutableList.of(allweapons[w].getModId(), allhelmets[h].getModId(), allarmors[a]
-                                            .getModId(), allnecklaces[n].modId, allrings[r].modId, allboots[b].modId));
-                                    result.setMods(Lists.newArrayList(allweapons[w].getMod(), allhelmets[h].getMod(), allarmors[a]
-                                            .getMod(), allnecklaces[n].getMod(), allrings[r].getMod(), allboots[b].getMod()));
-                                    result.setReforged(Lists.newArrayList(allweapons[w].isPredictReforge(), allhelmets[h].isPredictReforge(),
-                                            allarmors[a].isPredictReforge(), allnecklaces[n].isPredictReforge(), allrings[r].isPredictReforge(),
-                                            allboots[b].isPredictReforge()));
 
                                     // The GPU kernel decides passes[] from its own float maths, which can differ by a
                                     // point from the stored stats. Re-check with the HeroStats that get displayed so
@@ -810,7 +801,21 @@ public class OptimizationRequestHandler extends RequestHandler implements HttpHa
                                     }
 
                                     final long resultIndex = resultsCounter.getAndIncrement();
+                                    // 明显比当前最差保留结果还差的候选，直接丢弃，不构建装备列表
+                                    if (!resultCollector.mayRetain(result)) {
+                                        continue;
+                                    }
+
                                     result.setId(String.valueOf(resultIndex));
+                                    result.setItems(ImmutableList.of(allweapons[w].getId(), allhelmets[h].getId(), allarmors[a]
+                                            .getId(), allnecklaces[n].id, allrings[r].id, allboots[b].id));
+                                    result.setModIds(ImmutableList.of(allweapons[w].getModId(), allhelmets[h].getModId(), allarmors[a]
+                                            .getModId(), allnecklaces[n].modId, allrings[r].modId, allboots[b].modId));
+                                    result.setMods(Lists.newArrayList(allweapons[w].getMod(), allhelmets[h].getMod(), allarmors[a]
+                                            .getMod(), allnecklaces[n].getMod(), allrings[r].getMod(), allboots[b].getMod()));
+                                    result.setReforged(Lists.newArrayList(allweapons[w].isPredictReforge(), allhelmets[h].isPredictReforge(),
+                                            allarmors[a].isPredictReforge(), allnecklaces[n].isPredictReforge(), allrings[r].isPredictReforge(),
+                                            allboots[b].isPredictReforge()));
                                     resultCollector.offer(result);
                                 }
                             }
@@ -933,6 +938,10 @@ public class OptimizationRequestHandler extends RequestHandler implements HttpHa
                                             result.setSets(collectedSets);
                                             if (passesFilter) {
                                                 final long resultIndex = resultsCounter.getAndIncrement();
+                                                // 明显比当前最差保留结果还差的候选，直接丢弃，不构建装备列表（结果数仍按上面计数）
+                                                if (!resultCollector.mayRetain(result)) {
+                                                    continue;
+                                                }
                                                 result.setId(String.valueOf(resultIndex));
 
                                                 result.setItems(ImmutableList.of(

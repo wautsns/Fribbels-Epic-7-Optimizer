@@ -692,6 +692,14 @@ public class OptimizationRequestHandler extends RequestHandler implements HttpHa
 
                 final Map<String, PassesContainer> passesPool = new HashMap<>();
 
+                // 设备和 Range 只查一次。之前每个批次都会重新枚举 OpenCL 平台和设备，批次很多时开销明显。
+                List<OpenCLPlatform> platforms = OpenCLPlatform.getUncachedOpenCLPlatforms();
+                final Optional<OpenCLDevice> bestDevice = platforms.stream()
+                        .flatMap(x -> x.getOpenCLDevices().stream())
+                        .filter(x -> x.getDeviceId() == Main.BEST_DEVICE_ID)
+                        .findFirst();
+                final Range range = bestDevice.get().createRange(max, finalMaxWorkGroupSize);
+
                 for (int i = 0; i < maxPerms / max + 1; i++) {
                     if (Main.interrupt)
                         break;
@@ -726,19 +734,12 @@ public class OptimizationRequestHandler extends RequestHandler implements HttpHa
                         }
                     }
 
-                    List<OpenCLPlatform> platforms = OpenCLPlatform.getUncachedOpenCLPlatforms();
-                    final Optional<OpenCLDevice> bestDevice = platforms.stream()
-                            .flatMap(x -> x.getOpenCLDevices().stream())
-                            .filter(x -> x.getDeviceId() == Main.BEST_DEVICE_ID)
-                            .findFirst();
-
                     while(executionCounter.get() > 1 && !Main.interrupt) {
                         Thread.sleep(10);
                     }
 
                     executionCounter.incrementAndGet();
 
-                    final Range range = bestDevice.get().createRange(max, finalMaxWorkGroupSize);
                     kernel.setIteration(finalI);
                     kernel.setPasses(passes);
                     try {

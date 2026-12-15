@@ -1136,6 +1136,45 @@ public class OptimizationRequestHandler extends RequestHandler implements HttpHa
         }
     }
 
+    /**
+     * 把 indices 的所有不重复排列在套装查找表里置 true。
+     *
+     * <p>结果与旧写法（permute 生成 List&lt;List&lt;Integer&gt;&gt; 再逐个 calculateSetIndex）相同，
+     * 但在 int[] 上用「下一个排列」算法原地生成，不装箱、不产生临时 List。
+     * 表里必须保留全部排列：CPU 路径按升序下标查表，GPU 内核按部位顺序（武器、头盔……）查表。</p>
+     */
+    private void markAllPermutations(final boolean[] table, final int[] indices) {
+        final int[] arr = indices.clone();
+        Arrays.sort(arr);
+        do {
+            table[calculateSetIndex(arr)] = true;
+        } while (nextPermutation(arr));
+    }
+
+    /** 把 arr 原地变成字典序的下一个排列；已经是最后一个排列时返回 false（arr 变回升序）。 */
+    private static boolean nextPermutation(final int[] arr) {
+        int i = arr.length - 2;
+        while (i >= 0 && arr[i] >= arr[i + 1]) {
+            i--;
+        }
+        if (i < 0) {
+            return false;
+        }
+        int j = arr.length - 1;
+        while (arr[j] <= arr[i]) {
+            j--;
+        }
+        final int tmp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = tmp;
+        for (int lo = i + 1, hi = arr.length - 1; lo < hi; lo++, hi--) {
+            final int t = arr[lo];
+            arr[lo] = arr[hi];
+            arr[hi] = t;
+        }
+        return true;
+    }
+
     public void addCalculatedFields(OptimizationRequest request) {
 //        final boolean[] permutations = new boolean[SET_EXPONENTIAL];
 //        final int[] setPermutationIndicesPlusOne = new int[SET_EXPONENTIAL];
@@ -1161,20 +1200,7 @@ public class OptimizationRequestHandler extends RequestHandler implements HttpHa
                 for (Set set2 : inputSets2) {
                     final int[] indices = ArrayUtils.addAll(set1.getIndices(), set2.getIndices());
 
-                    List<List<Integer>> allSolutions = permute(indices);
-
-//                    setSolutionCounters = new int[allSolutions.size() * 16];
-                    for (int i = 0; i < allSolutions.size(); i++) {
-                        final int[] solution = allSolutions.get(i).stream().mapToInt(x->x).toArray();
-                        final int index1D = calculateSetIndex(solution);
-
-//                        int[] setSolutionCounter = convertSetsToSetCounters(solution);
-//                        for (int j = 0; j < 16; j++) {
-//                            setSolutionCounters[i*16 + j] = setSolutionCounter[j];
-//                        }
-//
-                        permutations[index1D] = true;
-                    }
+                    markAllPermutations(permutations, indices);
                     //                    System.out.println(Arrays.toString(indices));
                     //                    System.out.println(set1);
                     //                    System.out.println(set2);
@@ -1188,26 +1214,14 @@ public class OptimizationRequestHandler extends RequestHandler implements HttpHa
             final int[] missing = new int[]{0, 0};
             for (Set set1 : inputSets1) {
                 final int[] indices = ArrayUtils.addAll(set1.getIndices(), missing);
+                // 空位 a、b 只决定「多重集合」，顺序无关（markAllPermutations 会写入所有排列），所以只枚举 a <= b
                 for (int a = 0; a < SET_COUNT; a++) {
-                    for (int b = 0; b < SET_COUNT; b++) {
+                    for (int b = a; b < SET_COUNT; b++) {
                         final int[] indicesInstance = ArrayUtils.clone(indices);
                         indicesInstance[4] = a;
                         indicesInstance[5] = b;
 
-                        List<List<Integer>> allSolutions = permute(indicesInstance);
-
-//                        setSolutionCounters = new int[allSolutions.size() * 16];
-                        for (int i = 0; i < allSolutions.size(); i++) {
-                            final int[] solution = allSolutions.get(i).stream().mapToInt(x->x).toArray();
-                            final int index1D = calculateSetIndex(solution);
-
-//                            int[] setSolutionCounter = convertSetsToSetCounters(solution);
-//                            for (int j = 0; j < 16; j++) {
-//                                setSolutionCounters[i*16 + j] = setSolutionCounter[j];
-//                            }
-//
-                            permutations[index1D] = true;
-                        }
+                        markAllPermutations(permutations, indicesInstance);
                         //                        System.out.println(Arrays.toString(indicesInstance));
                         //                        System.out.println(set1);
                         //                        System.out.println(index1D);
@@ -1220,30 +1234,19 @@ public class OptimizationRequestHandler extends RequestHandler implements HttpHa
             final int[] missing = new int[]{0, 0, 0, 0};
             for (Set set1 : inputSets1) {
                 final int[] indices = ArrayUtils.addAll(set1.getIndices(), missing);
+                // 4 个空位 a、b、c、d 只决定「多重集合」，顺序无关（markAllPermutations 会写入所有排列），
+                // 所以只枚举 a <= b <= c <= d：24^4 = 331,776 次降到 C(27,4) = 17,550 次
                 for (int a = 0; a < SET_COUNT; a++) {
-                    for (int b = 0; b < SET_COUNT; b++) {
-                        for (int c = 0; c < SET_COUNT; c++) {
-                            for (int d = 0; d < SET_COUNT; d++) {
+                    for (int b = a; b < SET_COUNT; b++) {
+                        for (int c = b; c < SET_COUNT; c++) {
+                            for (int d = c; d < SET_COUNT; d++) {
                                 final int[] indicesInstance = ArrayUtils.clone(indices);
                                 indicesInstance[2] = a;
                                 indicesInstance[3] = b;
                                 indicesInstance[4] = c;
                                 indicesInstance[5] = d;
 
-                                final List<List<Integer>> allSolutions = permute(indicesInstance);
-
-//                                setSolutionCounters = new int[allSolutions.size() * 16];
-                                for (int i = 0; i < allSolutions.size(); i++) {
-                                    final int[] solution = allSolutions.get(i).stream().mapToInt(x->x).toArray();
-                                    final int index1D = calculateSetIndex(solution);
-
-//                                    int[] setSolutionCounter = convertSetsToSetCounters(solution);
-//                                    for (int j = 0; j < 16; j++) {
-//                                        setSolutionCounters[i*16 + j] = setSolutionCounter[j];
-//                                    }
-//
-                                    permutations[index1D] = true;
-                                }
+                                markAllPermutations(permutations, indicesInstance);
                                 //                                System.out.println(Arrays.toString(indicesInstance));
                                 //                                System.out.println(set1);
                                 //                                System.out.println(index1D);
@@ -1261,26 +1264,14 @@ public class OptimizationRequestHandler extends RequestHandler implements HttpHa
             for (Set set1 : inputSets1) {
                 for (Set set2 : inputSets2) {
                     final int[] indices = ArrayUtils.addAll(ArrayUtils.addAll(set1.getIndices(), set2.getIndices()), missing);
+                    // 空位 a、b 顺序无关，只枚举 a <= b
                     for (int a = 0; a < SET_COUNT; a++) {
-                        for (int b = 0; b < SET_COUNT; b++) {
+                        for (int b = a; b < SET_COUNT; b++) {
                             final int[] indicesInstance = ArrayUtils.clone(indices);
                             indicesInstance[4] = a;
                             indicesInstance[5] = b;
 
-                            List<List<Integer>> allSolutions = permute(indicesInstance);
-
-//                            setSolutionCounters = new int[allSolutions.size() * 16];
-                            for (int i = 0; i < allSolutions.size(); i++) {
-                                final int[] solution = allSolutions.get(i).stream().mapToInt(x->x).toArray();
-                                final int index1D = calculateSetIndex(solution);
-
-//                                int[] setSolutionCounter = convertSetsToSetCounters(solution);
-//                                for (int j = 0; j < 16; j++) {
-//                                    setSolutionCounters[i*16 + j] = setSolutionCounter[j];
-//                                }
-//
-                                permutations[index1D] = true;
-                            }
+                            markAllPermutations(permutations, indicesInstance);
                             //                            System.out.println(Arrays.toString(indicesInstance));
                             //                            System.out.println(set1);
                             //                            System.out.println(set2);
@@ -1298,20 +1289,7 @@ public class OptimizationRequestHandler extends RequestHandler implements HttpHa
                     for (Set set3 : inputSets3) {
                         final int[] indices = ArrayUtils.addAll(ArrayUtils.addAll(set1.getIndices(), set2.getIndices()), set3.getIndices());
 
-                        List<List<Integer>> allSolutions = permute(indices);
-
-//                        setSolutionCounters = new int[allSolutions.size() * 16];
-                        for (int i = 0; i < allSolutions.size(); i++) {
-                            final int[] solution = allSolutions.get(i).stream().mapToInt(x->x).toArray();
-                            final int index1D = calculateSetIndex(solution);
-
-//                            int[] setSolutionCounter = convertSetsToSetCounters(solution);
-//                            for (int j = 0; j < 16; j++) {
-//                                setSolutionCounters[i*16 + j] = setSolutionCounter[j];
-//                            }
-//
-                            permutations[index1D] = true;
-                        }
+                        markAllPermutations(permutations, indices);
                         //                        System.out.println(Arrays.toString(indices));
                         //                        System.out.println(set1);
                         //                        System.out.println(set2);

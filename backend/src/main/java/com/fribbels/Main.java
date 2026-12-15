@@ -26,7 +26,8 @@ public class Main {
   private static final HeroDb heroDb = new HeroDb(baseStatsDb);
   private static final ItemDb itemDb = new ItemDb(heroDb);
   private static final OptimizationDb optimizationDb = new OptimizationDb();
-  public static boolean interrupt = false;
+  // 由「取消」请求的线程写入、求解工作线程读取，必须是 volatile 才能保证及时可见
+  public static volatile boolean interrupt = false;
   public static int THREADS = 10;
   public static long BEST_DEVICE_ID = 0;
   private static HttpServer server;

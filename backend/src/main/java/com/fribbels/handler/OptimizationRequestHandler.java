@@ -44,6 +44,7 @@ import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
@@ -54,13 +55,15 @@ public class OptimizationRequestHandler extends RequestHandler implements HttpHa
 
     public static int SETTING_MAXIMUM_RESULTS = 20;
     public static final int MAX_RETAINED_RESULTS = 100_000;
+    /** 求解时预留给模拟器 / 界面 / 系统的逻辑线程数，工作线程数 = 逻辑线程数 - 这个值（至少 2） */
+    public static final int OPTIMIZER_RESERVED_CORES = 4;
     public static boolean SETTING_GPU = true;
 
     private final BaseStatsDb baseStatsDb;
     private final Map<String, OptimizationDb> optimizationDbs;
     private final HeroDb heroDb;
     private final ItemDb itemDb;
-    public static boolean inProgress = false;
+    public static volatile boolean inProgress = false;
 
     private static final Gson gson = new Gson();
     @Getter
@@ -522,7 +525,16 @@ public class OptimizationRequestHandler extends RequestHandler implements HttpHa
         final Map<Gear, List<Item>> itemsByGear = buildItemsByGear(items);
 
         final Map<String, float[]> accumulatorArrsByItemId = new ConcurrentHashMap<>(new HashMap<>());
-        final ExecutorService executorService = Executors.newFixedThreadPool(2);
+        // CPU 求解以前只用 2 个线程。这里按核数放开，并预留 OPTIMIZER_RESERVED_CORES 个逻辑线程给
+        // 模拟器、界面和系统；工作线程再降到低于正常的优先级，模拟器等前台程序需要 CPU 时会优先得到。
+        final int optimizerThreads = Math.max(2, Runtime.getRuntime().availableProcessors() - OPTIMIZER_RESERVED_CORES);
+        final ThreadFactory optimizerThreadFactory = runnable -> {
+            final Thread thread = new Thread(runnable, "optimizer-worker");
+            thread.setPriority(Thread.NORM_PRIORITY - 1);
+            return thread;
+        };
+        final ExecutorService executorService = Executors.newFixedThreadPool(optimizerThreads, optimizerThreadFactory);
+        System.out.println("Optimizer worker threads: " + optimizerThreads);
         searchedCounter = new AtomicLong(0);
         resultsCounter = new AtomicLong(0);
 
@@ -818,22 +830,23 @@ public class OptimizationRequestHandler extends RequestHandler implements HttpHa
         } else {
             // CPU Optimize
 
+            // 每个 (武器, 头盔) 组合提交一个任务，而不是每把武器一个：线程数放开后，任务够多、粒度够细，
+            // 才不会出现「只剩少数几个长任务还在跑，其它线程空转」。
+            // 各部位的属性累加数组已经由 fillAccs 写入 item.tempStatAccArr，直接读取即可，不必在最内层循环里查 Map。
             for (int w = 0; w < wSize; w++) {
-                final Item weapon = itemsByGear.get(Gear.WEAPON).get(w);
-//                final long finalW = w;
+                final Item weapon = allweapons[w];
+                final float[] weaponAccumulatorArr = weapon.tempStatAccArr;
+
+                for (int h = 0; h < hSize; h++) {
+                    final Item helmet = allhelmets[h];
+                    final float[] helmetAccumulatorArr = helmet.tempStatAccArr;
 
                 executorService.submit(() -> {
                     try {
 
-                        final float[] weaponAccumulatorArr = statCalculator.getStatAccumulatorArr(base, weapon, accumulatorArrsByItemId);
-
-                        for (int h = 0; h < hSize; h++) {
-                            final Item helmet = itemsByGear.get(Gear.HELMET).get(h);
-                            final float[] helmetAccumulatorArr = statCalculator.getStatAccumulatorArr(base, helmet, accumulatorArrsByItemId);
-
                             for (int a = 0; a < aSize; a++) {
-                                final Item armor = itemsByGear.get(Gear.ARMOR).get(a);
-                                final float[] armorAccumulatorArr = statCalculator.getStatAccumulatorArr(base, armor, accumulatorArrsByItemId);
+                                final Item armor = allarmors[a];
+                                final float[] armorAccumulatorArr = armor.tempStatAccArr;
 
                                 // For 4 piece sets, we can short circuit if the first 3 pieces don't match possible sets,
                                 // but only if the items are sorted & prioritized by set.
@@ -847,22 +860,26 @@ public class OptimizationRequestHandler extends RequestHandler implements HttpHa
                                 }
 
                                 for (int n = 0; n < nSize; n++) {
-                                    final Item necklace = itemsByGear.get(Gear.NECKLACE).get(n);
-                                    final float[] necklaceAccumulatorArr = statCalculator.getStatAccumulatorArr(base, necklace, accumulatorArrsByItemId);
+                                    final Item necklace = allnecklaces[n];
+                                    final float[] necklaceAccumulatorArr = necklace.tempStatAccArr;
 
                                     for (int r = 0; r < rSize; r++) {
-                                        final Item ring = itemsByGear.get(Gear.RING).get(r);
-                                        final float[] ringAccumulatorArr = statCalculator.getStatAccumulatorArr(base, ring, accumulatorArrsByItemId);
+                                        final Item ring = allrings[r];
+                                        final float[] ringAccumulatorArr = ring.tempStatAccArr;
+
+                                        // 已搜索数量先在本线程累计，跑完这一轮靴子再一次性加到全局计数器，
+                                        // 避免多线程在最内层循环里争抢同一个原子变量
+                                        int searchedInRow = 0;
 
                                         for (int b = 0; b < bSize; b++) {
                                             if (Main.interrupt) {
+                                                searchedCounter.addAndGet(searchedInRow);
                                                 executorService.shutdownNow();
                                                 return;
                                             }
-                                            if (Main.interrupt) return;
 
-                                            final Item boots = itemsByGear.get(Gear.BOOTS).get(b);
-                                            final float[] bootsAccumulatorArr = statCalculator.getStatAccumulatorArr(base, boots, accumulatorArrsByItemId);
+                                            final Item boots = allboots[b];
+                                            final float[] bootsAccumulatorArr = boots.tempStatAccArr;
 
                                             final Item[] collectedItems = new Item[]{weapon, helmet, armor, necklace, ring, boots};
                                             final int[] collectedSets = statCalculator.buildSetsArr(collectedItems);
@@ -880,7 +897,7 @@ public class OptimizationRequestHandler extends RequestHandler implements HttpHa
                                                     alreadyEquipped,
                                                     priority,
                                                     Boolean.TRUE.equals(request.getInputImprintCircuitCd()));
-                                            searchedCounter.getAndIncrement();
+                                            searchedInRow++;
                                             //                                        final boolean passesFilter = true;
 
                                             final boolean passesFilter = passesFilter(result, request, collectedSets);
@@ -925,25 +942,27 @@ public class OptimizationRequestHandler extends RequestHandler implements HttpHa
                                                 resultCollector.offer(result);
                                             }
                                         }
+                                        searchedCounter.addAndGet(searchedInRow);
                                     }
                                 }
                             }
-                        }
                     } catch (final Exception e) {
                         inProgress = false;
                         e.printStackTrace();
                     }
                 });
+                }
             }
         }
 
 
         System.out.println("DONE");
-        System.out.printf("*** Time taken: %s ms%n", System.currentTimeMillis() - startTime);
 
         try {
             executorService.shutdown();
             executorService.awaitTermination(50000000, TimeUnit.SECONDS);
+            // 等所有任务真正跑完再打印耗时（以前打印在提交任务之后，CPU 路径下只是提交耗时）
+            System.out.printf("*** Time taken: %s ms%n", System.currentTimeMillis() - startTime);
 
             try {
                 final HeroStats[] retainedResults = resultCollector.toArray();

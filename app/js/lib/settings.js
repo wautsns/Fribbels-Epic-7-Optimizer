@@ -281,6 +281,7 @@ module.exports = {
         }
 
         document.getElementById('settingGpu').checked = isNullUndefined(settings.settingGpu) ? true : settings.settingGpu;
+        refreshGpuStatus();
         document.getElementById('settingUnlockOnUnequip').checked = isNullUndefined(settings.settingUnlockOnUnequip) ? true : settings.settingUnlockOnUnequip;
         document.getElementById('settingRageSet').checked = isNullUndefined(settings.settingRageSet) ? true : settings.settingRageSet;
         document.getElementById('settingPenSet').checked = isNullUndefined(settings.settingPenSet) ? true : settings.settingPenSet;
@@ -444,5 +445,45 @@ module.exports = {
             settings.settingGpu = false;
         }
         Api.setSettings(settings);
+        // 后端收到设置后会重新检测 GPU，稍后刷新设置页上的状态提示
+        setTimeout(refreshGpuStatus, 1500);
     },
+}
+
+/*
+ * 显示 GPU 实际是否可用。设置里开着 GPU，但后端检测不通过（例如 Intel 核显、没有 OpenCL）时，
+ * 搜索仍然会走 CPU，这里把原因写在开关下面。
+ */
+async function refreshGpuStatus() {
+    const element = document.getElementById('settingGpuStatus');
+    if (!element) {
+        return;
+    }
+    if (!document.getElementById('settingGpu').checked) {
+        element.textContent = '';
+        return;
+    }
+
+    let info;
+    try {
+        info = await Api.getGpuStatus();
+    } catch (e) {
+        element.textContent = '';
+        return;
+    }
+
+    const messages = {
+        pending: 'GPU check in progress...',
+        ok: 'GPU available',
+        intel: 'GPU unavailable on this device (Intel graphics). Searches use the CPU.',
+        nocl: 'GPU unavailable (OpenCL not supported). Searches use the CPU.',
+        error: 'GPU check failed. Searches use the CPU.',
+    };
+    const text = messages[info.status];
+    element.textContent = text ? i18next.t(text) : '';
+    element.className = info.canUseGpu ? 'settingGpuStatus' : 'settingGpuStatus settingGpuStatusWarn';
+
+    if (info.status === 'pending') {
+        setTimeout(refreshGpuStatus, 2000);
+    }
 }

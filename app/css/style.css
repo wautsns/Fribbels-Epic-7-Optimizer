@@ -3145,3 +3145,15 @@ input[type=submit].gvgFilterClear {
 .heroContextMenuItem:hover {
   background: var(--input-color, #e0e0e0);
 }
+
+/* GPU 状态提示：设置里开着 GPU 但后端不可用时用警告色 */
+.settingGpuStatus {
+  font-size: 12px;
+  margin-top: 4px;
+  opacity: 0.85;
+}
+.settingGpuStatus.settingGpuStatusWarn {
+  color: #d9534f;
+  opacity: 1;
+}
+

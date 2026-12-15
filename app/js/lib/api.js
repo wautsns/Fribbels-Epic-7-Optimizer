@@ -8,6 +8,10 @@ const endpoint = "http://localhost:8130";
 
 module.exports = {
 
+    getGpuStatus: async() => {
+        const response = await axios.get(endpoint + '/system/gpuStatus');
+        return response.data;
+    },
     setSettings: async(settings) => {
         return post('/system/setSettings', settings);
     },

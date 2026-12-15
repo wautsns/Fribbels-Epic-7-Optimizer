@@ -116,7 +116,6 @@ module.exports = {
         // Format numbers
         $("#settingMaxResults").on("keyup", formatNumbersOnKey);
         $("#settingMaxRamGb").on("keyup", formatNumbersOnKey);
-        $("#settingPenDefense").on("keyup", formatNumbersOnKey);
         $("#settingLocatorWidth").on("keyup", formatNumbersOnKey);
 
         const settingsIds = [
@@ -125,10 +124,7 @@ module.exports = {
             'settingAdbPath',
             'settingMaxResults',
             'settingMaxRamGb',
-            'settingPenDefense',
             'settingLocatorWidth',
-            'settingRageSet',
-            'settingPenSet',
             'settingDefaultUseReforgedStats',
             'settingDefaultUseSubstatMods',
             'settingDefaultLockedItems',
@@ -210,11 +206,8 @@ module.exports = {
         return {
             settingGpu: true,
             settingUnlockOnUnequip: true,
-            settingRageSet: true,
-            settingPenSet: true,
             settingMaxResults: 20,
             settingMaxRamGb: 6,
-            settingPenDefense: 1_500,
             settingLocatorWidth: 5,
             settingAdbPath: '',
             settingDefaultPath: defaultPath,
@@ -283,8 +276,6 @@ module.exports = {
         document.getElementById('settingGpu').checked = isNullUndefined(settings.settingGpu) ? true : settings.settingGpu;
         refreshGpuStatus();
         document.getElementById('settingUnlockOnUnequip').checked = isNullUndefined(settings.settingUnlockOnUnequip) ? true : settings.settingUnlockOnUnequip;
-        document.getElementById('settingRageSet').checked = isNullUndefined(settings.settingRageSet) ? true : settings.settingRageSet;
-        document.getElementById('settingPenSet').checked = isNullUndefined(settings.settingPenSet) ? true : settings.settingPenSet;
         document.getElementById('settingDefaultUseReforgedStats').checked = isNullUndefined(settings.settingDefaultUseReforgedStats) ? true : settings.settingDefaultUseReforgedStats;
         document.getElementById('settingDefaultUseSubstatMods').checked = settings.settingDefaultUseSubstatMods;
         document.getElementById('settingDefaultLockedItems').checked = settings.settingDefaultLockedItems;
@@ -302,9 +293,6 @@ module.exports = {
         // 启动日志用 debug：DevTools 默认不显示，需要时打开 Verbose 就能看到
         console.debug("changing path override to: " + pathOverride);
 
-        if (isNullUndefined(settings.settingPenSet)) {
-            settings.settingPenSet = true;
-        }
 
         if (isNullUndefined(settings.settingGpu)) {
             settings.settingGpu = true;
@@ -323,13 +311,6 @@ module.exports = {
         } else {
             document.getElementById('settingMaxRamGb').value = "6";
             settings.settingMaxRamGb = 6;
-        }
-
-        if (settings.settingPenDefense) {
-            document.getElementById('settingPenDefense').value = settings.settingPenDefense.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-        } else {
-            document.getElementById('settingPenDefense').value = "1,500";
-            settings.settingPenDefense = 1_500;
         }
 
         if (settings.settingLocatorWidth) {
@@ -402,8 +383,6 @@ module.exports = {
         const settings = {
             settingGpu: document.getElementById('settingGpu').checked,
             settingUnlockOnUnequip: document.getElementById('settingUnlockOnUnequip').checked,
-            settingRageSet: document.getElementById('settingRageSet').checked,
-            settingPenSet: document.getElementById('settingPenSet').checked,
             settingDefaultUseReforgedStats: document.getElementById('settingDefaultUseReforgedStats').checked,
             settingDefaultUseSubstatMods: document.getElementById('settingDefaultUseSubstatMods').checked,
             settingDefaultLockedItems: document.getElementById('settingDefaultLockedItems').checked,
@@ -411,7 +390,6 @@ module.exports = {
             settingDefaultKeepCurrent: document.getElementById('settingDefaultKeepCurrent').checked,
             settingMaxResults: module.exports.clampMaxResults(module.exports.parseNumberValue('settingMaxResults')),
             settingMaxRamGb: parseInt(module.exports.parseNumberValue('settingMaxRamGb') || 6),
-            settingPenDefense: parseInt(module.exports.parseNumberValue('settingPenDefense') || 1_500),
             settingLocatorWidth: parseInt(module.exports.parseNumberValue('settingLocatorWidth') || 5),
             settingAdbPath: document.getElementById('settingAdbPath').value.trim(),
             settingDefaultPath: pathOverride ? pathOverride : defaultPath,

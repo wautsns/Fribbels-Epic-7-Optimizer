@@ -51,6 +51,10 @@ module.exports = {
             .map(slot => findSecOption(slot, heroData));
 
         return {
+            // 英雄自身的伤害设置（技能效果数值计算里配置）
+            rageSetBonus:               selection.rageSetBonus === true,
+            penSet:                     selection.penSet === true,
+            targetDefense:              Number.isFinite(selection.targetDefense) ? selection.targetDefense : 0,
             selfSpdScaling:             pickField(options, 'selfSpdScaling'),
             selfHpScaling:              pickField(options, 'selfHpScaling'),
             selfAtkScaling:             pickField(options, 'selfAtkScaling'),

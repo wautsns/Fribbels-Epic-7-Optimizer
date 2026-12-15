@@ -235,6 +235,13 @@ module.exports = {
             }
             const heroData = HeroData.getHeroExtraInfo(hero.name)
 
+            // 英雄自身的伤害设置：未配置时为不生效的值（与后端一致）
+            const damageSettings = {
+                rageSetBonus: !!(hero.skillOptions && hero.skillOptions.rageSetBonus),
+                penSet: !!(hero.skillOptions && hero.skillOptions.penSet),
+                targetDefense: (hero.skillOptions && Number.isFinite(hero.skillOptions.targetDefense)) ? hero.skillOptions.targetDefense : 0,
+            };
+
             const selected = {
                 sec1: (hero.skillOptions && hero.skillOptions.sec1) || null,
                 sec2: (hero.skillOptions && hero.skillOptions.sec2) || null,
@@ -261,6 +268,13 @@ module.exports = {
 
                     <div class="editGearForm tabsWrapperBody">
                         ${SEC_SLOT_IDS.map((slot, i) => generateSecSkillOptionsHtml(i + 1, heroData, selected[slot], usedKeys)).join('')}
+                    </div>
+
+                    <div class="horizontalSpace"></div>
+                    <div class="editGearForm">
+                        <label><input type="checkbox" id="heroRageSetBonus" ${damageSettings.rageSetBonus ? 'checked' : ''}> ${i18next.t("Use rage set bonus for damage optimization")}</label><br>
+                        <label><input type="checkbox" id="heroPenSet" ${damageSettings.penSet ? 'checked' : ''}> ${i18next.t("Use penetration set bonus for damage optimization")}</label><br>
+                        <label>${i18next.t("Target's defense for penetration set (Recommended: 1,500, Min 0, Max 10k)")} <input type="number" id="heroTargetDefense" min="0" max="10000" value="${damageSettings.targetDefense}"></label>
                     </div>
                 `,
                 // Disabled damage
@@ -361,10 +375,15 @@ module.exports = {
                         };
                     };
 
+                    const targetDefenseInput = document.getElementById('heroTargetDefense');
+                    const targetDefense = parseInt(targetDefenseInput ? targetDefenseInput.value : 0, 10);
                     return {
                         sec1: readSelection(1),
                         sec2: readSelection(2),
                         sec3: readSelection(3),
+                        rageSetBonus: document.getElementById('heroRageSetBonus').checked,
+                        penSet: document.getElementById('heroPenSet').checked,
+                        targetDefense: Math.min(Math.max(Number.isFinite(targetDefense) ? targetDefense : 0, 0), 10000),
                     };
                 }
             });

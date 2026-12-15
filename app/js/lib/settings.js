@@ -456,11 +456,8 @@ module.exports = {
  */
 async function refreshGpuStatus() {
     const element = document.getElementById('settingGpuStatus');
-    if (!element) {
-        return;
-    }
-    if (!document.getElementById('settingGpu').checked) {
-        element.textContent = '';
+    const toggle = document.getElementById('settingGpu');
+    if (!element || !toggle) {
         return;
     }
 
@@ -472,16 +469,23 @@ async function refreshGpuStatus() {
         return;
     }
 
-    const messages = {
-        pending: 'GPU check in progress...',
-        ok: 'GPU available',
+    // 设备不支持 GPU 时固定显示原因，并禁止开启开关（与开关是否打开无关）
+    const unavailableMessages = {
         intel: 'GPU unavailable on this device (Intel graphics). Searches use the CPU.',
         nocl: 'GPU unavailable (OpenCL not supported). Searches use the CPU.',
         error: 'GPU check failed. Searches use the CPU.',
     };
-    const text = messages[info.status];
-    element.textContent = text ? i18next.t(text) : '';
-    element.className = info.canUseGpu ? 'settingGpuStatus' : 'settingGpuStatus settingGpuStatusWarn';
+    const unavailable = unavailableMessages[info.status];
+    if (unavailable) {
+        element.textContent = i18next.t(unavailable);
+        element.className = 'settingGpuStatus settingGpuStatusWarn';
+        toggle.checked = false;
+        toggle.disabled = true;
+    } else {
+        element.textContent = '';
+        element.className = 'settingGpuStatus';
+        toggle.disabled = false;
+    }
 
     if (info.status === 'pending') {
         setTimeout(refreshGpuStatus, 2000);

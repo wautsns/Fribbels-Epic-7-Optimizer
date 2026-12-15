@@ -386,7 +386,7 @@
   "Gear": "装备",
   "General": "普通",
   "Good": "高级",
-  "GPU accelerated optimization (Disable this option if you notice errors or decreased performance)": "GPU加速 (如果出错或性能下降请禁用该选项)",
+  "GPU accelerated optimization": "GPU加速",
   "GPU check in progress...": "正在检测 GPU...",
   "GPU available": "GPU 可用",
   "GPU unavailable on this device (Intel graphics). Searches use the CPU.": "此设备不支持 GPU（Intel 核显），搜索将使用 CPU",

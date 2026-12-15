@@ -904,8 +904,8 @@ public class OptimizationRequestHandler extends RequestHandler implements HttpHa
                                                 setScratch[5] = boots.set.index;
                                                 sortSetIndices(setScratch);
                                                 if (!setTable[calculateSetIndex(setScratch)]) {
-                                                    // 被套装筛选排除的组合仍然算「已搜索」，搜索总数和以前保持一致
-                                                    searchedInRow++;
+                                                    // 被套装筛选排除的组合不计入「已搜索」：只统计真正算过属性的组合，
+                                                    // 这样界面上的「Searched」反映的是实际评估过的数量（4 件套短路的 break 同理）
                                                     continue;
                                                 }
                                             }

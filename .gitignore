@@ -63,3 +63,5 @@ patchscript
 /docs
 .trae-html-share-packages/
 app/__probe_current.png
+# i18n 运行时写入的缺失翻译记录，不纳入版本控制
+data/locales/*/translation.missing.json

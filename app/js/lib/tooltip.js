@@ -131,7 +131,7 @@ module.exports = {
 +'<p>'+i18next.t("The number in parentheses after each filtered gear count is the number of items removed by dominance filtering before Top K is applied. It only counts items removed after the other gear filters have been applied.")+'</p>'
 +'<p>'+i18next.t("If you notice for example, you only have 2 rings being used, try expanding your filters to use more ring options. Or if you see too much gear being used, reduce your Top K filter to be more selective.")+'</p>'
 +'<p>'+i18next.t("<b>Permutations - </b> Number of permutations of the filtered gear that need to be searched. Make this number lower to make searches faster, but you will be searching less options.")+'</p>'
-+'<p>'+i18next.t("<b>Searched - </b> Number permutations already searched.")+'</p>'
++'<p>'+i18next.t("<b>Searched - </b> Number of permutations actually evaluated. Permutations excluded early by the set filter are not counted, so this can be much smaller than Permutations, which is only the product of the gear counts above and ignores the set filter. A smaller number does not mean the search was incomplete.")+'</p>'
 +'<p>'+i18next.t("<b>Results - </b> Number of matching builds found. The backend searches all permutations and retains the best Top-K results to control memory usage.")+'</p>'
 
         });

@@ -122,6 +122,7 @@
   "<b>Eq - </b> Number of items that must be replaced - the results where nothing changes are filtered out.": "<b>更换 - </b> 结果里需要更换的装备件数（填了以后可以排除掉几乎不用换装的方案）",
   "<b>Score - </b> Sum of gear score of all 6 pieces.": "<b>分数 -</b>六件装备的评分总和，GS是所有副属性分数之和，BS是包含主属性的分数之和",
   "<b>Searched - </b> Number permutations already searched.": "<b>已搜寻组合 -</b> 已搜寻的组合数",
+  "<b>Searched - </b> Number of permutations actually evaluated. Permutations excluded early by the set filter are not counted, so this can be much smaller than Permutations, which is only the product of the gear counts above and ignores the set filter. A smaller number does not mean the search was incomplete.": "<b>已搜寻组合 - </b>实际算过属性的组合数。被套装筛选提前排除的组合不会计入，所以它可能远小于「全部排列组合」（后者只是上面各部位件数相乘，没有考虑套装筛选）。数字较小不代表没有搜完整。",
   "<b>Select/Deselect All - </b> Select/Deselects all the items. You can manually check/uncheck each checkbox as well.": "<b>全选/取消全选 - </b>全选/取消全选所有装备。亦可以在个别的选取方块中选取/取消选取",
   "<b>Start - </b> Start a search using the current settings.": "选择你想要最佳化的英雄",
   "<b>This is the most useful filter but please read before using it. Using this wrong can exclude good results from the search.</b>": "<b>这是最有用的筛选器！但拜託用他之前先读过这段。错误使用会排除掉好的结果。</b>",

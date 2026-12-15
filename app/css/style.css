@@ -3148,8 +3148,10 @@ input[type=submit].gvgFilterClear {
 
 /* GPU 状态提示：设置里开着 GPU 但后端不可用时用警告色 */
 .settingGpuStatus {
+  align-self: center;
+  margin-left: 12px;
   font-size: 12px;
-  margin-top: 4px;
+  white-space: nowrap;
   opacity: 0.85;
 }
 .settingGpuStatus.settingGpuStatusWarn {

@@ -1023,12 +1023,43 @@ input[type=number]::-webkit-outer-spin-button {
   font-weight: bold !important;
 }
 
-/* 技能效果设置弹窗标题 */
+/* 技能效果数值计算弹窗标题 */
 .secSkillDialogTitle {
-  font-size: 18px;
+  font-size: 14px;
   font-weight: 500;
   margin: 0 0 10px;
   color: var(--font-color);
+}
+
+/* 技能效果数值计算弹窗：文字统一 14px，和外层界面一致（sweetalert2 默认 html-container 为 1.125em） */
+.skillOptionsPopup,
+.skillOptionsPopup .swal2-html-container,
+.skillOptionsPopup .swal2-styled {
+  font-size: 14px;
+}
+
+/* 目标防御一行：水平左对齐，标签和输入框垂直居中 */
+.targetDefenseRow {
+  justify-content: flex-start;
+  align-items: center;
+}
+
+/* 标签内文字和输入框用 flex 对齐，否则文字按基线停在输入框偏上的位置 */
+.targetDefenseRow > label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* 套装加成一行：标签不换行，复选框之间留出间距 */
+.editSkillLabel.skillBonusLabel {
+  width: auto;
+  white-space: nowrap;
+  margin-right: 12px;
+}
+
+.skillBonusCheckbox {
+  margin-right: 12px;
 }
 
 .editEeStatLabel {

@@ -52,9 +52,9 @@ module.exports = {
 
         return {
             // 英雄自身的伤害设置（技能效果数值计算里配置）
-            rageSetBonus:               selection.rageSetBonus === true,
-            penSet:                     selection.penSet === true,
-            targetDefense:              Number.isFinite(selection.targetDefense) ? selection.targetDefense : 0,
+            rageSetBonus:               selection.rageSetBonus !== false,
+            penetrationSetBonus:        selection.penetrationSetBonus !== false,
+            targetDefense:              Number.isFinite(selection.targetDefense) ? selection.targetDefense : 1700,
             selfSpdScaling:             pickField(options, 'selfSpdScaling'),
             selfHpScaling:              pickField(options, 'selfHpScaling'),
             selfAtkScaling:             pickField(options, 'selfAtkScaling'),

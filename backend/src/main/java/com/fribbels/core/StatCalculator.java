@@ -126,7 +126,7 @@ public class StatCalculator {
         final float penSetOn = sets[13] > 1 ? 1 : 0;
         final DamageMultipliers damageSettings = hero.getDamageMultipliers();
         final float rageMultiplier = damageSettings.isRageSetBonus() && sets[11] > 3 ? 0.3f : 0;
-        final float penMultiplier = damageSettings.isPenSet() && sets[13] > 1 ? penSetDmgBonus : 1;
+        final float penMultiplier = damageSettings.isPenetrationSetBonus() && sets[13] > 1 ? penSetDmgBonus : 1;
         final float torrentMultiplier = sets[17] > 1 ? sets[17] / 2 * 0.1f : 0;
         final float spdDiv1000 = (float)spd/1000;
         final float pctDmgMultiplier = 1 + rageMultiplier + torrentMultiplier;

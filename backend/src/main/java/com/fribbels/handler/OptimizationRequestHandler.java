@@ -626,7 +626,7 @@ public class OptimizationRequestHandler extends RequestHandler implements HttpHa
         final float penSetDmgBonus = (damageSettings.getTargetDefense()/300f + 1) / (0.00283333f * damageSettings.getTargetDefense() + 1);
 
         final int SETTING_RAGE_SET = damageSettings.isRageSetBonus() ? 1 : 0;
-        final int SETTING_PEN_SET = damageSettings.isPenSet() ? 1 : 0;
+        final int SETTING_PEN_SET = damageSettings.isPenetrationSetBonus() ? 1 : 0;
 
         final long maxPerms = wSize * hSize * aSize * nSize * rSize * bSize;
 

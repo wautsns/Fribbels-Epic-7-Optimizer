@@ -73,6 +73,15 @@ public class OptimizationRequestHandler extends RequestHandler implements HttpHa
 
 
     private boolean canUseGpu = true;
+    /**
+     * GPU 检测结果，供设置页显示：pending（检测中）/ off（设置里关闭）/ ok / intel / nocl / error。
+     * 后端搜索时只有 canUseGpu 为 true 才会走 GPU，这里的状态与之对应。
+     */
+    public static volatile String gpuStatus = "pending";
+
+    public boolean isGpuUsable() {
+        return canUseGpu;
+    }
 
     public static final int SET_COUNT = 24;
     public static final int ARG_COUNT = 17;
@@ -87,6 +96,7 @@ public class OptimizationRequestHandler extends RequestHandler implements HttpHa
     public void configureGpu(final boolean gpuEnabled) {
         System.out.println("GPU acceleration enabled: " + gpuEnabled);
         OptimizationRequestHandler.SETTING_GPU = gpuEnabled;
+        gpuStatus = gpuEnabled ? "pending" : "off";
 
         if (gpuEnabled) {
             final Device device = KernelManager.instance().bestDevice();
@@ -108,6 +118,7 @@ public class OptimizationRequestHandler extends RequestHandler implements HttpHa
                     if (isIntel) {
                         System.out.println("Disabling GPU acceleration: Intel card detected");
                         canUseGpu = false;
+                        gpuStatus = "intel";
                         return;
                     }
 
@@ -120,12 +131,15 @@ public class OptimizationRequestHandler extends RequestHandler implements HttpHa
                     if (!testKernel.isRunningCL()) {
                         System.out.println("Disabling GPU acceleration: Non CL device detected");
                         canUseGpu = false;
+                        gpuStatus = "nocl";
                         return;
                     }
                     testKernel.dispose();
+                    gpuStatus = "ok";
 
                 } catch (final Exception e) {
                     canUseGpu = false;
+                    gpuStatus = "error";
                     System.out.println("Error detecting GPU");
                 }
             });

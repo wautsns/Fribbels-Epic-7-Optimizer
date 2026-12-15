@@ -29,6 +29,9 @@ public class SystemRequestHandler extends RequestHandler implements HttpHandler 
                     final SetSettingsRequest setSettingsRequest = parseRequest(exchange, SetSettingsRequest.class);
                     sendResponse(exchange, setSettings(setSettingsRequest));
                     return;
+                case "/system/gpuStatus":
+                    sendResponse(exchange, gpuStatus());
+                    return;
 
                 default:
                     System.out.println("No handler found for " + path);
@@ -40,6 +43,14 @@ public class SystemRequestHandler extends RequestHandler implements HttpHandler 
             throw (e);
         }
 
+    }
+
+    private String gpuStatus() {
+        final com.google.gson.JsonObject response = new com.google.gson.JsonObject();
+        response.addProperty("status", OptimizationRequestHandler.gpuStatus);
+        response.addProperty("canUseGpu", OptimizationRequestHandler.instance != null
+                && OptimizationRequestHandler.instance.isGpuUsable());
+        return response.toString();
     }
 
     private String interrupt() {

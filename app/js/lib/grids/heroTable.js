@@ -1199,11 +1199,12 @@ function onBuildCellClicked(params) {
         // 一键换装只在「这条配装就是身上穿的」时可用（图标也是灰的）
         if (!isBuildEquipped(params.data)) return;
 
-        // 冷却中 / 已请求中断（图标是灰的）：一律不响应，
-        // 否则连点「中断操作」会顺带把刚变回来的「一键换装」也点掉
-        const state = oneClickEquipState();
+        // 冷却中 / 已请求中断 / 别的英雄正在换装（图标是灰的）：一律不响应，
+        // 否则连点「中断操作」会顺带把刚变回来的「一键换装」也点掉，
+        // 或者把别的英雄那轮换装给中断了
+        const state = oneClickEquipState(hero);
         if (state.stopping) return;
-        if (!state.busy && state.cooldown) return;
+        if (!state.busy && (state.cooldown || state.runningElsewhere)) return;
 
         hooks.onBuildAction('oneClick', hero, params.data);
     } else if (target.classList.contains('buildDeleteIcon')) {
@@ -1314,15 +1315,30 @@ function hasAnyBuildEquipped(build) {
 
 /*
  * 一键换装的状态（builds 功能列的机器人图标 + 点击判定都看它）：
- *   busy     运行中 → 转圈，点它 = 中断
- *   stopping 已请求中断 → 灰掉，点了没反应（避免以为没反应而连点）
- *   cooldown 刚跑完的 3 秒 → 灰掉，避免连点中断后一下又启动一轮
+ *   busy             本英雄正在换装 → 转圈，点它 = 中断
+ *   stopping         已请求中断 → 灰掉，点了没反应（避免以为没反应而连点）
+ *   cooldown         刚跑完的 3 秒 → 灰掉，避免连点中断后一下又启动一轮
+ *   runningElsewhere 别的英雄正在换装 → 机器人灰掉但不转圈，点了也不响应
+ *                    （busy 是全局的，不按英雄区分的话，换到哪个英雄都会显示运行中）
  */
-function oneClickEquipState() {
+function oneClickEquipState(hero) {
     const emulator = global.EmulatorEquip;
+    const target = hero || currentBuildsHero || api.getSelectedRow();
+    const heroId = target && target.id != null ? String(target.id) : null;
+    const runningHere = !!(
+        emulator &&
+        emulator.isRunningHero &&
+        emulator.isRunningHero(heroId)
+    );
+
     return {
-        busy: !!(emulator && emulator.isBusy && emulator.isBusy()),
-        stopping: !!(emulator && emulator.isStopping && emulator.isStopping()),
+        busy: runningHere,
+        stopping:
+            runningHere &&
+            !!(emulator && emulator.isStopping && emulator.isStopping()),
+        runningElsewhere:
+            !runningHere &&
+            !!(emulator && emulator.isBusy && emulator.isBusy()),
         cooldown: !!(
             emulator &&
             emulator.isCoolingDown &&

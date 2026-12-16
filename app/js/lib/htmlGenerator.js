@@ -355,10 +355,11 @@ module.exports = {
     // hasAnyEquipped：身上还挂着这条配装的任意一件（哪怕被别的英雄抢走了几件）→ 给「脱下」，
     // 否则那几件就没地方脱了。一键换装仍然要求 6 件齐全（isEquipped）。
     //
-    // oneClickState = { busy, stopping, cooldown }（EmulatorEquip.getState()）：
-    //   busy     运行中 → 转圈，点它就是中断
-    //   stopping 已请求中断 → 转圈但灰掉，点了没反应，别指望再点一次能更快
-    //   cooldown 刚跑完的 3 秒 → 机器人灰掉，避免连点中断后一下又启动一轮
+    // oneClickState = { busy, stopping, cooldown, runningElsewhere }（EmulatorEquip 状态）：
+    //   busy             本英雄正在换装 → 转圈，点它就是中断
+    //   stopping         已请求中断 → 转圈但灰掉，点了没反应，别指望再点一次能更快
+    //   cooldown         刚跑完的 3 秒 → 机器人灰掉，避免连点中断后一下又启动一轮
+    //   runningElsewhere 别的英雄正在换装 → 机器人灰掉不转圈（运行中图标只属于正在换装的那个英雄）
     buildBuildActionsCell(isEquipped, hasAnyEquipped, oneClickState) {
         const state = oneClickState || {};
         const equipIcon = hasAnyEquipped
@@ -376,7 +377,8 @@ module.exports = {
             oneClickIcon = `<i class="fas fa-spinner fa-spin buildGlyph buildOneClickEquipIcon buildActionStopping" title="${i18next.t('Stopping...')}"></i>`;
         } else if (state.busy) {
             oneClickIcon = `<i class="fas fa-spinner fa-spin buildGlyph buildOneClickEquipIcon buildRunningIcon" title="${i18next.t('Cancel operation')}"></i>`;
-        } else if (state.cooldown) {
+        } else if (state.runningElsewhere || state.cooldown) {
+            // 别的英雄正在换装 / 刚跑完的冷却：机器人灰掉，点了不响应
             oneClickIcon = `<i class="fas fa-robot buildGlyph buildOneClickEquipIcon buildActionDisabled" title="${i18next.t('Please wait a moment')}"></i>`;
         } else {
             oneClickIcon = `<i class="fas fa-robot buildGlyph buildOneClickEquipIcon" title="${i18next.t('One-Click Equip')}"></i>`;

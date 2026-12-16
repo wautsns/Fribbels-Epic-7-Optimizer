@@ -17,6 +17,10 @@ let stopping = false;
 let cooldown = false;
 let cooldownTimer = null;
 
+// 这轮换装针对的英雄：builds 功能列只在「正在换装的这个英雄」上显示转圈图标，
+// 切到别的英雄要显示回普通图标（busy 是全局的，不区分英雄）
+let runningHeroId = null;
+
 // 运行状态变化时通知界面（builds 功能列的机器人图标、配装器页的一键换装按钮都看它）
 const busyListeners = [];
 
@@ -45,6 +49,9 @@ function setBusy(value) {
         return;
     }
     busy = value;
+    if (!value) {
+        runningHeroId = null;
+    }
     notifyState();
 }
 
@@ -433,6 +440,15 @@ module.exports = {
 
     // 一键换装按钮已移除，取消入口改到 builds 功能列的机器人图标上
     isBusy: () => busy,
+    /**
+     * 正在换装的这轮是不是针对这个英雄：
+     * 只有它的 builds 功能列该显示转圈图标，别的英雄切过来要是普通图标
+     */
+    isRunningHero: (heroId) =>
+        busy &&
+        runningHeroId != null &&
+        heroId != null &&
+        String(heroId) === runningHeroId,
     /** 已请求中断、还在等这一步操作结束 */
     isStopping: () => stopping,
     /** 刚跑完的冷却期（按钮要灰 3 秒，避免连点中断后一下又启动一轮） */
@@ -509,6 +525,8 @@ module.exports = {
         }
 
         stopping = false;
+        // 记住这轮换装的英雄，界面上只有它的 builds 功能列显示「运行中」
+        runningHeroId = hero && hero.id != null ? String(hero.id) : null;
         setBusy(true);
         let currentSlot = '';
         let cancelled = false;

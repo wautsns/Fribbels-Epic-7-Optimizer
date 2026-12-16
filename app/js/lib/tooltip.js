@@ -1,6 +1,9 @@
 /* eslint-disable */
 const tippy = require('tippy.js').default;
 
+// SEC1/2/3 过滤标签的动态 tooltip 实例（内容随技能效果选择变化）
+const secFilterLabelTooltips = {};
+
 tippy.setDefaultProps({
     allowHTML: true,
     placement: 'auto',
@@ -182,6 +185,38 @@ module.exports = {
 '<p>'+i18next.t("Select filters to filter the gear table by. Only one filter allowed per section for now.")+'</p>'
 +'<p>'+i18next.t("Use the Duplicates filter to find gear with the same stats, and remove if they were mistakenly added.")+'</p>'
 
+        });
+    },
+
+    // 更新「数据过滤」里 SEC1/2/3 标签的 tooltip，显示当前选择的技能效果（未选择时不显示）
+    setSecFilterTooltips: (selections) => {
+        [1, 2, 3].forEach(n => {
+            const label = document.getElementById(`sec${n}FilterLabel`);
+            if (!label) {
+                return;
+            }
+
+            const text = selections && selections[`sec${n}`];
+            if (text) {
+                label.dataset.secTooltip = text;
+            } else {
+                delete label.dataset.secTooltip;
+            }
+
+            let instance = secFilterLabelTooltips[n];
+            if (!instance) {
+                instance = tippy(label, {
+                    content: '',
+                    onShow: (tip) => tip.setContent(tip.reference.dataset.secTooltip || ''),
+                });
+                secFilterLabelTooltips[n] = instance;
+            }
+
+            if (text) {
+                instance.enable();
+            } else {
+                instance.disable();
+            }
         });
     },
 }

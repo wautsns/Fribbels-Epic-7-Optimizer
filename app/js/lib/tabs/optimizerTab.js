@@ -3,6 +3,7 @@ const ResultPriority = require('../resultPriority');
 const DominanceFilter = require('../dominanceFilter');
 const LimitConfiguration = require('../limitConfiguration');
 const AttributePriority = require('../attributePriority');
+const Tooltip = require('../tooltip');
 var permutations = 0;
 var progressTimer;
 var currentFilteredItems = [];
@@ -15,6 +16,8 @@ var resized = false;
 var resultPriorityStates = {};
 // 当前英雄启用了哪些 SEC 计算槽（只有启用的槽才参与过滤和结果优先级）
 var secEnabledStates = {};
+// 当前英雄每个 SEC 槽选择的技能效果名称（如 S1 crit），用于过滤面板和结果优先级的 tooltip
+var secSelectionStates = {};
 // 「开始」按钮在搜索进行中会变成「取消」，用这个标记记录当前状态
 var optimizationRunning = false;
 const gearTypes = ["Weapon", "Helmet", "Armor", "Necklace", "Ring", "Boots"];
@@ -68,15 +71,26 @@ function getSecEnabled(index) {
 // 根据英雄当前保存的技能效果设置，推导出哪些 SEC 槽处于启用状态
 function setSecEnabledFromSkillOptions(index, skillOptions) {
     const enabled = {};
+    const selections = {};
     for (const slot of SEC_SLOTS) {
-        enabled[slot] = !!(skillOptions && skillOptions[slot]);
+        const selection = skillOptions && skillOptions[slot];
+        enabled[slot] = !!selection;
+        selections[slot] = selection && selection.skillEffect ? selection.skillEffect : '';
     }
     const key = normalizeSkillIndex(index);
     secEnabledStates[key] = enabled;
+    secSelectionStates[key] = selections;
     // 主配装器面板同步给结果表格，未启用的 SEC 列显示 '-'
     if (key === '') {
         global.secSlotEnabled = enabled;
+        // 过滤面板的 SEC 标签显示当前选择的技能效果 tooltip
+        Tooltip.setSecFilterTooltips(selections);
     }
+}
+
+// 结果优先级弹窗里 SEC 项的 tooltip 内容（未选择的槽为空）
+function getSecTooltips(index) {
+    return secSelectionStates[normalizeSkillIndex(index)] || {};
 }
 
 // 未启用的 SEC 槽：过滤上下限禁用并清空
@@ -422,7 +436,7 @@ module.exports = {
             const heroId = document.getElementById('inputHeroAdd').value;
             if (!heroId) return;
 
-            const result = await Dialog.editResultPriorityDialog(getResultPriorityState(), disabledSecFields(''));
+            const result = await Dialog.editResultPriorityDialog(getResultPriorityState(), disabledSecFields(''), getSecTooltips(''));
             if (result) {
                 const disabled = disabledSecFields('');
                 setResultPriorityState('', {

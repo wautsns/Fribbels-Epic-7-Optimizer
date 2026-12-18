@@ -2745,7 +2745,7 @@ input[type=submit].gvgFilterClear {
   position: fixed;
   z-index: 9999;
   display: none;
-  max-width: 800px;
+  max-width: 1100px;
   padding: 6px 10px;
   border: 1px solid #bdc3c7;
   border-radius: 2px;
@@ -2761,13 +2761,14 @@ input[type=submit].gvgFilterClear {
 .gvgTooltipRow {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  /* 默认 align-items: stretch，让 value 撑满整行 */
   gap: 0;
 }
 .gvgTooltipRow + .gvgTooltipRow {
   margin-top: 4px;
 }
 .gvgTooltipLabel {
+  align-self: flex-start; /* label 保持内容宽度，不拉伸 */
   flex-shrink: 0;
   font-weight: 700;
   color: #a33;

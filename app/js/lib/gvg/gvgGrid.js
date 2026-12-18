@@ -29,9 +29,9 @@ let selectedRowId = null;
 /* ------------------------------------------------------------------ *
  * 详细信息列的自定义 tooltip
  * ag-grid 26 的 tooltip 无法关闭「显示 10 秒后自动隐藏」这个写死的行为，
- * 而详细信息经常要反复对照，所以自己实现：悬浮 300ms 显示，鼠标不离开就一直保留。
+ * 而详细信息经常要反复对照，所以自己实现：悬浮 100ms 显示，鼠标不离开就一直保留。
  * ------------------------------------------------------------------ */
-const STRATEGY_TOOLTIP_DELAY = 300;
+const STRATEGY_TOOLTIP_DELAY = 100;
 
 let strategyTooltipEl = null;
 let strategyTooltipTimer = null;
